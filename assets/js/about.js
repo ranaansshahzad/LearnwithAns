@@ -1,0 +1,107 @@
+/* About page: everything is rendered from data/profile.js */
+(function () {
+  "use strict";
+  const L = window.LWA;
+  const esc = L.esc;
+  const P = window.LWA_PROFILE || {};
+  const $ = (id) => document.getElementById(id);
+
+  // stats strip
+  $("about-stats").innerHTML = (P.stats || []).map((s) =>
+    `<div class="stat"><span class="stat-ico ${esc(s.tone || "warm")}" aria-hidden="true">${esc(s.icon)}</span><div><b>${esc(s.value)}</b><span>${esc(s.label)} · ${esc(s.note)}</span></div></div>`
+  ).join("");
+
+  // experience timeline
+  $("timeline").innerHTML = (P.experience || []).map((x) => `
+    <div class="t-item reveal">
+      <article class="card t-card">
+        <div class="t-head">
+          <div>
+            <h3>${esc(x.role)}</h3>
+            <div class="t-company">${esc(x.company)}</div>
+            <div class="t-loc">${esc(x.location)}</div>
+          </div>
+          <span class="t-period">${esc(x.period)}</span>
+        </div>
+        <ul>${(x.points || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+        <div class="tags">${(x.tags || []).map((t) => `<span class="tag-s">${esc(t)}</span>`).join("")}</div>
+      </article>
+    </div>`).join("");
+
+  // projects (first 9, then "show all")
+  const projects = P.projects || [];
+  const SHOW = 9;
+  $("project-grid").innerHTML = projects.map((p, i) => `
+    <article class="card project-card reveal${i >= SHOW ? " is-hidden" : ""}">
+      <div class="p-top"><span class="p-platform">${esc(p.platform)}</span><span class="p-company">${esc(p.company)}</span></div>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.description)}</p>
+      <div class="tags">${(p.tech || []).map((t) => `<span class="tag-s">${esc(t)}</span>`).join("")}</div>
+    </article>`).join("");
+  if (projects.length > SHOW) {
+    $("project-more").innerHTML = `<button type="button" class="btn btn-ghost" id="show-projects">Show all ${projects.length} projects <span class="arr">↓</span></button>`;
+    $("show-projects").addEventListener("click", (e) => {
+      document.querySelectorAll("#project-grid .is-hidden").forEach((el) => { el.classList.remove("is-hidden"); el.classList.add("in"); });
+      e.currentTarget.remove();
+    });
+  }
+
+  // skills
+  $("skill-groups").innerHTML = (P.expertise || []).map((g) => `
+    <article class="card skill-group reveal">
+      <h3><span class="icon-tile" aria-hidden="true">${esc(g.icon)}</span>${esc(g.title)}</h3>
+      <div class="pill-row">${(g.skills || []).map((s) => `<span class="pill">${esc(s)}</span>`).join("")}</div>
+    </article>`).join("");
+
+  // education + publication + learning
+  const certCount = (window.LWA_CERTS || []).length;
+  const pub = P.publication;
+  $("edu-grid").innerHTML = `
+    <div class="edu-col reveal">
+      <h3 class="col-title">🎓 Education</h3>
+      <div class="edu-list">${(P.education || []).map((e) => `
+        <article class="card edu-item">
+          <span class="icon-tile" aria-hidden="true">📘</span>
+          <div><h4>${esc(e.degree)}</h4><div class="sub">${esc(e.school)}${e.period ? " · " + esc(e.period) : ""}</div></div>
+        </article>`).join("")}
+      </div>
+    </div>
+    <div class="edu-col reveal">
+      <h3 class="col-title">📄 Publication &amp; research</h3>
+      ${pub ? `<article class="card pub-card">
+        <span class="tag applied">Published paper</span>
+        <h4>${esc(pub.title)}</h4>
+        <p><strong>${esc(pub.publisher)}</strong></p>
+        <p style="margin-top:8px">${esc(pub.description)}</p>
+        <a class="btn btn-ghost btn-sm" href="${esc(pub.link)}" target="_blank" rel="noopener">Read the paper (PDF) ↗</a>
+      </article>` : ""}
+      <article class="card pub-card" style="margin-top:16px">
+        <span class="tag microsoft">Continuous learning</span>
+        <h4>${certCount} certifications &amp; badges</h4>
+        <p>Microsoft Applied Skills in Copilot Studio, model-driven apps, Power Automate, PCF and Power Platform security, plus security and agile training.</p>
+        <a class="btn btn-ghost btn-sm" href="certifications.html">See all certifications <span class="arr">→</span></a>
+      </article>
+    </div>`;
+
+  // contact
+  const links = P.links || {};
+  const contact = [
+    { icon: "✉️", label: "Email", value: P.email, href: P.email ? "mailto:" + P.email : "" },
+    { icon: "📞", label: "Phone", value: P.phone, href: P.phone ? "tel:" + P.phone.replace(/\s+/g, "") : "" },
+    { icon: "📍", label: "Location", value: P.location },
+    { icon: "✅", label: "Availability", value: P.availability },
+    { icon: "💼", label: "LinkedIn", value: "in/ranaansshahzad", href: links.linkedin },
+    { icon: "🐙", label: "GitHub", value: "github.com/ranaansshahzad", href: links.github },
+    { icon: "🌐", label: "Portfolio", value: "Personal portfolio", href: links.portfolio },
+    { icon: "🔗", label: "Linktree", value: "linktr.ee/RanaAnsShahzad", href: links.linktree }
+  ].filter((c) => c.value);
+  $("contact-grid").innerHTML = contact.map((c) => {
+    const external = c.href && /^https?:/.test(c.href);
+    const inner = `<span class="icon-tile" aria-hidden="true">${c.icon}</span><div class="c-text"><span>${esc(c.label)}</span><b>${esc(c.value)}${external ? " ↗" : ""}</b></div>`;
+    return c.href
+      ? `<a class="card card-link contact-card reveal" href="${esc(c.href)}"${external ? ' target="_blank" rel="noopener"' : ""}>${inner}</a>`
+      : `<div class="card contact-card reveal">${inner}</div>`;
+  }).join("");
+
+  L.reveal();
+})();
