@@ -96,7 +96,7 @@
   }
 
   // Full Markdown (tables, images, headings, code) with marked, then small touches:
-  // links open in a new tab, wide tables scroll, "Roman Urdu mein:" notes and [Verify] get their own style.
+  // links open in a new tab, wide tables scroll, "In simple words:" notes and [Verify] get their own style.
   function renderMarkdown(source) {
     var text = String(source || "").replace(/\r\n?/g, "\n").replace(/<!--[\s\S]*?-->/g, "");
     var html;
@@ -126,7 +126,7 @@
       var first = p.firstElementChild;
       if (!first || first.tagName !== "STRONG" || p.firstChild !== first) return;
       var label = first.textContent.trim();
-      if (/^roman urdu/i.test(label)) p.classList.add("urdu-note");
+      if (/^(in simple words|roman urdu)/i.test(label)) p.classList.add("simple-note");
       else if (/^(simple|short) answer/i.test(label)) p.classList.add("answer-lead");
       else if (/:$/.test(label) && p.textContent.trim() === label) p.classList.add("answer-label");
     });

@@ -28,23 +28,18 @@
       </article>
     </div>`).join("");
 
-  // projects (first 9, then "show all")
+  // projects: the first six here, all of them on the Implementations page
   const projects = P.projects || [];
-  const SHOW = 9;
-  $("project-grid").innerHTML = projects.map((p, i) => `
-    <article class="card project-card reveal${i >= SHOW ? " is-hidden" : ""}">
+  const SHOW = 6;
+  $("project-grid").innerHTML = projects.slice(0, SHOW).map((p) => `
+    <article class="card project-card${p.caseStudy ? " card-link has-case" : ""} reveal">
       <div class="p-top"><span class="p-platform">${esc(p.platform)}</span><span class="p-company">${esc(p.company)}</span></div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.description)}</p>
       <div class="tags">${(p.tech || []).map((t) => `<span class="tag-s">${esc(t)}</span>`).join("")}</div>
+      ${p.caseStudy ? `<a class="tc-go stretched p-case" href="implementation.html?id=${encodeURIComponent(p.id)}" aria-label="Read the case study: ${esc(p.title)}">Read the case study →</a>` : ""}
     </article>`).join("");
-  if (projects.length > SHOW) {
-    $("project-more").innerHTML = `<button type="button" class="btn btn-ghost" id="show-projects">Show all ${projects.length} projects <span class="arr">↓</span></button>`;
-    $("show-projects").addEventListener("click", (e) => {
-      document.querySelectorAll("#project-grid .is-hidden").forEach((el) => { el.classList.remove("is-hidden"); el.classList.add("in"); });
-      e.currentTarget.remove();
-    });
-  }
+  $("project-more").innerHTML = `<a class="btn btn-ghost" href="implementations.html">See all ${projects.length} implementations <span class="arr">→</span></a>`;
 
   // skills
   $("skill-groups").innerHTML = (P.expertise || []).map((g) => `
