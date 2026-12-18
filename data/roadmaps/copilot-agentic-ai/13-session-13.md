@@ -1,40 +1,40 @@
-# Session 13: Azure OpenAI, AI Services, AI Search, Document Intelligence aur Azure ML
+# Session 13: Azure OpenAI, AI Services, AI Search, Document Intelligence and Azure ML
 
-![3D khaaka · Azure AI building blocks](assets/img/roadmap/image18.png)
+![3D sketch · Azure AI building blocks](assets/img/roadmap/image18.png)
 
-3D khaaka · Azure AI building blocks
+3D sketch · Azure AI building blocks
 
-Yeh paanch services Foundry ki "building blocks" hain: Azure OpenAI dimaag (LLM), Foundry Tools aankh-kaan (speech, vision, documents), AI Search yaadasht (knowledge retrieval), Document Intelligence kaghazat parhne wala, aur Azure ML apne models banane ki workshop.
+These five services are Foundry's building blocks: Azure OpenAI is the brain (LLM), Foundry Tools are the eyes and ears (speech, vision, documents), AI Search is the memory (knowledge retrieval), Document Intelligence reads paperwork, and Azure ML is the workshop for building your own models.
 
-## 1. Azure OpenAI Service kya hai?
+## 1. What is Azure OpenAI Service?
 
-Azure OpenAI (ab "Azure OpenAI in Foundry Models") OpenAI ke models — GPT-5.x family, reasoning, realtime voice, embeddings, image — ko Azure ki security, networking, compliance aur SLA ke saath deta hai. Model aap ke Foundry resource mein "deploy" hota hai aur aap us deployment ko API se call karte hain.
+Azure OpenAI (now "Azure OpenAI in Foundry Models") offers OpenAI's models — the GPT-5.x family, reasoning, realtime voice, embeddings, images — with Azure's security, networking, compliance and SLA. A model is "deployed" in your Foundry resource, and you call that deployment through an API.
 
-**OpenAI ki apni API se farq:**
+**How it differs from OpenAI's own API:**
 
-- Entra ID auth, managed identity, RBAC, private networking.
+- Entra ID authentication, managed identity, RBAC, private networking.
 
-- Data residency choices (deployment type se).
+- Data residency choices (through the deployment type).
 
-- Content filters / guardrails built-in.
+- Built-in content filters / guardrails.
 
-- Enterprise agreements, quotas aur Azure billing.
+- Enterprise agreements, quotas and Azure billing.
 
-- Aap ka data OpenAI ko model training ke liye nahi jata.
+- Your data is not sent to OpenAI for model training.
 
-**Deployment types (model deploy karte waqt chunte hain):**
+**Deployment types (chosen when you deploy a model):**
 
-| Type                                      | Data kahan process hota hai            | Billing                          | Kab use karein                                       |
-|-------------------------------------------|----------------------------------------|----------------------------------|------------------------------------------------------|
-| Global Standard                           | Kisi bhi Azure region mein             | Pay-per-token                    | Shuru yahin se; zyada quota, naye models pehle       |
-| Data Zone Standard                        | Sirf US, EU ya APAC data zone ke andar | Pay-per-token                    | Data zone compliance                                 |
-| Standard (regional)                       | Sirf deployment region mein            | Pay-per-token                    | Sakht single-region requirement                      |
-| Global / Data Zone / Regional Provisioned | Upar wale scope ke mutabiq             | Reserved PTU capacity            | Musalsal bhaari, predictable traffic                 |
-| Global / Data Zone Batch                  | Global ya data zone                    | ~50% sasta, 24 ghante turnaround | Bari offline jobs (hazaron emails ki classification) |
+| Type                                      | Where data is processed                     | Billing                              | When to use it                                            |
+|-------------------------------------------|---------------------------------------------|--------------------------------------|-----------------------------------------------------------|
+| Global Standard                           | In any Azure region                         | Pay-per-token                        | Start here; higher quota, new models first                |
+| Data Zone Standard                        | Only inside the US, EU or APAC data zone    | Pay-per-token                        | Data zone compliance                                      |
+| Standard (regional)                       | Only in the deployment region               | Pay-per-token                        | A strict single-region requirement                        |
+| Global / Data Zone / Regional Provisioned | According to the scope above                | Reserved PTU capacity                | Constant heavy, predictable traffic                       |
+| Global / Data Zone Batch                  | Global or data zone                         | ~50% cheaper, 24-hour turnaround     | Large offline jobs (classifying thousands of emails)      |
 
-Data at rest hamesha aap ki Azure geography mein rehta hai; sirf inferencing ki jagah deployment type tay karta hai.
+Data at rest always stays in your Azure geography; the deployment type only decides where inferencing happens.
 
-**Pehli API call (Python, v1 route):**
+**Your first API call (Python, v1 route):**
 
 ```python
 import os
@@ -47,101 +47,101 @@ client = OpenAI(
 
 resp = client.responses.create(
     model="<your-deployment-name>",
-    input="Is customer email ka intent aur priority batao: ...",
+    input="Give the intent and priority of this customer email: ...",
 )
 print(resp.output_text)
 ```
 
-Production mein API key ki jagah Entra ID (managed identity) use karein; endpoint Foundry portal se copy karein.
+In production, use Entra ID (managed identity) instead of an API key; copy the endpoint from the Foundry portal.
 
-## 2. Azure OpenAI ka practical use
+## 2. Practical uses of Azure OpenAI
 
-| Use case       | D365/business misaal                             | Model type                      |
-|----------------|--------------------------------------------------|---------------------------------|
-| Summarization  | Case ya opportunity history ka summary           | Chat model (mini)               |
-| Classification | Email intent, priority, sentiment                | Chat model (nano/mini) ya batch |
-| Extraction     | Email se company, product, budget nikalna (JSON) | Chat model, structured output   |
-| Drafting       | Follow-up email, quote cover letter              | Chat model                      |
-| Reasoning      | Contract risk, multi-step analysis               | Reasoning model                 |
-| Embeddings     | RAG ke liye documents ko vectors mein badalna    | Embedding model                 |
-| Voice          | Call center voice agent                          | Realtime model                  |
-| Code           | Plugins/JS refactor, tests                       | Codex-type model                |
+| Use case       | Dynamics 365/business example                           | Model type                         |
+|----------------|---------------------------------------------------------|------------------------------------|
+| Summarization  | A summary of a case or opportunity history              | Chat model (mini)                  |
+| Classification | Email intent, priority, sentiment                       | Chat model (nano/mini) or batch    |
+| Extraction     | Company, product and budget from an email (JSON)        | Chat model, structured output      |
+| Drafting       | A follow-up email, a quote cover letter                 | Chat model                         |
+| Reasoning      | Contract risk, multi-step analysis                      | Reasoning model                    |
+| Embeddings     | Turning documents into vectors for RAG                  | Embedding model                    |
+| Voice          | A call center voice agent                               | Realtime model                     |
+| Code           | Refactoring plugins/JS, tests                           | Codex-type model                   |
 
 ## 3. Azure AI Services = Foundry Tools
 
-Azure Cognitive Services → Azure AI Services → ab **Foundry Tools**. Yeh prebuilt, fully managed AI capabilities hain.
+Azure Cognitive Services → Azure AI Services → now **Foundry Tools**. These are prebuilt, fully managed AI capabilities.
 
-| Tool                  | Kya karta hai                                          | Misaal                                      |
-|-----------------------|--------------------------------------------------------|---------------------------------------------|
-| Speech                | Speech-to-text, text-to-speech, speech translation     | Call recordings ka transcript, voice agents |
-| Language              | Sentiment, entities, PII detection, summarization, CLU | Case notes se PII mask karna                |
-| Translator            | 100+ languages                                         | Urdu customer email ko English mein         |
-| Vision                | Image analysis, OCR                                    | Damaged-product photo check                 |
-| Document Intelligence | Documents se text, tables, key-value pairs             | Invoice se line items                       |
-| Content Understanding | Documents, images, audio, video se structured output   | Call recording se case fields               |
-| Content Safety        | Harmful content aur prompt attacks detect              | Customer-facing agent ki safety             |
+| Tool                  | What it does                                               | Example                                       |
+|-----------------------|------------------------------------------------------------|-----------------------------------------------|
+| Speech                | Speech-to-text, text-to-speech, speech translation         | Transcripts of call recordings, voice agents  |
+| Language              | Sentiment, entities, PII detection, summarization, CLU     | Masking PII in case notes                     |
+| Translator            | 100+ languages                                             | An Urdu customer email into English           |
+| Vision                | Image analysis, OCR                                        | Checking a damaged-product photo              |
+| Document Intelligence | Text, tables and key-value pairs from documents            | Line items from an invoice                    |
+| Content Understanding | Structured output from documents, images, audio and video  | Case fields from a call recording             |
+| Content Safety        | Detects harmful content and prompt attacks                 | Safety for a customer-facing agent            |
 
-Retired services se bachein: LUIS, QnA Maker, Content Moderator, Metrics Advisor — purane tutorials inhein use karte hain.
+Avoid retired services: LUIS, QnA Maker, Content Moderator, Metrics Advisor — older tutorials still use them.
 
-## 4. Azure AI Search kya hai?
+## 4. What is Azure AI Search?
 
-Azure AI Search enterprise search aur retrieval engine hai — RAG ki reedh ki haddi, aur Foundry IQ isi par chalta hai.
+Azure AI Search is an enterprise search and retrieval engine — the backbone of RAG, and Foundry IQ runs on it.
 
-- **Index:** documents ke chunks, fields aur vectors.
+- **Index:** document chunks, fields and vectors.
 
-- **Indexers:** Blob Storage, SharePoint, SQL, Cosmos DB jaise sources se khud data kheenchna.
+- **Indexers:** pull data automatically from sources such as Blob Storage, SharePoint, SQL and Cosmos DB.
 
-- **Integrated vectorization:** chunking aur embeddings indexing pipeline mein hi.
+- **Integrated vectorization:** chunking and embeddings inside the indexing pipeline.
 
-- **Hybrid search + semantic ranker:** keyword + vector, phir meaning ke hisaab se re-ranking.
+- **Hybrid search + semantic ranker:** keyword + vector, then re-ranking by meaning.
 
-- **Agentic retrieval / knowledge bases:** mushkil sawal ko kai sub-queries mein tod kar jawab ke liye behtar context.
+- **Agentic retrieval / knowledge bases:** splits a hard question into several sub-queries to get better context for the answer.
 
-- **Security trimming:** user ko sirf woh documents milen jin ki use permission ho.
+- **Security trimming:** users only get the documents they have permission to see.
 
-Detail aur steps Session 16 mein.
+Details and steps are in Session 16.
 
-## 5. Document Intelligence kya hai?
+## 5. What is Document Intelligence?
 
-Document Intelligence scanned ya digital documents se structured data nikalta hai.
+Document Intelligence extracts structured data from scanned or digital documents.
 
 - **Read/Layout:** text, tables, paragraphs, selection marks.
 
-- **Prebuilt models:** invoice, receipt, ID document, tax forms aur dusre.
+- **Prebuilt models:** invoices, receipts, ID documents, tax forms and more.
 
-- **Custom models:** apne forms par train (extraction aur classification).
+- **Custom models:** trained on your own forms (extraction and classification).
 
-- **Output:** JSON jo seedha Dataverse rows ya flow mein ja sake.
+- **Output:** JSON that can go straight into Dataverse rows or a flow.
 
-**D365 misaal:** supplier invoice email attachment → Document Intelligence → Dataverse "Vendor Invoice" row + line items → mismatch ho to approval.
+**Dynamics 365 example:** a supplier invoice email attachment → Document Intelligence → a Dataverse "Vendor Invoice" row + line items → approval if there's a mismatch.
 
-Multimodal (audio/video/images) ke liye **Content Understanding**, sirf documents aur forms ke liye **Document Intelligence**.
+Use **Content Understanding** for multimodal content (audio/video/images) and **Document Intelligence** for documents and forms only.
 
-## 6. Azure Machine Learning kya hai?
+## 6. What is Azure Machine Learning?
 
-Azure ML data scientists ka platform hai: apne data par custom models train karna, experiments, pipelines, MLOps aur deployment.
+Azure ML is the data scientists' platform: training custom models on your own data, experiments, pipelines, MLOps and deployment.
 
-| Kab Azure ML                                           | Kab Foundry Tools ya Foundry Models                    |
-|--------------------------------------------------------|--------------------------------------------------------|
-| Tabular prediction: churn, lead score, demand forecast | Language, documents, speech, vision ke tayyar features |
-| Apna data, apna algorithm, full MLOps                  | Prompt + LLM se jaldi solution                         |
-| Data science team maujood                              | App/agent developers                                   |
+| When to use Azure ML                                      | When to use Foundry Tools or Foundry Models                      |
+|-----------------------------------------------------------|------------------------------------------------------------------|
+| Tabular prediction: churn, lead score, demand forecast    | Ready-made features for language, documents, speech and vision   |
+| Your own data, your own algorithm, full MLOps             | A fast solution with a prompt + LLM                              |
+| A data science team is in place                           | App/agent developers                                             |
 
-Azure ML ab Foundry platform ka hissa hai, magar aap ke goal (agents + CRM) ke liye pehle Foundry Models, Agent Service aur AI Search seekhein; Azure ML baad mein.
+Azure ML is now part of the Foundry platform, but for the goal of agents + CRM, learn Foundry Models, Agent Service and AI Search first; Azure ML can come later.
 
-## 7. Kaunsi service kab chunein?
+## 7. Which service should you choose when?
 
-| Requirement                       | Pehli choice                  |
-|-----------------------------------|-------------------------------|
-| Text samajhna, likhna, faisla     | Azure OpenAI (Foundry Models) |
-| Invoice/form se fields            | Document Intelligence         |
-| Audio/video se structured data    | Content Understanding         |
-| Hazaron documents par sawal-jawab | Azure AI Search / Foundry IQ  |
-| Translation, speech               | Translator, Speech            |
-| PII masking, sentiment            | Language                      |
-| Numbers par prediction            | Azure Machine Learning        |
+| Requirement                                  | First choice                  |
+|----------------------------------------------|-------------------------------|
+| Understanding, writing, deciding about text  | Azure OpenAI (Foundry Models) |
+| Fields from an invoice/form                  | Document Intelligence         |
+| Structured data from audio/video             | Content Understanding         |
+| Q&A over thousands of documents              | Azure AI Search / Foundry IQ  |
+| Translation, speech                          | Translator, Speech            |
+| PII masking, sentiment                       | Language                      |
+| Predictions on numbers                       | Azure Machine Learning        |
 
-**Sources aur official links**
+**Sources and official links**
 
 - [Deployment types for Foundry Models](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types)
 

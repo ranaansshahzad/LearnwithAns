@@ -1,104 +1,104 @@
 # Session 12: Microsoft Foundry (Azure AI Foundry)
 
-![3D khaaka · Microsoft Foundry ke hisse](assets/img/roadmap/image17.png)
+![3D sketch · the parts of Microsoft Foundry](assets/img/roadmap/image17.png)
 
-3D khaaka · Microsoft Foundry ke hisse
+3D sketch · the parts of Microsoft Foundry
 
-Microsoft Foundry (pehle Azure AI Foundry) Azure par AI apps aur agents banane ki "factory" hai: models, agents, tools, knowledge, evaluation aur governance ek hi Azure resource ke neeche. Copilot Studio agar business-process agents ka low-code ghar hai, to Foundry pro-code AI ka.
+Microsoft Foundry (formerly Azure AI Foundry) is the "factory" for building AI apps and agents on Azure: models, agents, tools, knowledge, evaluation and governance under one Azure resource. If Copilot Studio is the low-code home of business-process agents, Foundry is the home of pro-code AI.
 
-## 1. Microsoft Foundry kya hai?
+## 1. What is Microsoft Foundry?
 
-Foundry ek unified Azure platform-as-a-service hai jo agents, models aur tools ko ek management grouping mein rakhta hai, tracing, monitoring, evaluations aur enterprise setup ke saath. RBAC, networking aur policies ek hi Azure resource par lagte hain.
+Foundry is a unified Azure platform-as-a-service that keeps agents, models and tools in one management grouping, with tracing, monitoring, evaluations and enterprise setup. RBAC, networking and policies apply to a single Azure resource.
 
-**Naam badalne ki history (interview mein zaroor poochte hain):**
+**The history of name changes (often asked in interviews):**
 
-| Pehle                                             | Ab                                                       |
-|---------------------------------------------------|----------------------------------------------------------|
-| Azure AI Studio → Azure AI Foundry                | Microsoft Foundry                                        |
-| Azure Cognitive Services → Azure AI Services      | Foundry Tools                                            |
-| Hub + Azure OpenAI + AI Services (alag resources) | Ek Foundry resource, andar projects                      |
-| Assistants API (threads, runs)                    | Responses API (conversations, responses, agent versions) |
-| Har mahine naya api-version                       | Stable v1 routes (/openai/v1/)                           |
+| Before                                                | Now                                                      |
+|-------------------------------------------------------|----------------------------------------------------------|
+| Azure AI Studio → Azure AI Foundry                    | Microsoft Foundry                                        |
+| Azure Cognitive Services → Azure AI Services          | Foundry Tools                                            |
+| Hub + Azure OpenAI + AI Services (separate resources) | One Foundry resource, with projects inside               |
+| Assistants API (threads, runs)                        | Responses API (conversations, responses, agent versions) |
+| A new api-version every month                         | Stable v1 routes (/openai/v1/)                           |
 
-Purane hub-based projects "Foundry (classic)" portal mein milte hain; naya kaam Foundry projects par hota hai. Maujooda Azure OpenAI resource ko endpoint aur keys rakhte hue Foundry resource mein upgrade kiya ja sakta hai.
+Older hub-based projects are in the "Foundry (classic)" portal; new work happens in Foundry projects. An existing Azure OpenAI resource can be upgraded to a Foundry resource while keeping its endpoint and keys.
 
-## 2. Foundry ke main components
+## 2. The main components of Foundry
 
-| Component                        | Kya karta hai                                                                                                           | Misaal                                         |
-|----------------------------------|-------------------------------------------------------------------------------------------------------------------------|------------------------------------------------|
-| **Foundry Models**               | 10,000+ models ka catalog: Microsoft, OpenAI, Anthropic, Meta, Mistral, DeepSeek aur dusre; model router aur benchmarks | Ek task ke liye GPT, dusre ke liye sasta model |
-| **Foundry Agent Service**        | Prompt agents, voice agents aur hosted agents ko chalana, scale aur publish karna                                       | CRM case-triage agent (Session 14)             |
-| **Foundry Tools**                | Speech, Language, Translator, Vision, Document Intelligence, Content Safety                                             | Invoice OCR, Urdu-English translation          |
-| **Foundry IQ**                   | Enterprise knowledge par agentic retrieval (Azure AI Search par based), citations ke saath                              | SharePoint contracts par RAG                   |
-| **Toolboxes aur tool catalog**   | Web search, file search, code interpreter, MCP servers, OpenAPI, functions — ek managed MCP endpoint par                | Dataverse MCP server ko agent ka tool banana   |
-| **Observability aur evaluation** | Tracing, evaluations, dashboards, agent optimizer                                                                       | Har release se pehle quality check             |
-| **Foundry Control Plane**        | Identity, policy, security, cost aur agents ki fleet ka governance                                                      | Kaunse models aur tools allowed hain           |
-| **Foundry Local**                | Models device ya apne server par chalana                                                                                | Offline ya edge scenarios                      |
-| **Azure Machine Learning**       | Classic ML aur custom model training (Foundry ka hissa)                                                                 | Churn prediction model                         |
+| Component                        | What it does                                                                                                                   | Example                                             |
+|----------------------------------|--------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------|
+| **Foundry Models**               | A catalog of 10,000+ models: Microsoft, OpenAI, Anthropic, Meta, Mistral, DeepSeek and others; a model router and benchmarks   | GPT for one task, a cheaper model for another       |
+| **Foundry Agent Service**        | Runs, scales and publishes prompt agents, voice agents and hosted agents                                                       | A CRM case-triage agent (Session 14)                |
+| **Foundry Tools**                | Speech, Language, Translator, Vision, Document Intelligence, Content Safety                                                    | Invoice OCR, Urdu-English translation               |
+| **Foundry IQ**                   | Agentic retrieval over enterprise knowledge (based on Azure AI Search), with citations                                         | RAG over SharePoint contracts                       |
+| **Toolboxes and tool catalog**   | Web search, file search, code interpreter, MCP servers, OpenAPI, functions — on one managed MCP endpoint                        | Making the Dataverse MCP server an agent's tool     |
+| **Observability and evaluation** | Tracing, evaluations, dashboards, agent optimizer                                                                              | A quality check before every release                |
+| **Foundry Control Plane**        | Governance of identity, policy, security, cost and the fleet of agents                                                         | Which models and tools are allowed                  |
+| **Foundry Local**                | Running models on a device or your own server                                                                                  | Offline or edge scenarios                           |
+| **Azure Machine Learning**       | Classic ML and custom model training (part of Foundry)                                                                         | A churn prediction model                            |
 
-## 3. Foundry ka resource model
+## 3. Foundry's resource model
 
-1.  Azure subscription mein **Foundry resource** banayein (region chunein).
+1.  Create a **Foundry resource** in your Azure subscription (choose a region).
 
-2.  Us ke andar **projects** — har team ya use case ka alag project.
+2.  Inside it, **projects** — a separate project for each team or use case.
 
-3.  Project mein **model deployments**, **agents**, **connections** (AI Search, storage, MCP servers) aur **evaluations**.
+3.  A project holds **model deployments**, **agents**, **connections** (AI Search, storage, MCP servers) and **evaluations**.
 
-4.  Access RBAC se: kaun model deploy kare, kaun agent chalaye.
+4.  Access through RBAC: who can deploy models and who can run agents.
 
-5.  Portal: [ai.azure.com](https://ai.azure.com); code se: project endpoint + SDK.
+5.  Portal: [ai.azure.com](https://ai.azure.com); from code: the project endpoint + SDK.
 
-## 4. Foundry kis kaam aata hai?
+## 4. What is Foundry used for?
 
-- **Custom AI apps:** apni web/mobile app mein chat, summarization, extraction.
+- **Custom AI apps:** chat, summarization and extraction inside your own web or mobile app.
 
-- **Pro-code agents:** apni orchestration logic, multi-agent systems, custom protocols.
+- **Pro-code agents:** your own orchestration logic, multi-agent systems, custom protocols.
 
-- **RAG at scale:** lakhon documents par knowledge base, permissions ke saath.
+- **RAG at scale:** a knowledge base over millions of documents, with permissions.
 
-- **Document processing:** invoices, contracts, forms se structured data.
+- **Document processing:** structured data from invoices, contracts and forms.
 
-- **Voice agents:** call center ke liye real-time voice agents.
+- **Voice agents:** real-time voice agents for call centers.
 
-- **Model choice aur tuning:** models compare, fine-tune, evaluate aur route karna.
+- **Model choice and tuning:** comparing, fine-tuning, evaluating and routing models.
 
-- **Governance:** organization ke saare agents aur models ka ek control plane.
+- **Governance:** one control plane for all of an organization's agents and models.
 
-## 5. Foundry ke developer surfaces
+## 5. Foundry's developer surfaces
 
-| Surface                             | Kis ke liye                                                                     |
-|-------------------------------------|---------------------------------------------------------------------------------|
-| Foundry portal                      | Models explore karna, playground, bina code prompt agent                        |
-| SDKs (Python, C#, JavaScript, Java) | Applications aur agents code mein                                               |
-| Azure Developer CLI (azd)           | Hosted agent projects scaffold, test aur deploy                                 |
-| VS Code + Foundry extension         | Editor mein agents build aur debug                                              |
-| Coding agents + MCP                 | GitHub Copilot ya Claude Code se Foundry chalana (Foundry Skill aur MCP server) |
+| Surface                             | What it's for                                                                       |
+|-------------------------------------|-------------------------------------------------------------------------------------|
+| Foundry portal                      | Exploring models, the playground, a prompt agent without code                       |
+| SDKs (Python, C#, JavaScript, Java) | Applications and agents in code                                                     |
+| Azure Developer CLI (azd)           | Scaffolding, testing and deploying hosted agent projects                            |
+| VS Code + Foundry extension         | Building and debugging agents in the editor                                         |
+| Coding agents + MCP                 | Driving Foundry from GitHub Copilot or Claude Code (Foundry Skill and MCP server)   |
 
-Aap ke liye: C# SDK se shuru karein — plugins ki wajah se C# aap ki mazboot zubaan hai.
+Tip: Dynamics 365 developers usually know C# well from writing plugins, so the C# SDK is a good place to start.
 
-## 6. Foundry aur Copilot Studio mein farq
+## 6. Foundry vs Copilot Studio
 
-| Pehlu         | Copilot Studio                                           | Microsoft Foundry                                        |
-|---------------|----------------------------------------------------------|----------------------------------------------------------|
-| Asal audience | Makers, Power Platform/D365 developers                   | Pro developers, AI engineers, data scientists            |
-| Build style   | Low-code canvas, topics, Power Fx, CLI                   | Code-first (SDKs, containers) + portal                   |
-| Hosting       | Power Platform environments                              | Azure subscription, Foundry resource                     |
-| Data          | Dataverse, SharePoint, 1,000+ Power Platform connectors  | Foundry IQ, AI Search, Azure data services, MCP, OpenAPI |
-| Models        | Microsoft-managed choices + bring your own Foundry model | Poora catalog, fine-tuning, model router                 |
-| Channels      | Teams, M365 Copilot, website, Power Pages, D365          | API endpoint, Teams/M365 Copilot publish, A2A, apps      |
-| ALM           | Solutions, pipelines                                     | Azure DevOps/GitHub, Bicep, azd                          |
-| Billing       | Copilot Credits (Power Platform)                         | Azure consumption: tokens, tools, compute                |
-| Governance    | PPAC, DLP, Agent 365                                     | Azure RBAC, Policy, Foundry Control Plane, Agent 365     |
+| Aspect        | Copilot Studio                                             | Microsoft Foundry                                         |
+|---------------|------------------------------------------------------------|-----------------------------------------------------------|
+| Core audience | Makers, Power Platform/Dynamics 365 developers             | Pro developers, AI engineers, data scientists             |
+| Build style   | Low-code canvas, topics, Power Fx, CLI                     | Code-first (SDKs, containers) + portal                    |
+| Hosting       | Power Platform environments                                | Azure subscription, Foundry resource                      |
+| Data          | Dataverse, SharePoint, 1,000+ Power Platform connectors    | Foundry IQ, AI Search, Azure data services, MCP, OpenAPI  |
+| Models        | Microsoft-managed choices + bring your own Foundry model   | The full catalog, fine-tuning, model router               |
+| Channels      | Teams, Microsoft 365 Copilot, website, Power Pages, D365   | API endpoint, Teams/M365 Copilot publishing, A2A, apps    |
+| ALM           | Solutions, pipelines                                       | Azure DevOps/GitHub, Bicep, azd                           |
+| Billing       | Copilot Credits (Power Platform)                           | Azure consumption: tokens, tools, compute                 |
+| Governance    | Power Platform admin center, DLP, Agent 365                | Azure RBAC, Policy, Foundry Control Plane, Agent 365      |
 
-**Kab kya chunein:**
+**When to choose which:**
 
-- Business process, CRM data, Teams users, jaldi delivery → **Copilot Studio**.
+- Business processes, CRM data, Teams users, fast delivery → **Copilot Studio**.
 
-- Custom code, bari RAG, apni orchestration, fine-tuned model, ya API ke peeche AI → **Foundry**.
+- Custom code, large-scale RAG, your own orchestration, a fine-tuned model, or AI behind an API → **Foundry**.
 
-- Enterprise scenario jahan dono chahiye → Copilot Studio front door, Foundry agent backend (Session 17).
+- An enterprise scenario that needs both → Copilot Studio as the front door, a Foundry agent as the backend (Session 17).
 
-**Sources aur official links**
+**Sources and official links**
 
 - [What is Microsoft Foundry?](https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry) (Microsoft Learn, updated Sept 2026)
 

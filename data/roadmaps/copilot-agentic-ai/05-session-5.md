@@ -1,10 +1,10 @@
 # Session 5: Practical Projects – Beginner to Advanced
 
-![3D khaaka · 9 projects, 3 levels](assets/img/roadmap/image8.png)
+![3D sketch · 9 projects, 3 levels](assets/img/roadmap/image8.png)
 
-3D khaaka · 9 projects, 3 levels
+3D sketch · 9 projects, 3 levels
 
-9 projects hain, har level par 3. Har project pichle wale par banta hai, aur har ek portfolio mein ek alag skill dikhata hai. Project 4 aap ke current CRM assistant kaam ke sab se qareeb hai.
+There are 9 projects, 3 at each level. Each project builds on the previous one, and each shows a different skill in your portfolio. Project 4 is closest to a real-world CRM assistant.
 
 | \#  | Project                                 | Level        | Main skill                                    |
 |-----|-----------------------------------------|--------------|-----------------------------------------------|
@@ -22,250 +22,250 @@
 
 ### Project 1: Company Knowledge Agent (Teams)
 
-- **Purpose:** sales aur support team ke product aur policy sawalon ke fori, cited jawab.
+- **Purpose:** instant, cited answers to the sales and support teams' product and policy questions.
 
-- **Business problem:** seniors ka waqt FAQ par zaya hota hai; naye joiners der se productive hote hain.
+- **Business problem:** senior staff lose time on FAQs; new joiners take longer to become productive.
 
-- **Tools:** Copilot Studio, SharePoint (knowledge), Teams aur Microsoft 365 Copilot channel.
+- **Tools:** Copilot Studio, SharePoint (knowledge), Teams and the Microsoft 365 Copilot channel.
 
-- **Architecture:** User (Teams) → Copilot Studio agent → SharePoint documents → source ke saath jawab; jawab na mile to escalation topic.
+- **Architecture:** User (Teams) → Copilot Studio agent → SharePoint documents → an answer with its source; if no answer is found, an escalation topic.
 
 - **Steps:**
 
-  1.  SharePoint library mein 10–20 documents (pricing policy, product sheets, SLAs).
+  1.  Put 10–20 documents in a SharePoint library (pricing policy, product sheets, SLAs).
 
-  2.  Copilot Studio → New agent → natural language mein describe karein.
+  2.  Copilot Studio → New agent → describe it in natural language.
 
-  3.  SharePoint ko knowledge source add karein.
+  3.  Add SharePoint as a knowledge source.
 
-  4.  Instructions: hamesha source batao, andaza mat lagao, na pata ho to escalate karo.
+  4.  Instructions: always cite the source, never guess, and escalate when you don't know.
 
-  5.  "Talk to a human" topic: support lead ko Teams message.
+  5.  A "Talk to a human" topic: a Teams message to the support lead.
 
-  6.  20 sawalon ka golden test set bana kar test karein.
+  6.  Build a golden test set of 20 questions and test.
 
-  7.  Teams aur Microsoft 365 Copilot par publish; analytics dekhein.
+  7.  Publish to Teams and Microsoft 365 Copilot; review the analytics.
 
-- **D365 integration:** version 2 mein product catalog wali Dataverse table ko knowledge mein add karein.
+- **Dynamics 365 integration:** in version 2, add the product catalog Dataverse table to the knowledge.
 
 ### Project 2: Email-to-CRM AI Flow
 
-- **Purpose:** shared mailbox ki emails ko AI se classify kar ke D365 mein sahi record banana.
+- **Purpose:** classify shared-mailbox emails with AI and create the right record in Dynamics 365.
 
-- **Business problem:** manual triage aur data entry; emails gum ho jati hain.
+- **Business problem:** manual triage and data entry; emails get lost.
 
 - **Tools:** Power Automate, prompt builder (AI prompt), Dataverse connector, Outlook shared mailbox, Teams.
 
-- **Architecture:** Shared mailbox → flow trigger → AI prompt (JSON: intent, sentiment, summary, company, product) → Switch on intent → Lead, Case ya Email activity create → Teams notification.
+- **Architecture:** Shared mailbox → flow trigger → AI prompt (JSON: intent, sentiment, summary, company, product) → Switch on intent → create a Lead, Case or Email activity → Teams notification.
 
 - **Steps:**
 
-  1.  Prompt builder mein prompt banayein jo sirf JSON return kare; 10 sample emails par test.
+  1.  In the prompt builder, create a prompt that returns only JSON; test it on 10 sample emails.
 
-  2.  Flow: "When a new email arrives in a shared mailbox".
+  2.  Flow trigger: "When a new email arrives in a shared mailbox".
 
-  3.  Prompt run karein, Parse JSON karein.
+  3.  Run the prompt and parse the JSON.
 
-  4.  Intent ke hisaab se Dataverse rows create karein (regarding set karein).
+  4.  Create Dataverse rows based on the intent (set "regarding").
 
-  5.  Scope blocks se try/catch error handling.
+  5.  Try/catch error handling with scope blocks.
 
-  6.  30 real-style emails se end-to-end test.
+  6.  Test end to end with 30 realistic emails.
 
-- **D365 integration:** Lead, Case aur Email activity; owner assignment rules.
+- **Dynamics 365 integration:** Lead, Case and Email activity; owner assignment rules.
 
-- **Aap ke liye:** yeh aap ke maujooda meeting → Call Log flows ka agla qadam hai. Billing Copilot Credits par hogi.
+- **Next step:** this is the natural next step after meeting → Call Log flows. Billing is in Copilot Credits.
 
 ### Project 3: AI-enabled Model-Driven App
 
-- **Purpose:** maujooda model-driven/D365 app mein AI features on kar ke users ka waqt bachana.
+- **Purpose:** turn on AI features in an existing model-driven/Dynamics 365 app to save users time.
 
-- **Business problem:** users ko record ka context samajhne mein der lagti hai.
+- **Business problem:** users take too long to understand a record's context.
 
 - **Tools:** Power Apps (model-driven), generative pages, Power Platform admin center (Copilot settings).
 
-- **Architecture:** Account form → row summary + Microsoft 365 Copilot chat → "Account Health" generative page tab (recordId se context).
+- **Architecture:** Account form → row summary + Microsoft 365 Copilot chat → an "Account Health" generative page tab (context through the recordId).
 
 - **Steps:**
 
-  1.  Admin center mein environment ki Copilot settings on karein.
+  1.  Turn on the environment's Copilot settings in the admin center.
 
-  2.  Account ke liye row summary configure karein.
+  2.  Configure a row summary for Account.
 
-  3.  Generative page banayein: open cases, last 5 activities, risk summary.
+  3.  Build a generative page: open cases, the last 5 activities, a risk summary.
 
-  4.  Page ko Account form ke tab mein embed karein.
+  4.  Embed the page in a tab on the Account form.
 
-  5.  Alag security roles wale users se test karein.
+  5.  Test with users who have different security roles.
 
-- **D365 integration:** seedha D365 Sales/Service app ke andar.
+- **Dynamics 365 integration:** directly inside the Dynamics 365 Sales/Service app.
 
 ## Level 2 — Intermediate
 
 ### Project 4: CRM Sales Assistant (Ask + Act)
 
-- **Purpose:** seller natural language mein CRM se poochein aur update karein — Teams, Microsoft 365 Copilot ya D365 app se.
+- **Purpose:** sellers ask about and update the CRM in natural language — from Teams, Microsoft 365 Copilot or the Dynamics 365 app.
 
-- **Business problem:** data dhoondne aur update karne mein waqt; CRM adoption kam.
+- **Business problem:** time lost finding and updating data; low CRM adoption.
 
 - **Tools:** Copilot Studio (Microsoft Copilot harness), Dataverse (knowledge + tools), Power Automate workflows, prompt builder, Teams, model-driven app, Entra ID.
 
-- **Architecture:** neeche diagram dekhein.
+- **Architecture:** see the diagram below.
 
 - **Steps:**
 
-  1.  Use cases likhein: 10 sawal (Ask) aur 5 actions (Act).
+  1.  Write the use cases: 10 questions (Ask) and 5 actions (Act).
 
-  2.  Solution aur DEV environment.
+  2.  A solution and a DEV environment.
 
-  3.  Agent banayein; **user authentication** on, taa ke Dataverse security roles apply hon.
+  3.  Build the agent; turn on **user authentication** so Dataverse security roles apply.
 
-  4.  Knowledge: Account, Contact, Opportunity, Activity tables (sirf zaroori columns).
+  4.  Knowledge: the Account, Contact, Opportunity and Activity tables (only the columns you need).
 
   5.  Tools: Create Task, Update Opportunity stage, Log Call (workflow), Draft Email (prompt).
 
-  6.  Har write se pehle confirmation topic.
+  6.  A confirmation topic before every write.
 
-  7.  30-prompt evaluation set, jis mein security tests bhi hon (user A, user B ke records na dekh sake).
+  7.  A 30-prompt evaluation set that includes security tests (user A can't see user B's records).
 
-  8.  Teams aur Microsoft 365 Copilot par publish; model-driven app mein agent add.
+  8.  Publish to Teams and Microsoft 365 Copilot; add the agent to the model-driven app.
 
-  9.  Solution, environment variables aur pipeline se UAT/Prod.
+  9.  UAT/Prod through a solution, environment variables and a pipeline.
 
-  10. Analytics aur Copilot Credits monitor karein.
+  10. Monitor analytics and Copilot Credits.
 
-- **D365 integration:** Dataverse ke zariye native; ek hi agent teen channels par.
+- **Dynamics 365 integration:** native through Dataverse; one agent on three channels.
 
-![Project 4 architecture · channels, agent, knowledge aur tools](assets/img/roadmap/image9.png)
+![Project 4 architecture · channels, agent, knowledge and tools](assets/img/roadmap/image9.png)
 
-Project 4 architecture · channels, agent, knowledge aur tools
+Project 4 architecture · channels, agent, knowledge and tools
 
-Seller kisi bhi channel se poochta hai; agent user ki identity se Dataverse padhta (knowledge) aur confirmation ke baad likhta (tools) hai.
+The seller asks from any channel; the agent reads Dataverse with the user's identity (knowledge) and writes after confirmation (tools).
 
 ### Project 5: Lead Qualification & Follow-up Agent
 
-- **Purpose:** har naye lead ko minutes mein research, score, assign aur follow-up.
+- **Purpose:** research, score, assign and follow up every new lead within minutes.
 
-- **Business problem:** lead response slow; qualification har seller ki apni marzi se.
+- **Business problem:** slow lead response; qualification depends on each seller's own judgement.
 
-- **Tools:** Copilot Studio (trigger), Dataverse, web research tool, BANT scoring prompt, workflows, Outlook, Teams approvals.
+- **Tools:** Copilot Studio (trigger), Dataverse, a web research tool, a BANT scoring prompt, workflows, Outlook, Teams approvals.
 
-- **Architecture:** Lead created (trigger) → agent → research → scoring prompt → lead update (score, rating, reasoning note) → owner assign → email draft → Teams approval → send → X din baad follow-up check.
+- **Architecture:** Lead created (trigger) → agent → research → scoring prompt → lead update (score, rating, reasoning note) → assign owner → email draft → Teams approval → send → follow-up check after X days.
 
 - **Steps:**
 
-  1.  ICP aur BANT rules likhein (aap ke business ke hisaab se).
+  1.  Write the ICP and BANT rules (for your business).
 
-  2.  Dataverse "row added" trigger ke saath autonomous agent.
+  2.  An autonomous agent with a Dataverse "row added" trigger.
 
   3.  Tools: research, scoring prompt (JSON output), update lead, assign, draft email.
 
-  4.  Approval workflow: seller Teams mein approve ya edit kare.
+  4.  Approval workflow: the seller approves or edits in Teams.
 
-  5.  Scheduled workflow: jawab na aaye to reminder draft aur task.
+  5.  Scheduled workflow: if there's no reply, draft a reminder and create a task.
 
-  6.  50 test leads par accuracy aur false positives check karein.
+  6.  Check accuracy and false positives on 50 test leads.
 
-- **Interview angle:** yahi kaam OOB Sales Qualification Agent bhi karta hai — kab configure karein aur kab custom banayein, yeh batana seekhein (Session 4).
+- **Interview angle:** the out-of-the-box Sales Qualification Agent does the same job — learn to explain when to configure it and when to build a custom agent (Session 4).
 
 ### Project 6: Customer Support Agent on Power Pages
 
-- **Purpose:** 24/7 customer self-service portal.
+- **Purpose:** a 24/7 customer self-service portal.
 
-- **Business problem:** support load zyada; simple sawalon par bhi der.
+- **Business problem:** a heavy support load; delays even on simple questions.
 
-- **Tools:** Power Pages, Copilot Studio, Dataverse (KB articles, Case, Order), D365 Customer Service / Contact Center.
+- **Tools:** Power Pages, Copilot Studio, Dataverse (KB articles, Case, Order), Dynamics 365 Customer Service / Contact Center.
 
-- **Architecture:** Visitor → site agent (web roles) → KB se jawab → signed-in user ke liye tools (order status, case create) → zaroorat par live agent handoff → Case Management Agent aage case sambhalta hai.
+- **Architecture:** Visitor → site agent (web roles) → answers from the knowledge base → tools for signed-in users (order status, create case) → live agent handoff when needed → the Case Management Agent takes the case forward.
 
 - **Steps:**
 
-  1.  Power Pages site aur authentication setup.
+  1.  Set up the Power Pages site and authentication.
 
-  2.  Site agent on karein; phir apna Copilot Studio agent add karein.
+  2.  Turn on the site agent; then add your own Copilot Studio agent.
 
-  3.  Web roles: anonymous ko sirf FAQ, signed-in ko order aur case tools.
+  3.  Web roles: anonymous users get only FAQs; signed-in users get the order and case tools.
 
   4.  Tools: order lookup (Dataverse), create case (Dataverse).
 
-  5.  Escalation topic se live agent handoff.
+  5.  Live agent handoff through an escalation topic.
 
-  6.  Test: anonymous vs signed-in, galat order number, gussa customer.
+  6.  Test: anonymous vs signed in, a wrong order number, an angry customer.
 
-- **D365 integration:** cases seedha D365 Customer Service queues mein.
+- **Dynamics 365 integration:** cases go straight into Dynamics 365 Customer Service queues.
 
 ## Level 3 — Advanced
 
 ### Project 7: Multi-Agent Sales Ops System
 
-- **Purpose:** lead se quote aur follow-up tak ka process specialist agents mein baant kar chalana.
+- **Purpose:** run the process from lead to quote and follow-up by splitting it among specialist agents.
 
-- **Business problem:** kaam CRM, ERP aur email mein bikhra hai; har handoff par der.
+- **Business problem:** work is scattered across CRM, ERP and email; every handoff adds delay.
 
-- **Tools:** Copilot Studio multi-agent orchestration, D365 Sales, pricing/ERP API (custom connector), MCP servers (Dataverse, Sales), Agent 365, Power Platform pipelines.
+- **Tools:** Copilot Studio multi-agent orchestration, Dynamics 365 Sales, a pricing/ERP API (custom connector), MCP servers (Dataverse, Sales), Agent 365, Power Platform pipelines.
 
-- **Architecture:** Orchestrator agent → Research agent (web + CRM), Quote agent (pricing API + Dataverse Quote), Follow-up agent (email + tasks), Policy check (rules prompt) → discount aur send par human approval → Dataverse system of record → Agent 365 monitoring.
+- **Architecture:** Orchestrator agent → Research agent (web + CRM), Quote agent (pricing API + Dataverse Quote), Follow-up agent (email + tasks), Policy check (rules prompt) → human approval for discounts and sending → Dataverse as the system of record → Agent 365 monitoring.
 
 - **Steps:**
 
-  1.  Har agent ki zimmedari aur boundaries likhein.
+  1.  Write down each agent's responsibilities and boundaries.
 
-  2.  Har child agent alag banayein aur alag test karein.
+  2.  Build each child agent separately and test it separately.
 
-  3.  Orchestrator mein connect karein; context passing define karein.
+  3.  Connect them in the orchestrator; define how context is passed.
 
-  4.  Har agent ko apni identity aur least-privilege role dein.
+  4.  Give each agent its own identity and a least-privilege role.
 
-  5.  Evaluation: per-agent aur end-to-end test sets.
+  5.  Evaluation: per-agent and end-to-end test sets.
 
-  6.  Copilot Credits ka cost estimate aur Agent 365 spending limits.
+  6.  A Copilot Credits cost estimate and Agent 365 spending limits.
 
 ### Project 8: Autonomous Case Triage Agent
 
-- **Purpose:** aane wale cases ko classify, prioritize aur route karna; simple cases khud resolve.
+- **Purpose:** classify, prioritize and route incoming cases; resolve simple cases automatically.
 
-- **Business problem:** zyada volume, SLA breaches, reps repetitive kaam mein phanse hue.
+- **Business problem:** high volume, SLA breaches, and reps stuck in repetitive work.
 
-- **Tools:** Copilot Studio (case created trigger), Microsoft Foundry (classification model, jaise Microsoft-Decision-1.1, aur evaluations), Foundry IQ ya Azure AI Search (RAG), D365 Customer Service.
+- **Tools:** Copilot Studio (case-created trigger), Microsoft Foundry (a classification model such as Microsoft-Decision-1.1, plus evaluations), Foundry IQ or Azure AI Search (RAG), Dynamics 365 Customer Service.
 
-- **Architecture:** Case created → agent → classify (intent, priority, confidence) → KB retrieval (RAG) → confidence high aur case simple ho to resolve + reply, warna reply draft + route → quality review.
+- **Architecture:** Case created → agent → classify (intent, priority, confidence) → knowledge-base retrieval (RAG) → if confidence is high and the case is simple, resolve + reply; otherwise draft a reply + route → quality review.
 
 - **Steps:**
 
-  1.  Pichle 6 mahine ke cases se categories aur golden dataset banayein.
+  1.  Build categories and a golden dataset from the last 6 months of cases.
 
-  2.  Classification aur confidence threshold set karein.
+  2.  Set the classification and the confidence threshold.
 
-  3.  RAG knowledge source (KB articles) jorein.
+  3.  Connect the RAG knowledge source (KB articles).
 
-  4.  Guardrails: kaunse cases kabhi auto-resolve nahi honge.
+  4.  Guardrails: which cases must never be auto-resolved.
 
-  5.  Shadow mode: pehle sirf suggest kare, insaan compare kare.
+  5.  Shadow mode: at first it only suggests, and a person compares.
 
-  6.  Accuracy theek ho to dheere dheere autonomy barhayein.
+  6.  Once accuracy is good, increase autonomy step by step.
 
 ### Project 9: Foundry + Copilot Studio Contract Agent
 
-- **Purpose:** opportunity se jure contracts aur RFPs ka risk analysis.
+- **Purpose:** risk analysis of contracts and RFPs linked to an opportunity.
 
-- **Business problem:** legal/commercial review slow; risky clauses miss ho jati hain.
+- **Business problem:** legal and commercial review is slow; risky clauses get missed.
 
-- **Tools:** Microsoft Foundry (Foundry Agent Service, Foundry IQ with SharePoint knowledge), Copilot Studio (front door), A2A/MCP connection, Dataverse, GitHub + CLI for ALM.
+- **Tools:** Microsoft Foundry (Foundry Agent Service, Foundry IQ with SharePoint knowledge), Copilot Studio (front door), an A2A/MCP connection, Dataverse, GitHub + CLI for ALM.
 
-- **Architecture:** Seller (Teams) → Copilot Studio agent → connected Foundry agent → Foundry IQ SharePoint contracts se clauses nikalta hai → risk summary → Copilot Studio summary Opportunity par likhta hai → legal approval.
+- **Architecture:** Seller (Teams) → Copilot Studio agent → connected Foundry agent → Foundry IQ extracts clauses from SharePoint contracts → risk summary → Copilot Studio writes the summary on the Opportunity → legal approval.
 
 - **Steps:**
 
-  1.  Foundry project aur SharePoint knowledge source.
+  1.  A Foundry project and a SharePoint knowledge source.
 
-  2.  Foundry agent: clause extraction aur risk rubric.
+  2.  A Foundry agent: clause extraction and a risk rubric.
 
-  3.  Foundry evaluations se quality baseline.
+  3.  A quality baseline from Foundry evaluations.
 
-  4.  Copilot Studio agent se connected agent ke taur par jorein.
+  4.  Connect it to the Copilot Studio agent as a connected agent.
 
-  5.  Dataverse par summary write tool, approval ke saath.
+  5.  A tool that writes the summary to Dataverse, with approval.
 
-  6.  Code GitHub mein, deployment CLI se.
+  6.  Code in GitHub, deployment from the CLI.
 
-**Har project ke saath portfolio ke liye:** solution zip, README (problem, architecture, steps), architecture diagram, 2–3 minute demo video, aur evaluation results.
+**For your portfolio, with every project:** the solution zip, a README (problem, architecture, steps), an architecture diagram, a 2–3 minute demo video, and the evaluation results.

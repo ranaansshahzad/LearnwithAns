@@ -1,107 +1,107 @@
-# Session 15: Foundry + Power Apps, Power Automate, Dataverse aur D365
+# Session 15: Foundry + Power Apps, Power Automate, Dataverse and Dynamics 365
 
-![3D khaaka · Power Platform aur Azure ka pul](assets/img/roadmap/image20.png)
+![3D sketch · the bridge between Power Platform and Azure](assets/img/roadmap/image20.png)
 
-3D khaaka · Power Platform aur Azure ka pul
+3D sketch · the bridge between Power Platform and Azure
 
-Foundry aur Power Platform ko jorne ke 8 tested patterns hain. Sab se aham teen: Copilot Studio se Foundry agent call karna (connected agent), Foundry agent ko Dataverse MCP server dena, aur D365 events ko Service Bus + Azure Function ke zariye Foundry tak le jana.
+There are 8 tested patterns for connecting Foundry and Power Platform. The three most important: calling a Foundry agent from Copilot Studio (a connected agent), giving a Foundry agent the Dataverse MCP server, and taking Dynamics 365 events to Foundry through Service Bus + an Azure Function.
 
-## 1. Integration patterns ek nazar mein
+## 1. Integration patterns at a glance
 
-| \#  | Pattern                                                  | Direction              | Kab use karein                                     |
-|-----|----------------------------------------------------------|------------------------|----------------------------------------------------|
-| 1   | Copilot Studio → Foundry agent (connected agent)         | Power Platform → Azure | Copilot Studio front door, heavy kaam Foundry mein |
-| 2   | Copilot Studio → Foundry IQ knowledge base (preview)     | Power Platform → Azure | Foundry mein bani tuned knowledge base reuse       |
-| 3   | Prompt builder → Foundry model (bring your own model)    | Power Platform → Azure | Apna fine-tuned ya khaas model prompts mein        |
-| 4   | Power Automate → Foundry (connector/HTTP)                | Power Platform → Azure | Flow ke andar classification, extraction           |
-| 5   | Power Apps → custom connector → Azure Function → Foundry | Power Platform → Azure | App mein AI feature, keys client par nahi          |
-| 6   | D365 event → Service Bus → Azure Function → Foundry      | Dataverse → Azure      | Bhaari ya async AI processing, retries ke saath    |
-| 7   | Foundry agent → Dataverse MCP server / Web API           | Azure → Dataverse      | Pro-code agent ko live CRM data aur actions        |
-| 8   | Dataverse → Fabric link / AI Search index → Foundry IQ   | Dataverse → Azure      | CRM data aur documents par RAG/analytics           |
+| \#  | Pattern                                                  | Direction              | When to use it                                                |
+|-----|----------------------------------------------------------|------------------------|---------------------------------------------------------------|
+| 1   | Copilot Studio → Foundry agent (connected agent)         | Power Platform → Azure | Copilot Studio as the front door, heavy work in Foundry       |
+| 2   | Copilot Studio → Foundry IQ knowledge base (preview)     | Power Platform → Azure | Reusing a tuned knowledge base built in Foundry               |
+| 3   | Prompt builder → Foundry model (bring your own model)    | Power Platform → Azure | Your own fine-tuned or specialized model in prompts           |
+| 4   | Power Automate → Foundry (connector/HTTP)                | Power Platform → Azure | Classification and extraction inside a flow                   |
+| 5   | Power Apps → custom connector → Azure Function → Foundry | Power Platform → Azure | An AI feature in an app, with no keys on the client           |
+| 6   | D365 event → Service Bus → Azure Function → Foundry      | Dataverse → Azure      | Heavy or async AI processing, with retries                    |
+| 7   | Foundry agent → Dataverse MCP server / Web API           | Azure → Dataverse      | Live CRM data and actions for a pro-code agent                |
+| 8   | Dataverse → Fabric link / AI Search index → Foundry IQ   | Dataverse → Azure      | RAG/analytics over CRM data and documents                     |
 
-## 2. Step-by-step: Foundry agent ko Copilot Studio se jorna
+## 2. Step by step: connecting a Foundry agent to Copilot Studio
 
-1.  Foundry portal (naya portal) mein agent banayein aur test karein (Session 14).
+1.  Build and test the agent in the (new) Foundry portal (Session 14).
 
-2.  Agent publish karein aur **Activity protocol** endpoint on karein; **Agent ID** copy karein.
+2.  Publish the agent and turn on the **Activity protocol** endpoint; copy the **Agent ID**.
 
-3.  Copilot Studio mein parent agent kholein:
+3.  Open the parent agent in Copilot Studio:
 
     - Microsoft Copilot harness: components panel → **Connected agents** → Add → **Add Foundry agent**.
 
-    - Standard harness: **Agents** page → **Add an agent** → Connect to an external agent → **Microsoft Foundry** (preview), connection banayein.
+    - Standard harness: **Agents** page → **Add an agent** → Connect to an external agent → **Microsoft Foundry** (preview), and create a connection.
 
-4.  Agent ID aur saaf **description** dein ("Contracts ka risk analysis karta hai") — isi se orchestrator tay karta hai kab delegate kare.
+4.  Give the Agent ID and a clear **description** ("Analyzes the risk in contracts") — the orchestrator uses it to decide when to delegate.
 
-5.  Microsoft Entra se authenticate karein; test pane mein sawal poochein aur activity map mein delegation dekhein.
+5.  Authenticate with Microsoft Entra; ask questions in the test pane and watch the delegation in the activity map.
 
-6.  Zaroorat ho to Foundry agent Teams/Microsoft 365 par bhi publish ho sakta hai, magar user ka front door Copilot Studio rakhein.
+6.  If needed, the Foundry agent can also be published to Teams/Microsoft 365, but keep Copilot Studio as the user's front door.
 
-## 3. Step-by-step: Foundry agent ko Dataverse MCP server dena
+## 3. Step by step: giving a Foundry agent the Dataverse MCP server
 
-1.  **Power Platform admin center** → environment → Features → Dataverse Model Context Protocol → "Allow MCP clients to interact with Dataverse MCP server" on.
+1.  **Power Platform admin center** → environment → Features → Dataverse Model Context Protocol → turn on "Allow MCP clients to interact with Dataverse MCP server".
 
-2.  Allowed MCP clients mein apne Foundry client ki entry add karein (Copilot Studio default allowed hai, Foundry ko explicit entry chahiye). Advanced connector policies ke liye managed environment chahiye.
+2.  Add an entry for your Foundry client to the allowed MCP clients (Copilot Studio is allowed by default; Foundry needs an explicit entry). Advanced connector policies require a Managed Environment.
 
-3.  **Microsoft Entra** mein app registration (redirect URI ke saath) — MCP client ki trusted identity.
+3.  An app registration in **Microsoft Entra** (with a redirect URI) — the MCP client's trusted identity.
 
-4.  Foundry agent mein **MCP tool** add karein: endpoint https://{org}.crm.dynamics.com/api/mcp, OAuth/Entra auth.
+4.  Add an **MCP tool** to the Foundry agent: endpoint https://{org}.crm.dynamics.com/api/mcp, with OAuth/Entra authentication.
 
-5.  Sirf zaroori tools allow karein (read pehle, write baad mein).
+5.  Allow only the tools you need (read first, write later).
 
-6.  Playground mein test: "Contoso ke open cases dikhao" — agent user ke Dataverse security roles ke andar kaam kare.
+6.  Test in the playground: "Show Contoso's open cases" — the agent works within the user's Dataverse security roles.
 
-## 4. Step-by-step: D365 Case → Azure → Foundry (async)
+## 4. Step by step: Dynamics 365 Case → Azure → Foundry (async)
 
-1.  Azure mein Service Bus queue, Function App (C#) aur Foundry project banayein.
+1.  In Azure, create a Service Bus queue, a Function App (C#) and a Foundry project.
 
-2.  **Plugin Registration Tool** mein Service Bus ko service endpoint register karein; Case create par async step.
+2.  In the **Plugin Registration Tool**, register Service Bus as a service endpoint, with an async step on Case create.
 
-3.  Function Service Bus trigger se message uthaye.
+3.  The Function picks up the message through a Service Bus trigger.
 
-4.  Function **managed identity** se Foundry agent ko call kare (intent, priority, summary JSON).
+4.  The Function calls the Foundry agent with its **managed identity** (intent, priority, summary as JSON).
 
-5.  Function Dataverse Web API se Case update kare — Dataverse mein **application user** ko least-privilege security role.
+5.  The Function updates the Case through the Dataverse Web API — give the **application user** in Dataverse a least-privilege security role.
 
-6.  Errors par retry aur dead-letter queue; Application Insights mein end-to-end trace.
+6.  Retries and a dead-letter queue for errors; an end-to-end trace in Application Insights.
 
-7.  Secrets (agar koi hon) Key Vault mein; connection strings code mein kabhi nahi.
+7.  Secrets (if any) in Key Vault; never put connection strings in code.
 
-Yeh pattern plugin ki time limit aur synchronous risk se bachata hai, aur scale par reliable hai.
+This pattern avoids the plugin time limit and the risk of synchronous calls, and it is reliable at scale.
 
-## 5. Step-by-step: Power Automate flow se Foundry call
+## 5. Step by step: calling Foundry from a Power Automate flow
 
-1.  Option A: Power Platform ka Foundry agent connector ("Azure AI Foundry Agent Service" — Copilot Studio ki Foundry connection isi par chalti hai) agar aap ke environment ke flows mein available ho.
+1.  Option A: Power Platform's Foundry agent connector ("Azure AI Foundry Agent Service" — Copilot Studio's Foundry connection runs on it), if it's available to flows in your environment.
 
-2.  Option B: **HTTP with Microsoft Entra ID** ya custom connector (OpenAPI) jo Azure API Management ke peeche Foundry endpoint expose kare.
+2.  Option B: **HTTP with Microsoft Entra ID**, or a custom connector (OpenAPI) that exposes the Foundry endpoint behind Azure API Management.
 
-3.  Request mein system instructions + email/record text; response ko **Parse JSON** se fields mein badlein.
+3.  Send system instructions + the email/record text in the request; turn the response into fields with **Parse JSON**.
 
-4.  Dataverse row update ya approval.
+4.  Update the Dataverse row, or start an approval.
 
-5.  DLP policy mein HTTP/custom connector ka status check karein; endpoint aur IDs environment variables mein.
+5.  Check the status of the HTTP/custom connector in your DLP policy; keep the endpoint and IDs in environment variables.
 
-## 6. Power Apps se Foundry
+## 6. Foundry from Power Apps
 
-- **Canvas app:** custom connector → Azure Function → Foundry; API key kabhi app mein nahi.
+- **Canvas app:** custom connector → Azure Function → Foundry; never put an API key in the app.
 
-- **Code apps:** React/TypeScript app jo connectors ke zariye Foundry backend call kare (AB-400 exam mein Foundry agent integration shamil hai).
+- **Code apps:** a React/TypeScript app that calls a Foundry backend through connectors (Foundry agent integration is part of the AB-400 exam).
 
-- **Model-driven app:** generative page ya custom page jo Foundry-backed API ka result dikhaye; ya Copilot Studio agent (jo andar Foundry agent use kare) app mein add karein.
+- **Model-driven app:** a generative page or custom page that shows the result of a Foundry-backed API; or add a Copilot Studio agent (that uses a Foundry agent inside) to the app.
 
-## 7. Security aur licensing checklist
+## 7. Security and licensing checklist
 
-- Har integration ke liye identity: managed identity (Azure) ya app registration + Dataverse application user.
+- An identity for every integration: a managed identity (Azure) or an app registration + a Dataverse application user.
 
-- Least privilege: Foundry agent ko sirf zaroori Dataverse tables/tools.
+- Least privilege: give the Foundry agent only the Dataverse tables/tools it needs.
 
-- Secrets Key Vault mein; Power Platform environment variables Key Vault secrets ke saath.
+- Secrets in Key Vault; Power Platform environment variables backed by Key Vault secrets.
 
-- DLP: kaunse connectors (HTTP, custom) kis environment mein allowed hain.
+- DLP: which connectors (HTTP, custom) are allowed in which environment.
 
-- Billing do jagah: Foundry ka Azure consumption + Power Platform side Copilot Credits/premium licenses. Proposal mein dono likhein.
+- Billing happens in two places: Foundry's Azure consumption + Copilot Credits/premium licences on the Power Platform side. Include both in your proposal.
 
-**Sources aur official links**
+**Sources and official links**
 
 - [Add a Foundry agent as a connected agent (Microsoft Copilot harness)](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-agent-foundry)
 

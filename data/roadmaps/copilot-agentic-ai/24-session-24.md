@@ -1,10 +1,10 @@
 # Session 24: Practical Real-World Projects (12)
 
-![3D khaaka · 12 projects, 3 levels](assets/img/roadmap/image31.png)
+![3D sketch · 12 projects, 3 levels](assets/img/roadmap/image31.png)
 
-3D khaaka · 12 projects, 3 levels
+3D sketch · 12 projects, 3 levels
 
-12 projects, har level par 4. Har project ka focus Copilot Studio, AI Builder aur GenAI integrations par hai; jahan koi project pehle session mein detail se hai, wahan hawala diya hai. Order wahi rakhein: beginner ke 4 projects 6–8 hafton mein, intermediate 8–10, advanced 10–12.
+12 projects, 4 at each level. Each project focuses on Copilot Studio, AI Builder and GenAI integrations; where a project is covered in detail in an earlier session, that session is referenced. Keep this order: the 4 beginner projects in 6–8 weeks, intermediate in 8–10, advanced in 10–12.
 
 | \#  | Project                                | Level        | Main tools                                          |
 |-----|----------------------------------------|--------------|-----------------------------------------------------|
@@ -21,232 +21,232 @@
 | 11  | Multi-Agent Customer Service Solution  | Advanced     | Connected agents, D365 Customer Service             |
 | 12  | Autonomous Business Process Automation | Advanced     | Triggers, workflows, AI Builder, approvals          |
 
-## Beginner Projects
+## Beginner projects
 
 ### 1. Customer FAQ AI Agent
 
-- **Business purpose:** website visitors ko products, pricing policy aur delivery ke sawalon ke fori jawab; support emails kam karna.
+- **Business purpose:** instant answers for website visitors about products, pricing policy and delivery; fewer support emails.
 
-- **Tools:** Copilot Studio (Standard harness), public website + PDF FAQs as knowledge, website ya Power Pages channel.
+- **Tools:** Copilot Studio (Standard harness), the public website + PDF FAQs as knowledge, a website or Power Pages channel.
 
-- **Architecture:** Visitor → website chat → Copilot Studio agent → knowledge (website, FAQ files) → cited jawab; na mile to Escalate topic → support email/case.
+- **Architecture:** Visitor → website chat → Copilot Studio agent → knowledge (website, FAQ files) → a cited answer; if nothing is found, the Escalate topic → a support email/case.
 
 - **Steps:**
 
-  1.  20 asal customer sawal jama karein (golden set).
+  1.  Collect 20 real customer questions (the golden set).
 
-  2.  Agent banayein, instructions: "sirf knowledge se, mukhtasar, na pata ho to batao".
+  2.  Build the agent with these instructions: "only from knowledge, brief, and say so if you don't know".
 
-  3.  Knowledge: company website pages + FAQ PDF.
+  3.  Knowledge: the company website pages + the FAQ PDF.
 
-  4.  Escalate topic: naam, email le kar support ko case/email.
+  4.  Escalate topic: take the name and email and send a case/email to support.
 
-  5.  Golden set par test, phir website par embed (no-auth).
+  5.  Test on the golden set, then embed it on the website (no authentication).
 
-  6.  Analytics se unanswered sawal dekh kar knowledge behtar karein.
+  6.  Use analytics to find unanswered questions and improve the knowledge.
 
 ### 2. Invoice Data Extraction
 
-- **Business purpose:** AP team ka manual data entry khatam karna aur ghaltiyan kam karna.
+- **Business purpose:** end the AP team's manual data entry and reduce errors.
 
 - **Tools:** AI Builder prebuilt invoice processing, Power Automate, Dataverse, approvals.
 
-- **Architecture:** Shared mailbox → flow → "Extract information from invoices" → Dataverse Vendor Invoice + lines → low confidence ya mismatch par approval.
+- **Architecture:** Shared mailbox → flow → "Extract information from invoices" → Dataverse Vendor Invoice + lines → approval on low confidence or a mismatch.
 
 - **Steps:**
 
   1.  Dataverse tables: Vendor Invoice, Invoice Line.
 
-  2.  Flow trigger: new email with attachment.
+  2.  Flow trigger: a new email with an attachment.
 
-  3.  Invoice action, fields map karein, confidence check (misaal 0.8).
+  3.  The invoice action; map the fields and check the confidence (for example 0.8).
 
-  4.  PO total se compare; farq ho to approval.
+  4.  Compare with the PO total; if they differ, start an approval.
 
-  5.  20 sample invoices (alag vendors) par test.
+  5.  Test on 20 sample invoices (from different vendors).
 
-  6.  Har page ka cost note karein (Session 26).
+  6.  Note the cost per page (Session 26).
 
 ### 3. AI Email Generator
 
-- **Business purpose:** sellers ke follow-up emails minutes ki jagah seconds mein, CRM context ke saath.
+- **Business purpose:** sellers' follow-up emails in seconds instead of minutes, with CRM context.
 
-- **Tools:** AI prompt (prompt builder), Power Apps (canvas ya model-driven custom page), Dataverse, Outlook/email activity.
+- **Tools:** AI prompt (prompt builder), Power Apps (canvas or a model-driven custom page), Dataverse, Outlook/email activity.
 
-- **Architecture:** Seller opportunity kholta hai → "Draft follow-up" → prompt (opportunity stage, last activity, products, tone) → draft → seller edit → send ya email activity save.
+- **Architecture:** The seller opens an opportunity → "Draft follow-up" → prompt (opportunity stage, last activity, products, tone) → draft → the seller edits → send, or save as an email activity.
 
 - **Steps:**
 
   1.  Prompt inputs: customer name, stage, last meeting notes, next step, tone.
 
-  2.  Output: subject + body, 120 words se kam.
+  2.  Output: subject + body, under 120 words.
 
-  3.  Prompt builder mein 10 opportunities par test.
+  3.  Test in the prompt builder on 10 opportunities.
 
-  4.  App mein button + editable text box.
+  4.  A button + an editable text box in the app.
 
-  5.  Kabhi auto-send nahi; human hamesha review kare.
+  5.  Never auto-send; a person always reviews.
 
 ### 4. Document Summarization Agent
 
-- **Business purpose:** lambe contracts, RFPs aur reports ka 1-page summary, taa ke managers jaldi faisla karein.
+- **Business purpose:** a 1-page summary of long contracts, RFPs and reports, so managers can decide faster.
 
-- **Tools:** AI prompt (document input), SharePoint, Power Automate, Teams; ya Copilot Studio agent (file upload/SharePoint knowledge).
+- **Tools:** AI prompt (document input), SharePoint, Power Automate, Teams; or a Copilot Studio agent (file upload/SharePoint knowledge).
 
-- **Architecture:** SharePoint library mein naya document → flow → prompt (summary, key dates, risks) → SharePoint column/Dataverse → Teams message owner ko.
+- **Architecture:** A new document in a SharePoint library → flow → prompt (summary, key dates, risks) → a SharePoint column/Dataverse → a Teams message to the owner.
 
 - **Steps:**
 
-  1.  Summary format tay karein: 5 bullets, dates, risks, action items.
+  1.  Decide the summary format: 5 bullets, dates, risks, action items.
 
-  2.  Prompt banayein aur 5 documents par test.
+  2.  Build the prompt and test it on 5 documents.
 
   3.  Flow: "When a file is created" → Run a prompt → update properties.
 
-  4.  Bade documents ke liye page limit aur cost check karein.
+  4.  For large documents, check the page limit and cost.
 
-  5.  Version 2: Copilot Studio agent jo summary ke baad sawal-jawab bhi kare.
+  5.  Version 2: a Copilot Studio agent that also answers questions after the summary.
 
-## Intermediate Projects
+## Intermediate projects
 
 ### 5. Dynamics 365 CRM Customer Support Agent
 
-- **Business purpose:** 24/7 support: order status, troubleshooting aur case creation, human handoff ke saath.
+- **Business purpose:** 24/7 support: order status, troubleshooting and case creation, with human handoff.
 
-- **Tools:** Copilot Studio (Standard harness, kyun ke D365 Contact Center channel sirf Standard mein hai), Dataverse (KB articles, Case, Order), D365 Customer Service/Contact Center.
+- **Tools:** Copilot Studio (Standard harness, because the Dynamics 365 Contact Center channel is only available on Standard), Dataverse (KB articles, Case, Order), Dynamics 365 Customer Service/Contact Center.
 
-- **Architecture:** Customer (website/Contact Center) → agent → KB knowledge → authenticated tools (order lookup, case create) → Escalate → live rep (context ke saath) → Case Management Agent.
+- **Architecture:** Customer (website/Contact Center) → agent → KB knowledge → authenticated tools (order lookup, case creation) → Escalate → a live rep (with context) → the Case Management Agent.
 
 - **Steps:**
 
-  1.  Top 10 intents data se nikalein.
+  1.  Find the top 10 intents from data.
 
-  2.  Har intent ka topic ya tool; KB articles knowledge mein.
+  2.  A topic or tool for each intent; KB articles in knowledge.
 
-  3.  Authentication: signed-in customers ke liye tools.
+  3.  Authentication: tools for signed-in customers.
 
-  4.  Escalate topic se Contact Center handoff, conversation summary ke saath.
+  4.  Contact Center handoff through the Escalate topic, with a conversation summary.
 
-  5.  Evaluation: 50 conversations, containment rate aur CSAT.
+  5.  Evaluation: 50 conversations, containment rate and CSAT.
 
-- **Hawala:** Session 4 (support flow) aur Session 5 (Project 6).
+- **Reference:** Session 4 (support flow) and Session 5 (Project 6).
 
 ### 6. Lead Qualification AI Agent
 
-- **Business purpose:** har naye lead ko minutes mein score, assign aur follow-up.
+- **Business purpose:** score, assign and follow up every new lead within minutes.
 
-- **Tools:** Copilot Studio event trigger, prompt (BANT scoring JSON), AI Builder prediction model (historical win/lose se lead score), Dataverse, Teams approvals.
+- **Tools:** a Copilot Studio event trigger, a prompt (BANT scoring JSON), an AI Builder prediction model (lead score from historical wins/losses), Dataverse, Teams approvals.
 
-- **Architecture:** Lead created → agent → prediction score + prompt-based BANT reasoning → lead update → owner assign → email draft → approval → follow-up workflow.
+- **Architecture:** Lead created → agent → prediction score + prompt-based BANT reasoning → lead update → assign owner → email draft → approval → follow-up workflow.
 
 - **Steps:**
 
-  1.  Prediction model: closed leads par train (qualified/disqualified).
+  1.  Prediction model: train on closed leads (qualified/disqualified).
 
-  2.  Prompt: website/notes se BANT signals.
+  2.  Prompt: BANT signals from the website/notes.
 
-  3.  Dono ko mila kar final rating rule.
+  3.  A final rating rule that combines the two.
 
-  4.  Approval ke baad email; X din baad reminder.
+  4.  Email after approval; a reminder after X days.
 
-  5.  OOB Sales Qualification Agent se compare karein (build vs configure).
+  5.  Compare with the out-of-the-box Sales Qualification Agent (build vs configure).
 
-- **Hawala:** Session 5 (Project 5), Session 4 (OOB agent).
+- **Reference:** Session 5 (Project 5), Session 4 (out-of-the-box agent).
 
 ### 7. AI-powered Case Classification
 
-- **Business purpose:** har case ko sahi category, priority aur queue — manual triage ke baghair.
+- **Business purpose:** the right category, priority and queue for every case — without manual triage.
 
-- **Tools:** Power Automate (Dataverse trigger), AI prompt (JSON output) ya AI Builder custom category classification, Dataverse.
+- **Tools:** Power Automate (Dataverse trigger), an AI prompt (JSON output) or AI Builder custom category classification, Dataverse.
 
-- **Architecture:** Case created → flow → prompt (category, sub-category, priority, sentiment, confidence) → case fields update → routing rules → low confidence par manual review queue.
+- **Architecture:** Case created → flow → prompt (category, sub-category, priority, sentiment, confidence) → update the case fields → routing rules → a manual review queue on low confidence.
 
 - **Steps:**
 
-  1.  Pichle 6 mahine ke cases se categories aur 100-case golden set.
+  1.  Categories and a 100-case golden set from the last 6 months of cases.
 
-  2.  Prompt mein categories ki list aur definitions.
+  2.  The list of categories and their definitions in the prompt.
 
-  3.  Confidence threshold aur manual review queue.
+  3.  A confidence threshold and a manual review queue.
 
-  4.  Accuracy track karein (agent ki category vs final category).
+  4.  Track accuracy (the agent's category vs the final category).
 
-  5.  Hafte war prompt behtar karein; volume zyada ho to batch ya chhota model.
+  5.  Improve the prompt every week; for high volume, use batch or a smaller model.
 
 ### 8. Automated Document Processing Solution
 
-- **Business purpose:** customer onboarding forms (KYC, application forms) se data khud Dataverse mein.
+- **Business purpose:** data from customer onboarding forms (KYC, application forms) goes into Dataverse automatically.
 
-- **Tools:** AI Builder custom document processing (kai layouts), Copilot Studio agent flow, Dataverse, SharePoint archive, approvals.
+- **Tools:** AI Builder custom document processing (several layouts), a Copilot Studio agent flow, Dataverse, a SharePoint archive, approvals.
 
-- **Architecture:** Upload (Power Pages/email) → agent flow → document processing → validation rules → Dataverse Application row → low confidence par human review → SharePoint archive.
+- **Architecture:** Upload (Power Pages/email) → agent flow → document processing → validation rules → Dataverse Application row → human review on low confidence → SharePoint archive.
 
 - **Steps:**
 
-  1.  Har form layout ke 5+ samples tag karein; train aur quick test.
+  1.  Tag 5+ samples of each form layout; train and quick-test.
 
   2.  Validation rules (date formats, required fields).
 
-  3.  Review screen (model-driven app) jahan staff fields theek kare.
+  3.  A review screen (model-driven app) where staff fix the fields.
 
-  4.  Archive aur retention policy.
+  4.  Archiving and a retention policy.
 
-  5.  Per-page cost aur accuracy monthly report.
+  5.  A monthly report of per-page cost and accuracy.
 
-## Advanced Projects
+## Advanced projects
 
 ### 9. Enterprise CRM AI Agent
 
-- **Business purpose:** sellers aur managers ke liye ek agent jo CRM par sawal-jawab, updates, deal analysis aur reports kare.
+- **Business purpose:** one agent for sellers and managers that does CRM Q&A, updates, deal analysis and reports.
 
-- **Tools:** Copilot Studio (Microsoft Copilot harness, skills, memory), Dataverse MCP/tools, connected Foundry agent (contract/deal analysis), Agent 365.
+- **Tools:** Copilot Studio (Microsoft Copilot harness, skills, memory), Dataverse MCP/tools, a connected Foundry agent (contract/deal analysis), Agent 365.
 
-- **Architecture:** Teams/M365 Copilot → Copilot harness agent → skills (pipeline review, account plan) → Dataverse tools → Foundry specialist agent → approvals → Dataverse.
+- **Architecture:** Teams/Microsoft 365 Copilot → Copilot harness agent → skills (pipeline review, account plan) → Dataverse tools → Foundry specialist agent → approvals → Dataverse.
 
-- **Steps:** use cases (Ask/Act/Watch) → skills likhein → user auth → hooks se write se pehle checks → evaluation sets → ALM → Agent 365 governance.
+- **Steps:** use cases (Ask/Act/Watch) → write the skills → user authentication → checks before writes through hooks → evaluation sets → ALM → Agent 365 governance.
 
-- **Hawala:** Session 17 (enterprise architecture) aur Session 5 (Project 4).
+- **Reference:** Session 17 (enterprise architecture) and Session 5 (Project 4).
 
 ### 10. RAG-based Knowledge Assistant
 
-- **Business purpose:** hazaron manuals, policies aur SOPs par cited jawab — support aur field teams ke liye.
+- **Business purpose:** cited answers over thousands of manuals, policies and SOPs — for support and field teams.
 
-- **Tools:** Foundry IQ knowledge base (SharePoint + Blob + website) ya Azure AI Search; Copilot Studio agent (Copilot harness: Foundry IQ preview; Standard: Azure AI Search).
+- **Tools:** a Foundry IQ knowledge base (SharePoint + Blob + website) or Azure AI Search; a Copilot Studio agent (Copilot harness: Foundry IQ preview; Standard: Azure AI Search).
 
-- **Architecture:** Sources → indexing (chunking, vectors) → knowledge base → agent → permission-trimmed, cited jawab.
+- **Architecture:** Sources → indexing (chunking, vectors) → knowledge base → agent → permission-trimmed, cited answers.
 
-- **Steps:** sources aur permissions map → knowledge base → retrieval effort tune → golden set (50 sawal) → groundedness evaluation → freshness schedule.
+- **Steps:** map the sources and permissions → knowledge base → tune the retrieval effort → a golden set (50 questions) → groundedness evaluation → a freshness schedule.
 
-- **Hawala:** Session 16 (RAG aur Foundry IQ).
+- **Reference:** Session 16 (RAG and Foundry IQ).
 
 ### 11. Multi-Agent Customer Service Solution
 
-- **Business purpose:** bara support volume specialist agents mein baant kar resolution aur quality barhana.
+- **Business purpose:** split a large support volume among specialist agents to improve resolution and quality.
 
-- **Tools:** Parent customer-facing agent (Standard/Customer Conversation harness), connected agents (Orders, Billing, Technical troubleshooting — Foundry), D365 Customer Service agents (Case Management, Quality Evaluation), Contact Center.
+- **Tools:** a parent customer-facing agent (Standard/Customer Conversation harness), connected agents (Orders, Billing, Technical troubleshooting — Foundry), Dynamics 365 Customer Service agents (Case Management, Quality Evaluation), Contact Center.
 
-- **Architecture:** Customer → parent agent (intent) → Orders / Billing / Technical agent → zaroorat par human rep → Case Management Agent case close kare → Quality Evaluation Agent scoring.
+- **Architecture:** Customer → parent agent (intent) → Orders / Billing / Technical agent → a human rep when needed → the Case Management Agent closes the case → Quality Evaluation Agent scoring.
 
-- **Steps:** har specialist alag banayein aur evaluate karein → parent mein connect karein → handoff rules → end-to-end test → shadow mode → dheere autonomy.
+- **Steps:** build and evaluate each specialist separately → connect them in the parent → handoff rules → end-to-end tests → shadow mode → gradual autonomy.
 
 ### 12. Autonomous Business Process Automation
 
-- **Business purpose:** misaal: supplier invoice exceptions ka poora process bina roz ke manual kaam ke.
+- **Business purpose:** for example, handling the whole process of supplier invoice exceptions without daily manual work.
 
-- **Tools:** Copilot Studio triggers ya Workflows (Agent Node), AI Builder document processing, prompts/skills, ERP API (custom connector), approvals, agent account identity, Agent 365 cost limits.
+- **Tools:** Copilot Studio triggers or Workflows (Agent Node), AI Builder document processing, prompts/skills, an ERP API (custom connector), approvals, an agent account identity, Agent 365 cost limits.
 
-- **Architecture:** Invoice aata hai (trigger) → document processing → agent PO/receipt se match karta hai → mismatch ki wajah samajh kar supplier ko email draft → bare farq par manager approval → ERP update → audit log.
+- **Architecture:** An invoice arrives (trigger) → document processing → the agent matches it against the PO/receipt → understands the reason for a mismatch and drafts an email to the supplier → manager approval for large differences → ERP update → audit log.
 
 - **Steps:**
 
-  1.  Process map aur rules; kaunse faisle agent kar sakta hai.
+  1.  Map the process and rules; which decisions the agent may make.
 
-  2.  Agent identity least privilege ke saath.
+  2.  An agent identity with least privilege.
 
-  3.  Shadow mode: 2 hafte sirf suggest.
+  3.  Shadow mode: suggestions only for 2 weeks.
 
-  4.  Phir chhote amounts par autonomy, bare par approval.
+  4.  Then autonomy for small amounts and approval for large ones.
 
   5.  Monitoring: exceptions resolved, time saved, cost per invoice.
 
-**Har project ke saath portfolio:** solution zip, README (problem, architecture, steps), test cases aur evaluation results, demo video, aur cost estimate.
+**For your portfolio, with every project:** the solution zip, a README (problem, architecture, steps), test cases and evaluation results, a demo video, and a cost estimate.

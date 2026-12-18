@@ -1,146 +1,144 @@
 # Session 27: Interview Preparation (Copilot Studio, AI Builder, GenAI)
 
-↗ 3D khaaka · interview ki 4 seedhiyan
-
-32 naye sawal, 4 categories (basic, technical, advanced, scenario-based), sirf Copilot Studio, AI Builder aur GenAI integrations par. Session 10 ke 41 sawalon ke saath mila kar parhein; wahan concepts aur architecture zyada hain, yahan mechanics aur scenarios.
+32 new questions in 4 categories (basic, technical, advanced, scenario-based), only on Copilot Studio, AI Builder and GenAI integrations. Read them together with the 41 questions in Session 10; that session leans more on concepts and architecture, this one on mechanics and scenarios.
 
 ## 1. Basic questions
 
-**Q1. Copilot Studio mein harness kya hai aur kitne hain?**
+**Q1. What is a harness in Copilot Studio, and how many are there?**
 
-Harness agent ka orchestration engine hai. Chaar hain: Standard (topics, rule-based), Microsoft Copilot (reasoning, skills, memory, files), Customer Conversation (customer-facing) aur Copilot Chat (M365 Copilot Chat ko barhana). Harness agent banate waqt chuna jata hai.
+The harness is the agent's orchestration engine. There are four: Standard (topics, rule-based), Microsoft Copilot (reasoning, skills, memory, files), Customer Conversation (customer-facing) and Copilot Chat (extending Microsoft 365 Copilot Chat). The harness is chosen when the agent is created.
 
-**Q2. Topic aur trigger kya hain?**
+**Q2. What are topics and triggers?**
 
-Topic conversation ka ek tukra hai jo ek intent sambhalta hai, nodes (message, question, condition, tool) se bana. Generative orchestration mein topic ka description trigger ka kaam karta hai; classic mode mein trigger phrases.
+A topic is a piece of the conversation that handles one intent, built from nodes (message, question, condition, tool). With generative orchestration, the topic's description acts as the trigger; in classic mode, trigger phrases do.
 
-**Q3. Copilot Studio variables ke scopes?**
+**Q3. What are the scopes of Copilot Studio variables?**
 
-Standard harness mein chaar: Topic (ek topic tak), Global (poori conversation), System (platform values jaise user ka naam) aur Environment (solution ke environment variables). Copilot harness mein variable model mukhtalif hai.
+On the Standard harness there are four: Topic (within one topic), Global (the whole conversation), System (platform values such as the user's name) and Environment (the solution's environment variables). The Copilot harness has a different variable model.
 
-**Q4. Generative answers aur knowledge sources kya hain?**
+**Q4. What are generative answers and knowledge sources?**
 
-Generative answers mein agent knowledge se relevant content dhoond kar citations ke saath jawab likhta hai (managed RAG). Sources: public websites, files, SharePoint, Graph connectors, Dataverse tables; Standard mein Azure AI Search bhi.
+With generative answers, the agent finds relevant content in its knowledge and writes an answer with citations (managed RAG). Sources: public websites, files, SharePoint, Graph connectors, Dataverse tables; on Standard, Azure AI Search too.
 
-**Q5. AI Builder kya hai; prebuilt vs custom model?**
+**Q5. What is AI Builder, and what's the difference between prebuilt and custom models?**
 
-AI Builder Power Platform ka low-code AI hai. Prebuilt models (invoice, receipt, OCR, sentiment) bina training chalte hain; custom models (document processing, object detection, prediction) aap ke data par train hote hain.
+AI Builder is Power Platform's low-code AI. Prebuilt models (invoice, receipt, OCR, sentiment) run without training; custom models (document processing, object detection, prediction) are trained on your data.
 
-**Q6. Document processing aur text recognition mein farq?**
+**Q6. What's the difference between document processing and text recognition?**
 
-Text recognition (OCR) sirf text lines nikalta hai. Document processing us text ko meaningful fields aur tables mein structure karta hai (invoice number, total), confidence scores ke saath.
+Text recognition (OCR) only extracts lines of text. Document processing structures that text into meaningful fields and tables (invoice number, total), with confidence scores.
 
-**Q7. Prompt (prompt builder) kya hai aur kahan use hota hai?**
+**Q7. What is a prompt (prompt builder), and where is it used?**
 
-Reusable GenAI instruction jis ke inputs, model aur output format (text ya JSON) define hote hain. Power Apps, Power Automate, Copilot Studio agents aur Dataverse prompt columns mein use hota hai.
+A reusable GenAI instruction with defined inputs, a model and an output format (text or JSON). It's used in Power Apps, Power Automate, Copilot Studio agents and Dataverse prompt columns.
 
-**Q8. Copilot Credits kya hain; AI Builder credits ka kya hua?**
+**Q8. What are Copilot Credits, and what happened to AI Builder credits?**
 
-Copilot Credits Microsoft ki usage currency hain (\$0.01 PAYG). AI Builder credits retire ho kar Copilot Credits mein badal rahe hain; features wahi hain, sirf billing badli.
+Copilot Credits are Microsoft's usage currency (\$0.01 PAYG). AI Builder credits are being retired and replaced by Copilot Credits; the features are the same, only the billing changed.
 
 ## 2. Technical questions
 
-**Q9. Microsoft Copilot harness mein topics aur prompts ki jagah kya hai?**
+**Q9. What replaces topics and prompts on the Microsoft Copilot harness?**
 
-Topics ki jagah **Hooks** (lifecycle points par workflows chalana, jaise session start ya tool se pehle) aur prompt tool ki jagah **Skills** (reusable structured behaviour). Authoring natural-language instructions se hoti hai.
+**Hooks** replace topics (running workflows at lifecycle points, such as at session start or before a tool), and **Skills** replace the prompt tool (reusable structured behavior). Authoring is done with natural-language instructions.
 
-**Q10. Agent flow aur Power Automate cloud flow mein farq; flow ko tool kaise banate hain?**
+**Q10. What's the difference between an agent flow and a Power Automate cloud flow, and how do you make a flow a tool?**
 
-Agent flow Copilot Studio ke andar banta aur Copilot Credits (13 per 100 actions) leta hai; cloud flow Power Automate licensing par. Cloud flow ko tool banane ke liye trigger "When an agent calls the flow" aur akhir mein "Respond to the agent", inputs/outputs ke saath.
+An agent flow is built inside Copilot Studio and uses Copilot Credits (13 per 100 actions); a cloud flow runs on Power Automate licensing. To make a cloud flow a tool, use the trigger "When an agent calls the flow" and end with "Respond to the agent", with inputs/outputs.
 
-**Q11. Autonomous event trigger kaise set hota hai aur kis identity se chalta hai?**
+**Q11. How is an autonomous event trigger set up, and with which identity does it run?**
 
-Agent mein trigger add karein (Dataverse row, new email, schedule); trigger ek connection use karta hai jo maker ya configured identity ka hota hai. Production mein least-privilege identity (agent account/Entra Agent ID) aur approval steps rakhein.
+Add a trigger to the agent (a Dataverse row, a new email, a schedule); the trigger uses a connection that belongs to the maker or a configured identity. In production, use a least-privilege identity (agent account/Entra Agent ID) and approval steps.
 
-**Q12. Authentication options; manual auth kab?**
+**Q12. What are the authentication options, and when do you use manual authentication?**
 
-No auth (public), Authenticate with Microsoft (Entra), aur Manual (OAuth/custom IdP). Manual external identity providers ya custom scopes ke liye, aur yeh sirf Standard harness mein hai.
+No authentication (public), Authenticate with Microsoft (Entra), and Manual (OAuth/custom IdP). Manual is for external identity providers or custom scopes, and it's available only on the Standard harness.
 
-**Q13. Invoice processing mein confidence aur human-in-the-loop kaise design karte hain?**
+**Q13. How do you design confidence handling and human-in-the-loop for invoice processing?**
 
-Har field ka confidence score threshold (jaise 0.8) se compare karein; kam ho ya PO se mismatch ho to approval/review screen. Reviewed corrections se custom model ko behtar karein.
+Compare each field's confidence score with a threshold (such as 0.8); if it's lower, or there's a mismatch with the PO, send it to an approval/review screen. Use the reviewed corrections to improve the custom model.
 
-**Q14. Prediction model ke liye data kaise tayyar karte hain; leakage kya hai?**
+**Q14. How do you prepare data for a prediction model, and what is leakage?**
 
-Historical Dataverse records jin ka asal outcome maloom ho, aur saaf input columns. Leakage tab hoti hai jab koi column outcome ke baad bharta hai (jaise "Close reason") — model training mein acha dikhta hai magar production mein fail; aise columns hatayein.
+Historical Dataverse records whose real outcome is known, and clean input columns. Leakage happens when a column is filled after the outcome (such as "Close reason") — the model looks good in training but fails in production; remove such columns.
 
-**Q15. AI Builder models aur prompts ALM mein kaise move karte hain?**
+**Q15. How do AI Builder models and prompts move through ALM?**
 
-Models aur prompts Dataverse mein hote hain, is liye solution mein add kar ke pipeline se UAT/PROD bhejein. Target mein model status, connection references aur environment variables check karein, phir flows on karein.
+Models and prompts live in Dataverse, so add them to a solution and send it to UAT/PROD through a pipeline. In the target, check the model status, connection references and environment variables, then turn the flows on.
 
-**Q16. Custom connector ki security: OAuth ya API key?**
+**Q16. Custom connector security: OAuth or an API key?**
 
-OAuth 2.0 (Microsoft Entra) behtar: user/app identity, revoke-able, audit. API key majboori ho to environment variable ke Key Vault secret mein, kabhi code ya app mein nahi; DLP mein connector classify karein.
+OAuth 2.0 (Microsoft Entra) is better: user/app identity, revocable, auditable. If an API key is unavoidable, keep it in an environment variable backed by a Key Vault secret, never in code or the app; classify the connector in DLP.
 
 ## 3. Advanced questions
 
-**Q17. Standard vs Microsoft Copilot harness kaise chunein?**
+**Q17. How do you choose between the Standard and Microsoft Copilot harness?**
 
-Standard: predictable flows, D365 Contact Center, WhatsApp ya SharePoint channels, Azure AI Search knowledge, manual auth, custom entities. Copilot harness: reasoning-heavy, multi-tool, files, skills aur memory. Cost bhi dekhein: Copilot harness authoring se hi credits leta hai.
+Standard: predictable flows, Dynamics 365 Contact Center, WhatsApp or SharePoint channels, Azure AI Search knowledge, manual authentication, custom entities. Copilot harness: reasoning-heavy, multi-tool work, files, skills and memory. Consider cost too: the Copilot harness uses credits from authoring onwards.
 
-**Q18. AI Builder vs Azure Document Intelligence ka faisla?**
+**Q18. How do you decide between AI Builder and Azure Document Intelligence?**
 
-Power Automate ke andar standard documents aur moderate volume → AI Builder (low-code, Dataverse native, \$0.08/page). Bara volume, custom pipeline, VNet ya app integration → Document Intelligence/Content Understanding, Azure pricing par.
+Standard documents and moderate volume inside Power Automate → AI Builder (low-code, Dataverse-native, \$0.08/page). High volume, a custom pipeline, a VNet or app integration → Document Intelligence/Content Understanding, on Azure pricing.
 
-**Q19. Document summarization mein prompt injection (XPIA) se kaise bachein?**
+**Q19. How do you protect document summarization from prompt injection (XPIA)?**
 
-Document ko sirf data samjhein; instructions mein likhein ke document ke andar ki hidayaat follow na hon. Output par actions (email bhejna) human approval ke baad, content filters on, aur agent ke tools least privilege.
+Treat the document as data only; state in the instructions that instructions inside the document must not be followed. Actions on the output (sending an email) only after human approval, content filters on, and least-privilege tools for the agent.
 
-**Q20. Copilot Studio mein multi-agent: child agent, connected agent, skill — kab kya?**
+**Q20. Multi-agent in Copilot Studio: child agent, connected agent, skill — when to use which?**
 
-Child agent: Standard harness mein parent ke andar specialist. Skill: Copilot harness mein reusable behaviour. Connected agent: alag lifecycle wala agent (Copilot Studio, Foundry, A2A, M365 Agents SDK) jo kai agents reuse karein.
+Child agent: a specialist inside the parent on the Standard harness. Skill: reusable behavior on the Copilot harness. Connected agent: an agent with its own lifecycle (Copilot Studio, Foundry, A2A, Microsoft 365 Agents SDK) that several agents can reuse.
 
-**Q21. Agents ki evaluation kaise karte hain?**
+**Q21. How do you evaluate agents?**
 
-Evaluate tab mein test sets (expected answers/behaviour), har change ke baad run. Metrics: task success, groundedness, sahi tool selection, escalation rate, latency, credits per conversation.
+Test sets in the Evaluate tab (expected answers/behavior), run after every change. Metrics: task success, groundedness, correct tool selection, escalation rate, latency, credits per conversation.
 
-**Q22. AI Builder prompts ka cost kaise kam karein?**
+**Q22. How do you reduce the cost of AI Builder prompts?**
 
-Basic model se shuru (0.1 credit per 1K tokens) aur accuracy prove ho to hi standard/premium. Input mein sirf zaroori fields, JSON output, batch processing, aur repeated content ke liye caching ya pre-computed prompt columns.
+Start with the basic model (0.1 credits per 1K tokens) and move to standard/premium only when the accuracy gain is proven. Put only the necessary fields in the input, use JSON output and batch processing, and use caching or pre-computed prompt columns for repeated content.
 
-**Q23. GenAI ke saath D365 data ki privacy aur residency?**
+**Q23. What about privacy and residency of Dynamics 365 data with GenAI?**
 
-Admin center mein data movement across regions ki setting aur compliance requirements; PII masking (Language), Purview DLP, sensitivity labels. Model ko sirf zaroori columns dein aur user ki security roles respect karein.
+The data-movement-across-regions setting in the admin center and the compliance requirements; PII masking (Language), Purview DLP, sensitivity labels. Give the model only the columns it needs and respect the user's security roles.
 
-**Q24. Scale par governance kaise karein?**
+**Q24. How do you govern at scale?**
 
-DLP (connectors, knowledge, channels), environment routing aur managed environments, Copilot Studio authors security group, Purview audit, Agent 365 inventory/risk/cost, aur environment-level credit allocation.
+DLP (connectors, knowledge, channels), environment routing and Managed Environments, a security group for Copilot Studio authors, Purview audit, Agent 365 inventory/risk/cost, and environment-level credit allocation.
 
 ## 4. Scenario-based questions
 
-**Q25. Client ke paas har mahine 50,000 invoices hain, kai vendors. Design?**
+**Q25. A client has 50,000 invoices a month from many vendors. What's your design?**
 
-Ingestion queue (Blob/Service Bus) → Document Intelligence (prebuilt invoice; khaas vendors ke liye custom) → validation rules → Dataverse/ERP → low confidence par review app. Is volume par AI Builder ka \$0.08/page (~\$8,000 for 100K pages) Azure se compare karein; Power Automate sirf orchestration ke liye.
+An ingestion queue (Blob/Service Bus) → Document Intelligence (prebuilt invoice; custom for special vendors) → validation rules → Dataverse/ERP → a review app on low confidence. At this volume, compare AI Builder's \$0.08/page (about \$8,000 for 100K pages) with Azure; use Power Automate only for orchestration.
 
-**Q26. Sales team CRM context ke saath email drafts chahti hai. Design aur guardrails?**
+**Q26. The sales team wants email drafts with CRM context. What are the design and guardrails?**
 
-Model-driven app mein button → prompt (stage, last activity, products, tone) → editable draft. Auto-send nahi, PII limit, tone guidelines, aur basic vs standard model ka A/B test.
+A button in the model-driven app → a prompt (stage, last activity, products, tone) → an editable draft. No auto-send, limited PII, tone guidelines, and an A/B test of the basic vs standard model.
 
-**Q27. Support agent WhatsApp aur D365 Contact Center par chahiye. Kaunsa harness?**
+**Q27. A support agent is needed on WhatsApp and Dynamics 365 Contact Center. Which harness?**
 
-Standard harness (ya Customer Conversation harness), kyun ke WhatsApp aur D365 Contact Center channels Microsoft Copilot harness mein supported nahi. Topics se predictable flows, escalation se human handoff.
+The Standard harness (or the Customer Conversation harness), because the WhatsApp and Dynamics 365 Contact Center channels aren't supported on the Microsoft Copilot harness. Predictable flows through topics, and human handoff through escalation.
 
-**Q28. Case classification agent 20% cases mein galat category deta hai. Kya karenge?**
+**Q28. A case classification agent gives the wrong category for 20% of cases. What do you do?**
 
-Golden set se errors ka pattern dekhein (overlapping categories, missing definitions). Prompt mein category definitions aur examples, confidence threshold aur manual review, aur weekly re-evaluation; zaroorat ho to standard model ya custom classification.
+Look for the error pattern with the golden set (overlapping categories, missing definitions). Add category definitions and examples to the prompt, a confidence threshold and manual review, and re-evaluate weekly; if needed, a standard model or custom classification.
 
-**Q29. Dev environment mein Copilot harness agent ka cost achanak barh gaya. Kya karein?**
+**Q29. The cost of a Copilot harness agent in a Dev environment suddenly rose. What do you do?**
 
-PPAC mein agent-wise usage dekhein; Copilot harness authoring/testing bhi bill hota hai. Environment credit allocation, Azure budget alerts, test sets chhote, aur simple scenarios ke liye Standard harness.
+Check per-agent usage in the Power Platform admin center; on the Copilot harness, authoring and testing are billed too. Set environment credit allocation and Azure budget alerts, keep test sets small, and use the Standard harness for simple scenarios.
 
-**Q30. Legal team ko contract summaries chahiye, data sensitive hai. Design?**
+**Q30. The legal team wants contract summaries, and the data is sensitive. What's your design?**
 
-SharePoint library (sensitivity labels) → prompt ya Copilot Studio agent with user auth → summary sirf authorized users ko. Purview DLP, external sharing band, aur bara volume/complex analysis ho to Foundry agent private networking ke saath (Session 17).
+A SharePoint library (sensitivity labels) → a prompt or a Copilot Studio agent with user authentication → summaries only for authorized users. Purview DLP, external sharing turned off, and for high volume/complex analysis a Foundry agent with private networking (Session 17).
 
-**Q31. Manager kehta hai "AI Builder credits khatam, flows fail". Diagnose aur fix?**
+**Q31. A manager says "AI Builder credits ran out and flows are failing". How do you diagnose and fix it?**
 
-PPAC mein AI Builder aur Copilot Credits capacity dekhein; legacy AI Builder credits khatam hone par usage Copilot Credits par fallback karta hai, aur woh bhi na hon to block. Environment ko Copilot Credits allocate karein ya PAYG link karein, aur future ke liye monitoring alerts.
+Check the AI Builder and Copilot Credits capacity in the Power Platform admin center; when legacy AI Builder credits run out, usage falls back to Copilot Credits, and if there are none, it's blocked. Allocate Copilot Credits to the environment or link PAYG, and add monitoring alerts for the future.
 
-**Q32. Lead scoring: AI Builder prediction, prompt, ya OOB Sales Qualification Agent?**
+**Q32. Lead scoring: AI Builder prediction, a prompt, or the out-of-the-box Sales Qualification Agent?**
 
-Historical data bohat ho aur numeric score chahiye → prediction model. Unstructured signals (notes, website) samajhne hon → prompt. Standard research + outreach jaldi chahiye aur D365 Sales licensing ho → OOB SQA. Aksar hybrid best hai (Session 24, Project 6).
+Lots of historical data and a numeric score needed → a prediction model. Unstructured signals (notes, website) to understand → a prompt. Standard research + outreach needed quickly, with Dynamics 365 Sales licensing → the out-of-the-box SQA. A hybrid is often best (Session 24, Project 6).
 
-**Sources aur official links**
+**Sources and official links**
 
 - [Copilot Studio: Standard vs Microsoft Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview)
 

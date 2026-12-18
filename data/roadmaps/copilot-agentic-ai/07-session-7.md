@@ -1,64 +1,64 @@
-# Session 7: Free aur Paid Tools aur Licensing
+# Session 7: Free and Paid Tools, and Licensing
 
-![3D khaaka · kharche ke hisse](assets/img/roadmap/image12.png)
+![3D sketch · the parts of the cost](assets/img/roadmap/image12.png)
 
-3D khaaka · kharche ke hisse
+3D sketch · the parts of the cost
 
-2026 mein Microsoft AI do hisson mein bikta hai: **per-user license** (rozana ka Copilot) aur **Copilot Credits** (agents aur agentic kaam ka meter). Agent ka asal kharcha credits se tay hota hai, is liye design ke waqt hi cost sochein.
+In 2026, Microsoft AI is sold in two parts: **per-user licences** (everyday Copilot) and **Copilot Credits** (the meter for agents and agentic work). An agent's real cost is decided by credits, so think about cost while you design.
 
 ## Price table (US list price, Nov 2026)
 
-| Product                                        | Price                                                                | Note                                                             |
-|------------------------------------------------|----------------------------------------------------------------------|------------------------------------------------------------------|
-| Microsoft 365 Copilot Chat                     | Free                                                                 | Eligible M365 work plans ke saath; custom agents metered         |
-| Microsoft 365 Copilot (enterprise)             | \$30/user/month (yearly)                                             | Monthly billing \$31.50; Cowork, Code, Autopilot credits par     |
-| Microsoft 365 Copilot Business                 | \$21/user/month                                                      | 300 users tak; \$18 promo Dec 31, 2026 tak                       |
-| Microsoft 365 E7                               | \$99/user/month                                                      | E5 + Copilot + Agent 365 + Entra Suite (May 1, 2026 se)          |
-| Agent 365 (standalone)                         | \$15/user/month                                                      | Agents ki governance, security, cost management                  |
-| Copilot Studio capacity pack                   | \$200/month per 25,000 credits                                       | Tenant-wide, billed annually, unused credits roll over nahi hote |
-| Copilot Studio pay-as-you-go                   | \$0.01 per credit                                                    | Azure subscription ke zariye                                     |
-| Copilot Credit Pre-Purchase Plan               | 1 saal advance, discount up to 20%                                   | Bara usage ho to                                                 |
-| Power Apps Developer Plan                      | Free                                                                 | Sirf build/test (non-production)                                 |
-| Power Apps Premium                             | \$20/user/month                                                      | Jan 1, 2027 se \$22; 2,000+ seats par \$12                       |
-| Power Automate Premium                         | \$15/user/month                                                      | Process: \$150/bot/month                                         |
-| D365 Sales Professional / Enterprise / Premium | \$65 / \$105 / \$150 per user/month                                  | Premium mein 1,000 Copilot Credits/user/month                    |
-| GitHub Copilot                                 | Free; Pro \$10; Pro+ \$39; Max \$100; Business \$19; Enterprise \$39 | June 1, 2026 se AI Credits (usage-based)                         |
-| Security Copilot                               | E5/E7 mein included                                                  | Har 1,000 paid users par 400 SCU/month, max 10,000               |
+| Product                                        | Price                                                                | Note                                                                  |
+|------------------------------------------------|----------------------------------------------------------------------|-----------------------------------------------------------------------|
+| Microsoft 365 Copilot Chat                     | Free                                                                 | With eligible Microsoft 365 work plans; custom agents are metered     |
+| Microsoft 365 Copilot (enterprise)             | \$30/user/month (yearly)                                             | Monthly billing \$31.50; Cowork, Code and Autopilot run on credits    |
+| Microsoft 365 Copilot Business                 | \$21/user/month                                                      | Up to 300 users; \$18 promo until Dec 31, 2026                        |
+| Microsoft 365 E7                               | \$99/user/month                                                      | E5 + Copilot + Agent 365 + Entra Suite (from May 1, 2026)             |
+| Agent 365 (standalone)                         | \$15/user/month                                                      | Governance, security and cost management for agents                   |
+| Copilot Studio capacity pack                   | \$200/month per 25,000 credits                                       | Tenant-wide, billed annually; unused credits don't roll over          |
+| Copilot Studio pay-as-you-go                   | \$0.01 per credit                                                    | Through an Azure subscription                                         |
+| Copilot Credit Pre-Purchase Plan               | 1 year in advance, discount up to 20%                                | For high usage                                                        |
+| Power Apps Developer Plan                      | Free                                                                 | Build/test only (non-production)                                      |
+| Power Apps Premium                             | \$20/user/month                                                      | \$22 from Jan 1, 2027; \$12 at 2,000+ seats                           |
+| Power Automate Premium                         | \$15/user/month                                                      | Process: \$150/bot/month                                              |
+| D365 Sales Professional / Enterprise / Premium | \$65 / \$105 / \$150 per user/month                                  | Premium includes 1,000 Copilot Credits/user/month                     |
+| GitHub Copilot                                 | Free; Pro \$10; Pro+ \$39; Max \$100; Business \$19; Enterprise \$39 | AI Credits (usage-based) from June 1, 2026                            |
+| Security Copilot                               | Included in E5/E7                                                    | 400 SCU/month for every 1,000 paid users, max 10,000                  |
 
-Prices region aur agreement ke hisaab se badalte hain; client proposal se pehle hamesha neeche diye official links se confirm karein.
+Prices vary by region and agreement; always confirm with the official links below before a client proposal.
 
-## 1. Kaun se Copilot tools free hain?
+## 1. Which Copilot tools are free?
 
-- **Microsoft 365 Copilot Chat:** eligible Microsoft 365 work account ke saath free, web-grounded chat.
+- **Microsoft 365 Copilot Chat:** free, web-grounded chat with an eligible Microsoft 365 work account.
 
-- **Consumer Copilot:** personal use ke liye free.
+- **Consumer Copilot:** free for personal use.
 
-- **GitHub Copilot Free:** limited completions aur chat; Copilot Student verified students ke liye free.
+- **GitHub Copilot Free:** limited completions and chat; Copilot Student is free for verified students.
 
-- **Power Apps Developer Plan:** free; 3 developer environments, 2 GB Dataverse, 750 flow runs/month, premium connectors.
+- **Power Apps Developer Plan:** free; 3 developer environments, 2 GB Dataverse, 750 flow runs/month, premium connectors. (Update: from 15 November 2026 the Developer Plan no longer comes with a free unmanaged developer environment, and each user can create only one managed developer environment — see the Articles section.)
 
-- **Copilot Studio trial:** individual sign-up; trial khatam hone par 30 din extend ho sakta hai.
+- **Copilot Studio trial:** individual sign-up; when the trial ends it can be extended by 30 days.
 
-- **Learning:** Microsoft Learn, Agent Academy aur Power CAT ki Power Series labs (20 hands-on labs) free hain.
+- **Learning:** Microsoft Learn, Agent Academy and Power CAT's Power Series labs (20 hands-on labs) are free.
 
-## 2. Free mein kaun se AI Agents bana sakte hain?
+## 2. Which AI agents can you build for free?
 
-| Kya                                     | Kahan                                 | Limit                                                                               |
-|-----------------------------------------|---------------------------------------|-------------------------------------------------------------------------------------|
-| Copilot Studio agent (Standard harness) | Trial license + Developer environment | Build aur test pane mein test free; trial license se publish nahi hota              |
-| Agent Builder agent                     | Copilot Chat                          | Simple agents; tenant graph grounding ke baghair generative answers par charge nahi |
-| Power Automate flow + AI prompt         | Developer environment                 | Prompt builder mein testing free; flow mein run credits leta hai                    |
-| Coding agent kaam                       | GitHub Copilot Free                   | Mahana allowance tak                                                                |
+| What                                    | Where                                 | Limit                                                                                         |
+|-----------------------------------------|---------------------------------------|-----------------------------------------------------------------------------------------------|
+| Copilot Studio agent (Standard harness) | Trial licence + Developer environment | Building and testing in the test pane are free; you can't publish with a trial licence        |
+| Agent Builder agent                     | Copilot Chat                          | Simple agents; no charge for generative answers without tenant graph grounding                |
+| Power Automate flow + AI prompt         | Developer environment                 | Testing in the prompt builder is free; running in a flow uses credits                         |
+| Coding agent work                       | GitHub Copilot Free                   | Up to the monthly allowance                                                                   |
 
-**Aham warning (Sept 1, 2026 se):** Microsoft Copilot harness (pehle GitHub Copilot harness) wale agents aur workflows **Dev aur Trial environments mein bhi** Copilot Credits consume karte hain — authoring aur testing dono mein. Standard aur Copilot Chat harness par yeh asar nahi. Is liye free practice Standard harness par karein; naya harness seekhne ke liye chhota PAYG budget rakhein.
+**Important warning (from Sept 1, 2026):** agents and workflows on the Microsoft Copilot harness (formerly the GitHub Copilot harness) consume Copilot Credits **even in Dev and Trial environments** — for both authoring and testing. The Standard and Copilot Chat harnesses are not affected. So do your free practice on the Standard harness, and keep a small PAYG budget for learning the new harness.
 
-## 3. Copilot Studio ki licensing kya hai?
+## 3. How is Copilot Studio licensed?
 
-- **Maker access:** Copilot Studio user license makers ke liye free hai (admin assign karta hai); asal kharcha credits ka hai.
+- **Maker access:** the Copilot Studio user licence is free for makers (an admin assigns it); the real cost is the credits.
 
-- **Credits kahan se:** capacity pack (\$200/25,000), pay-as-you-go (\$0.01), Pre-Purchase Plan, ya Microsoft 365 Copilot license.
+- **Where credits come from:** a capacity pack (\$200/25,000), pay-as-you-go (\$0.01), the Pre-Purchase Plan, or the Microsoft 365 Copilot licence.
 
-- **Microsoft 365 Copilot users:** Teams, SharePoint ya Copilot Chat mein agents use karein to classic answers, generative answers aur tenant graph grounding zero-rated hain (fair use). Website ya Power Pages par external users ka usage billed hota hai.
+- **Microsoft 365 Copilot users:** when they use agents in Teams, SharePoint or Copilot Chat, classic answers, generative answers and tenant graph grounding are zero-rated (fair use). Usage by external users on a website or Power Pages is billed.
 
 - **Standard harness billing rates:**
 
@@ -71,93 +71,93 @@ Prices region aur agreement ke hisaab se badalte hain; client proposal se pehle 
 | Agent flow actions                                  | 13 per 100 actions    |
 | Voice (per minute)                                  | 10 classic / 35 GenAI |
 
-- **Microsoft Copilot harness:** usage-based (tokens + actions), maker authoring bhi billed. Exact rates official billing page par.
+- **Microsoft Copilot harness:** usage-based (tokens + actions), and maker authoring is billed too. Exact rates are on the official billing page.
 
-- **Reasoning models:** feature rate + premium AI tools rate dono lagte hain.
+- **Reasoning models:** both the feature rate and the premium AI tools rate apply.
 
-- **Control:** environments ko credits allocate karein, tenant pool ka access limit karein, PPAC mein usage dekhein, Agent 365 mein spending policies.
+- **Control:** allocate credits to environments, limit access to the tenant pool, review usage in the Power Platform admin center, and set spending policies in Agent 365.
 
-## 4. Power Platform ki licensing kya hai?
+## 4. How is Power Platform licensed?
 
-- **Power Apps Premium** (\$20/user/month): unlimited apps aur Power Pages us user ke liye, premium connectors, Dataverse. Jan 1, 2027 se \$22.
+- **Power Apps Premium** (\$20/user/month): unlimited apps and Power Pages for that user, premium connectors, Dataverse. \$22 from Jan 1, 2027.
 
-- **Power Apps per app:** naye customers ke liye zyada tar channels mein band (Jan 2026); Microsoft ab Premium ya pay-as-you-go ki taraf le ja raha hai.
+- **Power Apps per app:** closed to new customers in most channels (Jan 2026); Microsoft is now steering customers to Premium or pay-as-you-go.
 
-- **Power Automate Premium** (\$15/user/month): cloud flows, attended RPA, premium connectors, process mining. **Process** (\$150/bot/month) unattended ya kisi ek process ke liye.
+- **Power Automate Premium** (\$15/user/month): cloud flows, attended RPA, premium connectors, process mining. **Process** (\$150/bot/month) is for unattended RPA or a single process.
 
-- **Microsoft 365 rights:** standard connectors wale basic flows aur apps Microsoft 365 license mein; premium connector ya Dataverse aate hi Premium chahiye.
+- **Microsoft 365 rights:** basic flows and apps with standard connectors are included in Microsoft 365 licences; as soon as you use a premium connector or Dataverse, you need Premium.
 
-- **AI Builder:** credits retire ho kar Copilot Credits mein; features wahi.
+- **AI Builder:** credits are being retired and replaced by Copilot Credits; the features stay the same.
 
 - **Pay-as-you-go:** \$10 per active user per app per month (Power Apps), \$0.60 per premium flow run, \$3 per unattended run.
 
-## 5. Dynamics 365 ki licensing kya hai?
+## 5. How is Dynamics 365 licensed?
 
-- **D365 Sales:** Professional \$65, Enterprise \$105, Premium \$150 per user/month. Copilot capabilities Enterprise aur Premium mein poori; Professional mein core.
+- **Dynamics 365 Sales:** Professional \$65, Enterprise \$105, Premium \$150 per user/month. Enterprise and Premium include the full Copilot capabilities; Professional includes the core ones.
 
-- **Agents:** Sales Qualification, Opportunity aur Research agents ka access plans mein hai, magar chalane ke liye Copilot Credits chahiye. Premium har user ko 1,000 credits/month deta hai; baqi packs ya PAYG se.
+- **Agents:** the plans include access to the Sales Qualification, Opportunity and Research agents, but running them needs Copilot Credits. Premium gives each user 1,000 credits/month; the rest comes from packs or PAYG.
 
-- **Customer Service aur Contact Center agents:** bhi Copilot Credits par; Microsoft ka AI Credit Estimator in ka andaza lagata hai.
+- **Customer Service and Contact Center agents:** also run on Copilot Credits; Microsoft's AI Credit Estimator helps you estimate them.
 
-- **Customer Insights – Journeys:** Journey Creation Agent Copilot Credits consume karta hai.
+- **Customer Insights – Journeys:** the Journey Creation Agent consumes Copilot Credits.
 
-- **Team Members/attach licenses:** D365 ke saath sasti attach licensing hoti hai; proposal mein licensing guide se confirm karein.
+- **Team Members/attach licences:** Dynamics 365 offers cheaper attach licensing; confirm with the licensing guide in your proposal.
 
-## 6. Pay-as-you-go model kya hota hai?
+## 6. What is the pay-as-you-go model?
 
-PAYG mein koi advance commitment nahi: jitna use, mahine ke aakhir mein utna bill, Azure subscription ke zariye.
+PAYG has no upfront commitment: you're billed at the end of the month for what you used, through an Azure subscription.
 
-1.  Azure subscription banayein (ya existing use karein).
+1.  Create an Azure subscription (or use an existing one).
 
-2.  Power Platform admin center mein environment ko billing plan ke zariye subscription se link karein.
+2.  In the Power Platform admin center, link the environment to the subscription through a billing plan.
 
-3.  Usage meters (Copilot Credits, flow runs, app users) Azure bill mein aate hain.
+3.  Usage meters (Copilot Credits, flow runs, app users) appear on the Azure bill.
 
-4.  Azure budgets aur alerts lagayein; environment-level credit limits rakhein.
+4.  Set Azure budgets and alerts; set environment-level credit limits.
 
-**Kab PAYG, kab pack?** 25,000 credits ka pack \$200 = \$0.008/credit. Is liye 20,000 credits/month se kam par PAYG sasta, us se zyada par pack. Naye, unpredictable agents ke liye PAYG se shuru karein.
+**When PAYG and when a pack?** A 25,000-credit pack at \$200 = \$0.008/credit. So below 20,000 credits/month PAYG is cheaper; above that, the pack is. Start new, unpredictable agents on PAYG.
 
-## 7. Agent as a Service (AaaS) kya hai?
+## 7. What is Agent as a Service (AaaS)?
 
-AaaS Microsoft ka SKU nahi, ek business model hai: aap ek tayyar agent bana kar customers ko subscription ya managed service ki tarah dete hain.
+AaaS isn't a Microsoft SKU but a business model: you build a ready-made agent and offer it to customers as a subscription or a managed service.
 
-- **Pricing models:** monthly fee per agent, per resolved case, per qualified lead, ya setup fee + monthly fee + credits pass-through.
+- **Pricing models:** a monthly fee per agent, per resolved case, per qualified lead, or a setup fee + monthly fee + credits passed through.
 
-- **Microsoft ka apna model bhi yahi soch hai:** agents per-seat nahi, use (Copilot Credits) par bikte hain — "digital labor" ki tarah.
+- **Microsoft's own model follows the same thinking:** agents aren't sold per seat but by usage (Copilot Credits) — like "digital labor".
 
-- **Aap ke liye misaal:** SMB clients ko "Lead Qualification Agent" managed service: setup (ICP, D365 integration), mahana monitoring aur tuning, aur client ke tenant mein Copilot Credits.
+- **Example:** a "Lead Qualification Agent" managed service for SMB clients: setup (ICP, Dynamics 365 integration), monthly monitoring and tuning, and Copilot Credits in the client's tenant.
 
-- **Zaroori cheezein:** SLA, data ownership, har client ka alag tenant/environment, aur cost controls.
+- **Essentials:** an SLA, data ownership, a separate tenant/environment per client, and cost controls.
 
-## 8. Production mein agents deploy karne ka cost kitna hota hai?
+## 8. How much does it cost to run agents in production?
 
-Neeche teen illustrative estimates hain, Standard harness ke official rates par. Apna estimate Microsoft ke agent usage estimator se banayein.
+Below are three illustrative estimates, using the official Standard harness rates. Build your own estimate with Microsoft's agent usage estimator.
 
-**A) Internal CRM Assistant — 50 sellers, Microsoft 365 Copilot license ke baghair**
+**A) Internal CRM Assistant — 50 sellers, without Microsoft 365 Copilot licences**
 
-- Har session: 3 generative answers (6) + 2 agent actions (10) = 16 credits.
+- Per session: 3 generative answers (6) + 2 agent actions (10) = 16 credits.
 
-- 50 users × 4 sessions/day × 22 din = 4,400 sessions → 70,400 credits/month.
+- 50 users × 4 sessions/day × 22 days = 4,400 sessions → 70,400 credits/month.
 
-- PAYG \$704/month; 3 packs (75,000 credits) \$600/month → packs sastay.
+- PAYG \$704/month; 3 packs (75,000 credits) \$600/month → the packs are cheaper.
 
-- Agar sab sellers ke paas Microsoft 365 Copilot ho aur woh Teams/Copilot mein use karein, to zyada tar usage zero-rated — magar 50 × \$30 = \$1,500/month license.
+- If every seller has Microsoft 365 Copilot and uses the agent in Teams/Copilot, most usage is zero-rated — but the licences cost 50 × \$30 = \$1,500/month.
 
 **B) Customer Support Agent (Power Pages) — 3,000 conversations/month**
 
-- Har conversation: 1 classic (1) + 3 generative (6) + 1 agent action (5) = 12 credits → 36,000 credits.
+- Per conversation: 1 classic (1) + 3 generative (6) + 1 agent action (5) = 12 credits → 36,000 credits.
 
-- 1 pack + 11,000 PAYG = \$200 + \$110 = \$310/month (sab se sasta combination).
+- 1 pack + 11,000 PAYG = \$200 + \$110 = \$310/month (the cheapest combination).
 
-- Is ke ilawa Power Pages capacity aur human reps ke D365 Customer Service licenses.
+- On top of this: Power Pages capacity and Dynamics 365 Customer Service licences for the human reps.
 
 **C) Autonomous Lead Qualification — 600 leads/month**
 
-- Har lead: 4 agent actions (20) + 2 generative answers (4) = 24 credits → 14,400 credits.
+- Per lead: 4 agent actions (20) + 2 generative answers (4) = 24 credits → 14,400 credits.
 
 - PAYG \$144/month.
 
-Yeh estimates model ki choice, reasoning models, voice aur Copilot harness ke token usage ke saath badal jate hain. Pilot ke pehle 2 hafton ke asal numbers se dobara hisaab lagayein.
+These estimates change with the choice of model, reasoning models, voice, and the Copilot harness's token usage. Recalculate with the real numbers from the first 2 weeks of a pilot.
 
 **Official links**
 
@@ -165,11 +165,11 @@ Yeh estimates model ki choice, reasoning models, voice aur Copilot harness ke to
 
 - [Copilot Studio billing rates and management](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management)
 
-- [Copilot Studio licensing aur trial](https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-subscriptions)
+- [Copilot Studio licensing and trial](https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-subscriptions)
 
 - [Microsoft Copilot business plans](https://www.microsoft.com/en-us/copilot/pricing/business)
 
-- [Power Apps pricing](https://www.microsoft.com/en-us/power-platform/products/power-apps/pricing) aur [Power Apps Premium price update (Jan 2027)](https://www.microsoft.com/en-us/licensing/news/power-apps-premium-price-update)
+- [Power Apps pricing](https://www.microsoft.com/en-us/power-platform/products/power-apps/pricing) and [Power Apps Premium price update (Jan 2027)](https://www.microsoft.com/en-us/licensing/news/power-apps-premium-price-update)
 
 - [Power Platform licensing FAQ](https://learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq)
 
@@ -177,8 +177,8 @@ Yeh estimates model ki choice, reasoning models, voice aur Copilot harness ke to
 
 - [GitHub Copilot plans](https://docs.github.com/en/copilot/get-started/plans)
 
-- [Security Copilot in Microsoft 365 E5 aur E7](https://learn.microsoft.com/en-us/copilot/security/security-copilot-inclusion)
+- [Security Copilot in Microsoft 365 E5 and E7](https://learn.microsoft.com/en-us/copilot/security/security-copilot-inclusion)
 
-- [MC1461678: Copilot harness billing Sept 1, 2026 se](https://mc.merill.net/message/MC1461678)
+- [MC1461678: Copilot harness billing from Sept 1, 2026](https://mc.merill.net/message/MC1461678)
 
 - [End of AI Builder credits](https://learn.microsoft.com/en-us/ai-builder/endofaibcredits)

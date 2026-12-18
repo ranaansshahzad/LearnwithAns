@@ -1,164 +1,164 @@
-# Session 19: Azure aur AI Certifications + Applied Skills
+# Session 19: Azure and AI Certifications + Applied Skills
 
-![3D khaaka · Azure certification ladder](assets/img/roadmap/image25.png)
+![3D sketch · Azure certification ladder](assets/img/roadmap/image25.png)
 
-3D khaaka · Azure certification ladder
+3D sketch · Azure certification ladder
 
-2026 mein Azure AI certifications poori tarah naye hain: AI-102 ki jagah **AI-103**, AZ-204 ki jagah **AI-200**, AI-900 exam ki jagah **AI-901**, DP-100 ki jagah **AI-300**. AZ-900, AZ-104 aur AZ-305 abhi live hain. Aap ke goal (Foundry agents + CRM) ke liye Azure side ka sab se aham exam AI-103 hai.
+In 2026 the Azure AI certifications are completely new: **AI-103** replaces AI-102, **AI-200** replaces AZ-204, **AI-901** replaces the AI-900 exam, and **AI-300** replaces DP-100. AZ-900, AZ-104 and AZ-305 are still live. For the goal of Foundry agents + CRM, the most important exam on the Azure side is AI-103.
 
-## 1. Aap ke liye recommended Azure path
+## 1. Recommended Azure path
 
-1.  **AZ-900** (optional, 2–3 hafte) — Azure ki buniyad; agar Azure bilkul naya hai.
+1.  **AZ-900** (optional, 2–3 weeks) — Azure basics, if Azure is completely new to you.
 
-2.  **AI-103** (pehla bara target) — Foundry par generative apps, RAG aur production agents.
+2.  **AI-103** (the first big target) — generative apps, RAG and production agents on Foundry.
 
-3.  **AI-200** (optional) — agar backend integration (Functions, containers, Cosmos DB) aap ki job ka hissa bane.
+3.  **AI-200** (optional) — if backend integration (Functions, containers, Cosmos DB) becomes part of your job.
 
-4.  **Expert:** architect banna ho to AZ-104 → **AZ-305**; agent architecture ke liye **AI-500**; business-solutions architect ke liye **AB-100** (Session 8).
+4.  **Expert:** to become an architect, AZ-104 → **AZ-305**; for agent architecture, **AI-500**; for a business-solutions architect, **AB-100** (Session 8).
 
-Power Platform track (AB-620, AB-400, AB-210) ke saath mila kar: pehle AB-620, phir AI-103 — dono mil kar "Copilot Studio + Foundry" profile banate hain.
+Combined with the Power Platform track (AB-620, AB-400, AB-210): AB-620 first, then AI-103 — together they build a "Copilot Studio + Foundry" profile.
 
-## 2. Certifications ek nazar mein (Nov 2026)
+## 2. Certifications at a glance (Nov 2026)
 
-| Certification                                  | Exam   | Level        | Purpose                                                     | Status                         |
-|------------------------------------------------|--------|--------------|-------------------------------------------------------------|--------------------------------|
-| Azure Fundamentals                             | AZ-900 | Beginner     | Cloud aur Azure ki buniyad                                  | Live                           |
-| Azure AI Fundamentals                          | AI-901 | Beginner     | AI, generative AI aur Foundry basics                        | Live (AI-900 exam ki jagah)    |
-| Azure Administrator Associate                  | AZ-104 | Intermediate | Azure resources, identity, networking, storage manage karna | Live                           |
-| Azure AI Cloud Developer Associate             | AI-200 | Intermediate | Containers, data services aur AI ke saath cloud apps        | Live (AZ-204 ki jagah)         |
-| Azure AI Apps and Agents Developer Associate   | AI-103 | Intermediate | Foundry par generative apps, RAG, production agents         | Live (AI-102 ki jagah)         |
-| Machine Learning Operations Engineer Associate | AI-300 | Intermediate | ML pipelines, model lifecycle, MLOps                        | Live (DP-100 ki jagah)         |
-| Azure Solutions Architect Expert               | AZ-305 | Advanced     | Azure solutions ka design; AZ-104 zaroori                   | Live (outline Apr 2026 update) |
-| Multi-Agent AI Solutions Expert                | AI-500 | Advanced     | Multi-agent AI systems ka design aur delivery               | Naya (2026)                    |
-| Cloud and AI Security Engineer Associate       | SC-500 | Intermediate | Cloud aur AI workloads ki security                          | Live (AZ-500 ki jagah)         |
-| GitHub Copilot                                 | GH-300 | Intermediate | GitHub Copilot ka mahir istemal                             | Live                           |
+| Certification                                  | Exam   | Level        | Purpose                                                          | Status                          |
+|------------------------------------------------|--------|--------------|------------------------------------------------------------------|---------------------------------|
+| Azure Fundamentals                             | AZ-900 | Beginner     | Cloud and Azure basics                                           | Live                            |
+| Azure AI Fundamentals                          | AI-901 | Beginner     | AI, generative AI and Foundry basics                             | Live (replaces the AI-900 exam) |
+| Azure Administrator Associate                  | AZ-104 | Intermediate | Managing Azure resources, identity, networking, storage          | Live                            |
+| Azure AI Cloud Developer Associate             | AI-200 | Intermediate | Cloud apps with containers, data services and AI                 | Live (replaces AZ-204)          |
+| Azure AI Apps and Agents Developer Associate   | AI-103 | Intermediate | Generative apps, RAG and production agents on Foundry            | Live (replaces AI-102)          |
+| Machine Learning Operations Engineer Associate | AI-300 | Intermediate | ML pipelines, model lifecycle, MLOps                             | Live (replaces DP-100)          |
+| Azure Solutions Architect Expert               | AZ-305 | Advanced     | Designing Azure solutions; AZ-104 required                       | Live (outline updated Apr 2026) |
+| Multi-Agent AI Solutions Expert                | AI-500 | Advanced     | Designing and delivering multi-agent AI systems                  | New (2026)                      |
+| Cloud and AI Security Engineer Associate       | SC-500 | Intermediate | Security for cloud and AI workloads                              | Live (replaces AZ-500)          |
+| GitHub Copilot                                 | GH-300 | Intermediate | Expert use of GitHub Copilot                                     | Live                            |
 
-## 3. Har certification ki detail
+## 3. Details of each certification
 
 **AZ-900 — Azure Fundamentals (Beginner)**
 
-- **Purpose:** cloud concepts, Azure services, pricing, governance ki buniyad.
+- **Purpose:** the basics of cloud concepts, Azure services, pricing and governance.
 
 - **Skills:** IaaS/PaaS/SaaS, regions, subscriptions, resource groups, Entra ID, cost management.
 
-- **Preparation:** 2–3 hafte; Microsoft Learn AZ-900 path + free practice assessment.
+- **Preparation:** 2–3 weeks; the Microsoft Learn AZ-900 path + the free practice assessment.
 
-- **Tareeqa:** portal mein khud resource group, storage aur budget bana kar dekhein.
+- **Approach:** create a resource group, a storage account and a budget in the portal yourself.
 
 **AI-901 — Azure AI Fundamentals (Beginner)**
 
-- **Purpose:** AI concepts aur Foundry par AI solutions ki samajh; certification expire nahi hota.
+- **Purpose:** understanding AI concepts and AI solutions on Foundry; the certification doesn't expire.
 
-- **Skills:** generative AI, agents ki buniyad, responsible AI, Foundry mein models aur tools.
+- **Skills:** generative AI, agent basics, responsible AI, models and tools in Foundry.
 
-- **Preparation:** 2–3 hafte; Session 12–13 + Learn path.
+- **Preparation:** 2–3 weeks; Sessions 12–13 + the Learn path.
 
-- **Tareeqa:** Foundry portal mein ek model deploy aur playground test.
+- **Approach:** deploy a model in the Foundry portal and test it in the playground.
 
 **AZ-104 — Azure Administrator Associate (Intermediate)**
 
-- **Purpose:** Azure ko chalana: identity, governance, storage, compute, networking, monitoring; AZ-305 ke liye zaroori.
+- **Purpose:** running Azure: identity, governance, storage, compute, networking, monitoring; required for AZ-305.
 
 - **Skills:** RBAC, Azure Policy, VNets, storage accounts, VMs/App Service, backup, Azure Monitor.
 
-- **Preparation:** 8–10 hafte; labs bohat zaroori.
+- **Preparation:** 8–10 weeks; labs are essential.
 
-- **Tareeqa:** har topic ka lab apni subscription mein (budget alert ke saath).
+- **Approach:** do a lab for every topic in your own subscription (with a budget alert).
 
 **AI-200 — Azure AI Cloud Developer Associate (Intermediate)**
 
-- **Purpose:** AZ-204 ka jaanasheen: AI-enabled cloud apps banana.
+- **Purpose:** the successor to AZ-204: building AI-enabled cloud apps.
 
 - **Skills:** Container Apps/AKS, Cosmos DB, PostgreSQL, Redis, event-driven pipelines, Azure OpenAI/Foundry integration.
 
-- **Preparation:** 6–8 hafte.
+- **Preparation:** 6–8 weeks.
 
-- **Tareeqa:** Session 18 ke F1 aur F4 projects isi exam ke liye perfect practice hain.
+- **Approach:** projects F1 and F4 from Session 18 are perfect practice for this exam.
 
 **AI-103 — Azure AI Apps and Agents Developer Associate (Intermediate)**
 
-- **Purpose:** AI-102 ka jaanasheen: Foundry par generative AI apps aur production-ready agents.
+- **Purpose:** the successor to AI-102: generative AI apps and production-ready agents on Foundry.
 
-- **Skills:** Foundry resources/projects, model deployments, RAG aur Foundry IQ, Agent Service, tools/MCP, evaluation, responsible AI aur security.
+- **Skills:** Foundry resources/projects, model deployments, RAG and Foundry IQ, Agent Service, tools/MCP, evaluation, responsible AI and security.
 
-- **Preparation:** 6–8 hafte; Sessions 12–17 + Learn path + Applied Skills.
+- **Preparation:** 6–8 weeks; Sessions 12–17 + the Learn path + Applied Skills.
 
-- **Tareeqa:** F3, F4 aur F5 projects banayein; skills outline ka har point lab mein karein.
+- **Approach:** build projects F3, F4 and F5; do every point of the skills outline in a lab.
 
 **AI-300 — Machine Learning Operations Engineer Associate (Intermediate, optional)**
 
-- **Purpose:** ML models ka lifecycle aur MLOps.
+- **Purpose:** the lifecycle of ML models and MLOps.
 
 - **Skills:** Azure ML pipelines, training, deployment, monitoring.
 
-- **Kab:** sirf agar custom ML (churn, lead scoring models) aap ka focus bane.
+- **When:** only if custom ML (churn or lead-scoring models) becomes your focus.
 
 **AZ-305 — Azure Solutions Architect Expert (Advanced)**
 
-- **Purpose:** identity, data, business continuity aur infrastructure ka design; certificate ke liye AZ-104 zaroori.
+- **Purpose:** designing identity, data, business continuity and infrastructure; AZ-104 is required for the certificate.
 
-- **Skills:** design decisions, trade-offs, Well-Architected Framework.
+- **Skills:** design decisions, trade-offs, the Well-Architected Framework.
 
-- **Preparation:** 8–10 hafte AZ-104 ke baad.
+- **Preparation:** 8–10 weeks after AZ-104.
 
-- **Tareeqa:** har project ka chhota architecture decision document likhein.
+- **Approach:** write a short architecture decision document for every project.
 
 **AI-500 — Multi-Agent AI Solutions Expert (Advanced)**
 
-- **Purpose:** enterprise multi-agent systems ka design aur delivery.
+- **Purpose:** designing and delivering enterprise multi-agent systems.
 
 - **Skills:** orchestration patterns, Agent Framework, A2A/MCP, evaluation, governance.
 
-- **Preparation:** AI-103 ke baad; prerequisites aur outline exam page par confirm karein.
+- **Preparation:** after AI-103; confirm the prerequisites and outline on the exam page.
 
-**SC-500 aur GH-300 (optional):** aap ke security background ke liye SC-500 (cloud aur AI security); rozana coding productivity ke liye GH-300.
+**SC-500 and GH-300 (optional):** SC-500 (cloud and AI security) if you have a security background; GH-300 for everyday coding productivity.
 
-## 4. Applied Skills (Azure aur agents)
+## 4. Applied Skills (Azure and agents)
 
-| Applied Skill                                                           | Status                |
-|-------------------------------------------------------------------------|-----------------------|
-| Get started developing agents in Microsoft Foundry                      | Live — pehle yeh lein |
-| Integrate model context protocol tools with agents in Microsoft Foundry | Live (2026)           |
-| Build a generative AI chat app                                          | Live (2026)           |
-| Secure AI solutions in the cloud                                        | Live (2026)           |
-| Resolve GitHub Issues by using GitHub Copilot                           | Live (2026)           |
-| Build an agent-first app (Power Platform)                               | Live (AB-410 journey) |
-| Create agents in Microsoft Copilot Studio                               | Retired Jul 8, 2026   |
-| Create agentic workflows by using Microsoft Foundry                     | Retired Jul 17, 2026  |
-| Create an AI agent; Implement knowledge mining with Azure AI Search     | Retired May 28, 2026  |
-| Build an NLP solution with Azure AI Language                            | Retired Jun 30, 2026  |
-| Develop generative AI apps with Azure OpenAI and Semantic Kernel        | Retired Apr 15, 2026  |
+| Applied Skill                                                           | Status                    |
+|-------------------------------------------------------------------------|---------------------------|
+| Get started developing agents in Microsoft Foundry                      | Live — take this first    |
+| Integrate model context protocol tools with agents in Microsoft Foundry | Live (2026)               |
+| Build a generative AI chat app                                          | Live (2026)               |
+| Secure AI solutions in the cloud                                        | Live (2026)               |
+| Resolve GitHub Issues by using GitHub Copilot                           | Live (2026)               |
+| Build an agent-first app (Power Platform)                               | Live (AB-410 journey)     |
+| Create agents in Microsoft Copilot Studio                               | Retired Jul 8, 2026       |
+| Create agentic workflows by using Microsoft Foundry                     | Retired Jul 17, 2026      |
+| Create an AI agent; Implement knowledge mining with Azure AI Search     | Retired May 28, 2026      |
+| Build an NLP solution with Azure AI Language                            | Retired Jun 30, 2026      |
+| Develop generative AI apps with Azure OpenAI and Semantic Kernel        | Retired Apr 15, 2026      |
 
-Applied Skills free hote hain, lab-based hote hain, aur pass hone ke baad transcript par rehte hain. Catalog har mahine badalta hai — browse page par current list dekhein.
+Applied Skills are free and lab-based, and once you pass they stay on your transcript. The catalog changes every month — check the current list on the browse page.
 
-## 5. Retired aur replaced (2026)
+## 5. Retired and replaced (2026)
 
-| Purana                            | Retired      | Ab kya lein                                       |
-|-----------------------------------|--------------|---------------------------------------------------|
-| AI-900 exam                       | Jun 30, 2026 | AI-901 (wahi Azure AI Fundamentals certification) |
-| AI-102 Azure AI Engineer          | Jun 30, 2026 | AI-103                                            |
-| AZ-204 Azure Developer            | Jul 31, 2026 | AI-200                                            |
-| DP-100 Azure Data Scientist       | Jun 1, 2026  | AI-300                                            |
-| AZ-500 Azure Security Engineer    | Aug 31, 2026 | SC-500                                            |
-| MS-900 Microsoft 365 Fundamentals | Mar 31, 2026 | AB-900                                            |
+| Old                               | Retired      | What to take now                                    |
+|-----------------------------------|--------------|-----------------------------------------------------|
+| AI-900 exam                       | Jun 30, 2026 | AI-901 (the same Azure AI Fundamentals certification) |
+| AI-102 Azure AI Engineer          | Jun 30, 2026 | AI-103                                              |
+| AZ-204 Azure Developer            | Jul 31, 2026 | AI-200                                              |
+| DP-100 Azure Data Scientist       | Jun 1, 2026  | AI-300                                              |
+| AZ-500 Azure Security Engineer    | Aug 31, 2026 | SC-500                                              |
+| MS-900 Microsoft 365 Fundamentals | Mar 31, 2026 | AB-900                                              |
 
-Retired exam se mila certificate apni expiry tak valid rehta hai; retire hone ke baad renew nahi hota (jab tak certification naye exam ke saath jaari na ho).
+A certificate earned through a retired exam stays valid until it expires; after retirement it can't be renewed (unless the certification continues with a new exam).
 
-## 6. Exam preparation ka tareeqa
+## 6. How to prepare for an exam
 
-1.  Exam page se **skills measured** (aur us ki date) download karein.
+1.  Download the **skills measured** (and its date) from the exam page.
 
-2.  Microsoft Learn ke learning paths + **labs** (GitHub par MicrosoftLearning labs).
+2.  Microsoft Learn learning paths + **labs** (the MicrosoftLearning labs on GitHub).
 
-3.  Har outline point ko apni subscription mein khud karein; screenshots aur notes rakhein.
+3.  Do every outline point yourself in your own subscription; keep screenshots and notes.
 
-4.  **Free practice assessment** — 80%+ consistently aaye to exam book karein.
+4.  **Free practice assessment** — book the exam when you consistently score 80%+.
 
-5.  Exam sandbox demo se interface samjhein.
+5.  Use the exam sandbox demo to understand the interface.
 
-6.  Pakistan ki regional price exam page par country select kar ke dekhein; Microsoft ke training events aur challenges kabhi kabhi discount vouchers dete hain.
+6.  For regional prices, select your country on the exam page; Microsoft training events and challenges sometimes give discount vouchers.
 
-7.  Associate/Expert har saal free online assessment se renew.
+7.  Associate/Expert certifications renew every year through a free online assessment.
 
 **Official links**
 

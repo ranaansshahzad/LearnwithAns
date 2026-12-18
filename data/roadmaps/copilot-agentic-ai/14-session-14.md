@@ -1,140 +1,140 @@
-# Session 14: Foundry mein AI Agents banana aur deploy karna
+# Session 14: Building and Deploying AI Agents in Foundry
 
-![3D khaaka · Foundry agent types](assets/img/roadmap/image19.png)
+![3D sketch · Foundry agent types](assets/img/roadmap/image19.png)
 
-3D khaaka · Foundry agent types
+3D sketch · Foundry agent types
 
-Foundry mein agent = model + instructions + tools (+ knowledge aur memory), aur Foundry Agent Service use host, scale, secure aur publish karta hai. Shuru prompt agent se karein (bina code), zaroorat barhe to hosted agent (apna code) par jayein.
+In Foundry, an agent = model + instructions + tools (+ knowledge and memory), and Foundry Agent Service hosts, scales, secures and publishes it. Start with a prompt agent (no code), and move to a hosted agent (your own code) as your needs grow.
 
-## 1. Agent ke teen types
+## 1. The three types of agent
 
-| Type                     | Kya hai                                                                                                                                       | Code                            | Best for                                               |
-|--------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------|--------------------------------------------------------|
-| Prompt agent             | Instructions, model aur tools ki configuration; Foundry chalata hai                                                                           | Nahi (portal, SDK, REST ya azd) | Jaldi start, zyada tar production agents               |
-| Voice-based prompt agent | Real-time voice; Voice Live speech sambhalta hai                                                                                              | Nahi                            | Call center, phone channels (Teams Phone, Twilio)      |
-| Hosted agent             | Aap ka code (Agent Framework, LangGraph, OpenAI/Anthropic Agents SDK) container ya .zip mein; Foundry endpoint, scaling aur identity deta hai | Haan                            | Custom orchestration, multi-agent, apni business logic |
+| Type                     | What it is                                                                                                                                                  | Code                                | Best for                                                  |
+|--------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------|-----------------------------------------------------------|
+| Prompt agent             | A configuration of instructions, model and tools; Foundry runs it                                                                                           | No (portal, SDK, REST or azd)       | A quick start; most production agents                     |
+| Voice-based prompt agent | Real-time voice; Voice Live handles the speech                                                                                                              | No                                  | Call centers, phone channels (Teams Phone, Twilio)        |
+| Hosted agent             | Your code (Agent Framework, LangGraph, OpenAI/Anthropic Agents SDK) in a container or .zip; Foundry provides the endpoint, scaling and identity              | Yes                                 | Custom orchestration, multi-agent, your own business logic |
 
-Chautha raasta: agar agent kahin aur chal raha hai to seedha **Responses API** call karein ("ephemeral agent") — Foundry models aur tools milte hain, magar Foundry mein koi agent resource nahi banta.
+A fourth route: if the agent runs somewhere else, call the **Responses API** directly (an "ephemeral agent") — you get Foundry's models and tools, but no agent resource is created in Foundry.
 
-## 2. Agent ke building blocks
+## 2. The agent's building blocks
 
-- **Model:** catalog se koi bhi supported model; code badle baghair model swap.
+- **Model:** any supported model from the catalog; swap the model without changing code.
 
-- **Instructions:** role, rules, output format; har version save hota hai.
+- **Instructions:** role, rules, output format; every version is saved.
 
-- **Toolbox:** tools ka reusable set ek managed MCP endpoint par — web search, file search, code interpreter, memory, MCP servers, OpenAPI specs, custom functions.
+- **Toolbox:** a reusable set of tools on one managed MCP endpoint — web search, file search, code interpreter, memory, MCP servers, OpenAPI specs, custom functions.
 
-- **Platform tools:** SharePoint, Work IQ, Fabric IQ jaise enterprise data tools.
+- **Platform tools:** enterprise data tools such as SharePoint, Work IQ and Fabric IQ.
 
-- **Knowledge:** Foundry IQ (Azure AI Search par) se citations ke saath grounding.
+- **Knowledge:** grounding with citations through Foundry IQ (on Azure AI Search).
 
 - **Guardrails:** content filters, prompt injection (XPIA) protection.
 
-- **Identity:** har agent ki apni Microsoft Entra identity.
+- **Identity:** every agent has its own Microsoft Entra identity.
 
-## 3. Setup: shuru karne se pehle
+## 3. Setup: before you start
 
-1.  Azure subscription (free/trial bhi chalega; Session 20).
+1.  An Azure subscription (a free/trial one works too; Session 20).
 
-2.  Foundry portal ([ai.azure.com](https://ai.azure.com)) mein **Foundry resource + project** banayein; aisa region chunein jahan aap ka model aur tools available hon.
+2.  In the Foundry portal ([ai.azure.com](https://ai.azure.com)), create a **Foundry resource + project**; choose a region where your model and tools are available.
 
-3.  Ek model deploy karein — shuru ke liye Global Standard deployment.
+3.  Deploy one model — a Global Standard deployment to begin with.
 
-4.  Apne account ko project par sahi RBAC role dilwayein.
+4.  Get the right RBAC role on the project for your account.
 
-5.  Optional: AI Search, Storage ya MCP server ki **connections** add karein.
+5.  Optional: add **connections** to AI Search, Storage or an MCP server.
 
-## 4. Step-by-step: pehla prompt agent (portal)
+## 4. Step by step: your first prompt agent (portal)
 
-Misaal: "Case Triage Agent" jo customer email padh kar intent, priority aur summary de.
+Example: a "Case Triage Agent" that reads a customer email and returns the intent, priority and summary.
 
-1.  Project kholein → **Agents** → **Create agent**.
+1.  Open the project → **Agents** → **Create agent**.
 
-2.  Naam aur deployed model chunein.
+2.  Choose a name and a deployed model.
 
-3.  Instructions: "Tum support triage agent ho. Har email ke liye JSON do: intent, priority (High/Medium/Low), summary, aur kya human ki zaroorat hai. Andaza mat lagao."
+3.  Instructions: "You are a support triage agent. For every email, return JSON: intent, priority (High/Medium/Low), summary, and whether a human is needed. Don't guess."
 
-4.  Tool add karein: KB documents ke liye **file search** ya Foundry IQ knowledge base.
+4.  Add a tool: **file search** over the KB documents, or a Foundry IQ knowledge base.
 
-5.  **Agents playground** mein 15–20 sample emails test karein; har jawab ka trace dekhein.
+5.  Test 15–20 sample emails in the **Agents playground**; look at the trace of every answer.
 
-6.  Instructions aur tool descriptions behtar karein; har change naya version banata hai.
+6.  Improve the instructions and tool descriptions; every change creates a new version.
 
-7.  Evaluation chalayein (golden set: expected intent/priority).
+7.  Run an evaluation (a golden set with the expected intent/priority).
 
-8.  **Publish** → stable endpoint; zaroorat ho to Teams/Microsoft 365 Copilot par share.
+8.  **Publish** → a stable endpoint; share it to Teams/Microsoft 365 Copilot if needed.
 
-## 5. Step-by-step: code-first prompt agent
+## 5. Step by step: a code-first prompt agent
 
-1.  Developer environment: Python ya C#, Azure CLI login, Foundry SDK (azure-ai-projects 2.x) aur azure-identity.
+1.  Developer environment: Python or C#, Azure CLI login, the Foundry SDK (azure-ai-projects 2.x) and azure-identity.
 
-2.  Project endpoint aur DefaultAzureCredential se client banayein (API key nahi).
+2.  Create a client with the project endpoint and DefaultAzureCredential (no API key).
 
-3.  Agent definition code mein: model, instructions, tools — aur agent version create karein.
+3.  Define the agent in code: model, instructions, tools — and create an agent version.
 
-4.  Responses API se agent ko call karein; conversation ID se multi-turn baat-cheet.
+4.  Call the agent through the Responses API; use a conversation ID for multi-turn conversations.
 
-5.  Agent definition Git mein rakhein aur CI/CD pipeline se deploy karein (ya azd).
+5.  Keep the agent definition in Git and deploy it through a CI/CD pipeline (or azd).
 
-Yeh tareeqa aap ki DEV → UAT → Prod aadat ke mutabiq hai: agent bhi code ki tarah review aur version hota hai.
+This approach fits the DEV → UAT → Prod habit: the agent is reviewed and versioned just like code.
 
-## 6. Hosted agent: Microsoft Agent Framework ke saath
+## 6. A hosted agent with Microsoft Agent Framework
 
-**Microsoft Agent Framework** (1.0 GA, April 2026, .NET aur Python) Semantic Kernel aur AutoGen ka jaanasheen hai: agents, graph-based workflows, checkpointing, human-in-the-loop, aur multi-agent patterns (sequential, concurrent, handoff, group chat, Magentic-One).
+**Microsoft Agent Framework** (1.0 GA, April 2026, .NET and Python) is the successor to Semantic Kernel and AutoGen: agents, graph-based workflows, checkpointing, human-in-the-loop, and multi-agent patterns (sequential, concurrent, handoff, group chat, Magentic-One).
 
-1.  Agent ya workflow Agent Framework mein likhein (C# aap ke liye natural).
+1.  Write the agent or workflow in Agent Framework (C# is a natural choice for Dynamics 365 developers).
 
-2.  Local test aur debug karein.
+2.  Test and debug locally.
 
-3.  Code container image ya .zip mein package karein (zip par Foundry image khud banata hai).
+3.  Package the code as a container image or a .zip (with a .zip, Foundry builds the image itself).
 
-4.  azd ya portal se **hosted agent** deploy karein.
+4.  Deploy it as a **hosted agent** through azd or the portal.
 
-5.  Foundry managed endpoint, autoscaling, dedicated Entra identity, session state aur tracing deta hai.
+5.  Foundry provides a managed endpoint, autoscaling, a dedicated Entra identity, session state and tracing.
 
-**Kab hosted agent?** jab agent ko aap ka custom code chalana ho (pricing engine, legacy API), apni orchestration chahiye, ya multi-agent workflow.
+**When to use a hosted agent?** When the agent must run your custom code (a pricing engine, a legacy API), needs its own orchestration, or is a multi-agent workflow.
 
 ## 7. Test, trace, evaluate, optimize
 
-1.  **Test:** playground ya local; MCP tools bhi publish se pehle playground mein check.
+1.  **Test:** in the playground or locally; MCP tools can also be checked in the playground before publishing.
 
-2.  **Trace:** har model call, tool call aur faisla dekhein.
+2.  **Trace:** see every model call, tool call and decision.
 
-3.  **Evaluate:** quality, safety aur regression ke liye evaluations; multi-turn evaluation GA hai.
+3.  **Evaluate:** evaluations for quality, safety and regression; multi-turn evaluation is GA.
 
-4.  **Optimize:** agent optimizer (preview) behtar instructions, tool descriptions aur model choices propose karta hai.
+4.  **Optimize:** the agent optimizer (preview) proposes better instructions, tool descriptions and model choices.
 
 5.  **Monitor:** service metrics, dashboards, Application Insights.
 
-## 8. Publish aur distribute
+## 8. Publishing and distribution
 
-- **Versioning:** har iteration ka snapshot; rollback aur compare.
+- **Versioning:** a snapshot of every iteration; rollback and compare.
 
-- **Publish:** agent ko stable endpoint wale managed resource mein promote karein.
+- **Publish:** promote the agent to a managed resource with a stable endpoint.
 
-- **Microsoft Teams aur Microsoft 365 Copilot:** users wahin agent use karein jahan woh kaam karte hain.
+- **Microsoft Teams and Microsoft 365 Copilot:** users use the agent where they already work.
 
-- **Entra Agent Registry:** organization ke agents ki registry.
+- **Entra Agent Registry:** a registry of the organization's agents.
 
-- **A2A protocol:** dusre agents (jaise Copilot Studio) is agent ko delegate kar sakte hain; A2A v1.0 GA hai.
+- **A2A protocol:** other agents (such as Copilot Studio) can delegate to this agent; A2A v1.0 is GA.
 
-- **Copilot harness (preview):** prompt agent ke liye multi-step tool/skill workflows ka option, Copilot Studio wale harness jaisa.
+- **Copilot harness (preview):** an option for multi-step tool/skill workflows on a prompt agent, similar to the Copilot Studio harness.
 
-## 9. Security aur production checklist
+## 9. Security and production checklist
 
-- Har agent ki **Entra identity**, least-privilege RBAC; MCP servers ke liye managed identity ya OAuth On-Behalf-Of.
+- An **Entra identity** for every agent, least-privilege RBAC; managed identity or OAuth On-Behalf-Of for MCP servers.
 
-- **Private networking:** prompt agents VNet mein; hosted agents bring-your-own VNet ke saath.
+- **Private networking:** prompt agents in a VNet; hosted agents with bring-your-own VNet.
 
-- **Guardrails:** content filters aur cross-prompt injection protection on.
+- **Guardrails:** content filters and cross-prompt injection protection turned on.
 
-- **Bring your own resources:** apna Storage, AI Search aur Cosmos DB (conversation state) compliance ke liye.
+- **Bring your own resources:** your own Storage, AI Search and Cosmos DB (conversation state) for compliance.
 
-- **Quotas aur regions:** model quota per region/subscription; production se pehle confirm.
+- **Quotas and regions:** model quota is per region/subscription; confirm before production.
 
-- **Cost:** prompt agent = inference + tool usage; hosted agent = us ke ilawa container compute (Session 20).
+- **Cost:** prompt agent = inference + tool usage; a hosted agent adds container compute on top (Session 20).
 
-**Sources aur official links**
+**Sources and official links**
 
 - [What is Foundry Agent Service?](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) (updated Oct 2026)
 

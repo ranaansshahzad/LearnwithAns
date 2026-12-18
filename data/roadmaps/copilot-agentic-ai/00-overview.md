@@ -1,93 +1,95 @@
-# Microsoft Copilot aur Agentic AI – Complete Learning Roadmap
+# Microsoft Copilot and Agentic AI – Complete Learning Roadmap
 
 
-![3D overview · teen learning tracks](assets/img/roadmap/image1.png)
+![3D overview · three learning tracks](assets/img/roadmap/image1.png)
 
-3D overview · teen learning tracks
+3D overview · three learning tracks
 
-## Yeh roadmap kis ke liye hai
+## Who this roadmap is for
 
-Goal: takreeban 6 mahine (24 weeks) mein Copilot Studio aur Agentic AI mein itni practical expertise ke aap apne agents bana kar Dataverse, Power Apps, Power Automate aur Dynamics 365 CRM ke saath real business solutions deliver kar sakein.
+Goal: in about 6 months (24 weeks), build enough practical expertise in Copilot Studio and agentic AI to create your own agents and deliver real business solutions with Dataverse, Power Apps, Power Automate and Dynamics 365 CRM.
 
-Aap zero se start nahi kar rahe. D365 Sales customization, plugins, JavaScript web resources, Power Automate flows aur DEV → UAT → Production deployment hi agents ki asal buniyad hai, kyun ke agent bhi aakhir mein Dataverse data, security roles, flows aur solutions par chalta hai. AI prompts aap flows mein pehle se use kar rahe hain; naya qadam woh "brain" hai jo khud decide kare ke kaunsa action kab chalana hai.
+You are not starting from zero. Dynamics 365 Sales customization, plugins, JavaScript web resources, Power Automate flows and DEV → UAT → Production deployment are the real foundation of agents, because in the end an agent also runs on Dataverse data, security roles, flows and solutions. If you already use AI prompts in flows, the new step is the "brain" that decides by itself which action to run and when.
 
-**Is doc ko kaise use karein**
+**How to use this roadmap**
 
-- Har session left side par apne tab mein hai. Pehle Session 1–4 padhein (concepts aur aap ki field), phir Session 9 ka week-wise plan follow karein.
+- Each session has its own page in the list on the left. Read Sessions 1–4 first (the concepts and how they apply to your field), then follow the week-by-week plan in Session 9.
 
-- Session 5 ke projects hands-on practice ke liye hain; Session 6 ka advanced material projects ke saath saath padhein.
+- The projects in Session 5 are for hands-on practice; read the advanced material in Session 6 alongside the projects.
 
-- Session 7 (licensing) aur Session 8 (certifications) reference hain. Prices aur exam codes badalte rehte hain, is liye har jagah official link diya hai — decision se pehle link khol kar confirm karein.
+- Session 7 (licensing) and Session 8 (certifications) are reference material. Prices and exam codes keep changing, so every section links to the official page — open the link and confirm before you make a decision.
 
-- Aap ka current Copilot-based CRM assistant project (Dataverse par) is roadmap ka live practice ground hai; Session 5 ka "CRM Sales Assistant" project usi pattern par bana hai.
+- A real project, such as a Copilot-based CRM assistant on Dataverse, is the best practice ground; the "CRM Sales Assistant" project in Session 5 follows that pattern.
 
-- Har session Roman Urdu mein hai, technical terms English mein, taa ke interview aur documentation mein wahi terminology use ho sake.
+- Every session uses the same technical terms you will use in interviews and documentation.
 
-## Sessions ka index
+## Session index
 
-10 sessions hain, concepts se interview tak; har ek apne tab mein hai.
+There are 27 sessions in three tracks, from concepts to interview preparation.
 
-1.  Session 1 – Copilot Basics — Copilot, GitHub Copilot, Copilot Studio, AI Agent, Agentic AI, aur GenAI vs Agentic AI ka farq.
+**Copilot and agentic AI track (Sessions 1–10)**
 
-2.  Session 2 – Copilot ki Types — Copilot family ka har member: purpose, features, use cases, real examples.
+1.  Session 1 – Copilot Basics — Copilot, GitHub Copilot, Copilot Studio, AI agents, agentic AI, and the difference between generative AI and agentic AI.
 
-3.  Session 3 – Power Platform + AI — Power Apps, Power Automate aur Power Pages mein Copilot; Copilot Studio integration; custom agents.
+2.  Session 2 – Types of Copilot — every member of the Copilot family: purpose, features, use cases and real examples.
 
-4.  Session 4 – Dynamics 365 Copilot — D365 Sales aur Customer Service ke agents, Customer Insights AI, Dataverse par CRM agents.
+3.  Session 3 – Power Platform + AI — Copilot in Power Apps, Power Automate and Power Pages; Copilot Studio integration; custom agents.
 
-5.  Session 5 – Practical Projects — Beginner, intermediate aur advanced projects, architecture aur step-by-step implementation ke saath.
+4.  Session 4 – Dynamics 365 Copilot — agents in Dynamics 365 Sales and Customer Service, Customer Insights AI, and CRM agents on Dataverse.
 
-6.  Session 6 – Agentic AI Advanced — Agent loop, autonomous agents, multi-agent, RAG, tools, MCP, Foundry vs Copilot Studio.
+5.  Session 5 – Practical Projects — beginner, intermediate and advanced projects with architecture and step-by-step implementation.
 
-7.  Session 7 – Licensing & Pricing — Free vs paid, Copilot Credits, pay-as-you-go, production cost ka hisaab, official pricing links.
+6.  Session 6 – Advanced Agentic AI — the agent loop, autonomous agents, multi-agent systems, RAG, tools, MCP, and Foundry vs Copilot Studio.
 
-8.  Session 8 – Certifications — Exam codes, levels, preparation aur Applied Skills.
+7.  Session 7 – Licensing & Pricing — free vs paid, Copilot Credits, pay-as-you-go, estimating production cost, and official pricing links.
 
-9.  Session 9 – Learning Roadmap — Week-wise plan, free environment, pehla agent, testing, deployment, portfolio.
+8.  Session 8 – Certifications — exam codes, levels, preparation and Applied Skills.
 
-10. Session 10 – Interview Prep — Beginner se architect level tak interview Q&A.
+9.  Session 9 – Learning Roadmap — a week-by-week plan, a free environment, your first agent, testing, deployment and a portfolio.
 
-**Azure aur Microsoft Foundry track (Sessions 11–20)**
+10. Session 10 – Interview Prep — interview Q&A from beginner to architect level.
 
-Yeh 10 sessions Azure aur Microsoft Foundry (pehle Azure AI Foundry) ko beginner se advanced tak cover karte hain, Power Platform aur D365 integration ke saath.
+**Azure and Microsoft Foundry track (Sessions 11–20)**
 
-- Session 11 – Azure Basics — Azure kya hai, core concepts, D365 developer ke liye zaroori services.
+These 10 sessions cover Azure and Microsoft Foundry (formerly Azure AI Foundry) from beginner to advanced, together with Power Platform and Dynamics 365 integration.
 
-- Session 12 – Microsoft Foundry — Foundry kya hai, components, aur Foundry vs Copilot Studio.
+- Session 11 – Azure Basics — what Azure is, core concepts, and the services a Dynamics 365 developer needs.
 
-- Session 13 – Azure OpenAI aur AI Services — Azure OpenAI, AI Services, AI Search, Document Intelligence, Azure ML.
+- Session 12 – Microsoft Foundry — what Foundry is, its components, and Foundry vs Copilot Studio.
 
-- Session 14 – Foundry Agents — Foundry Agent Service mein agent banana, test aur deploy karna.
+- Session 13 – Azure OpenAI and AI Services — Azure OpenAI, AI Services, AI Search, Document Intelligence and Azure ML.
 
-- Session 15 – Foundry + Power Platform + D365 — Foundry ko Power Apps, Power Automate, Dataverse aur D365 se jorna.
+- Session 14 – Foundry Agents — building, testing and deploying an agent in Foundry Agent Service.
 
-- Session 16 – RAG, Vector Search, Multi-Agent — RAG, vector search, knowledge bases aur multi-agent architecture.
+- Session 15 – Foundry + Power Platform + D365 — connecting Foundry to Power Apps, Power Automate, Dataverse and Dynamics 365.
 
-- Session 17 – Foundry + Copilot Studio — Foundry + Copilot Studio se enterprise agents.
+- Session 16 – RAG, Vector Search, Multi-Agent — RAG, vector search, knowledge bases and multi-agent architecture.
 
-- Session 18 – Azure AI Projects — Industry solutions aur Foundry projects.
+- Session 17 – Foundry + Copilot Studio — enterprise agents built with Foundry and Copilot Studio together.
 
-- Session 19 – Azure Certifications — Azure aur AI certifications, Applied Skills, retired list.
+- Session 18 – Azure AI Projects — industry solutions and Foundry projects.
 
-- Session 20 – Azure Roadmap aur Pricing — Azure/Foundry roadmap, free practice, pricing aur production.
+- Session 19 – Azure Certifications — Azure and AI certifications, Applied Skills, and the retired list.
 
-**Copilot Studio, AI Builder aur Generative AI Integrations track (Sessions 21–27)**
+- Session 20 – Azure Roadmap and Pricing — the Azure/Foundry roadmap, free practice, pricing and production.
 
-Yeh track Copilot Studio ki gehri mechanics, AI Builder aur GenAI integrations ko beginner se advanced tak cover karta hai. Jo topic pehle kisi session mein detail se hai, wahan us session ka hawala diya gaya hai.
+**Copilot Studio, AI Builder and generative AI integrations track (Sessions 21–27)**
 
-- Session 21 – Copilot Studio Deep Dive — topics, triggers, tools, variables, knowledge, agent flows, publish aur governance.
+This track covers the deeper mechanics of Copilot Studio, AI Builder and generative AI integrations from beginner to advanced. Where a topic is already covered in detail in an earlier session, that session is referenced.
 
-- Session 22 – AI Builder — AI Builder models, document aur invoice processing, prediction, Dataverse integration.
+- Session 21 – Copilot Studio Deep Dive — topics, triggers, tools, variables, knowledge, agent flows, publishing and governance.
 
-- Session 23 – Generative AI Integrations — Power Apps, D365, Azure OpenAI, custom connectors, RAG aur CRM data.
+- Session 22 – AI Builder — AI Builder models, document and invoice processing, prediction, and Dataverse integration.
 
-- Session 24 – 12 AI Projects — 12 projects: beginner, intermediate, advanced.
+- Session 23 – Generative AI Integrations — Power Apps, Dynamics 365, Azure OpenAI, custom connectors, RAG and CRM data.
 
-- Session 25 – Studio + AI Builder Certifications — certifications aur Applied Skills ka current status.
+- Session 24 – 12 AI Projects — 12 projects: beginner, intermediate and advanced.
 
-- Session 26 – AI Builder + Studio Pricing — Copilot Studio, AI Builder (Copilot Credits), Power Apps/Automate aur Azure OpenAI pricing.
+- Session 25 – Studio + AI Builder Certifications — the current status of certifications and Applied Skills.
 
-- Session 27 – Interview Prep (Studio, AI Builder, GenAI) — basic se scenario-based interview Q&A.
+- Session 26 – AI Builder + Studio Pricing — Copilot Studio, AI Builder (Copilot Credits), Power Apps/Power Automate and Azure OpenAI pricing.
+
+- Session 27 – Interview Prep (Studio, AI Builder, GenAI) — interview Q&A from basic to scenario-based.
 
 ## Roadmap at a glance
 
@@ -95,25 +97,25 @@ Yeh track Copilot Studio ki gehri mechanics, AI Builder aur GenAI integrations k
 
 24-week roadmap · 5 phases, 3 exam gates
 
-Phase 2 aur 3 sab se ahem hain: Copilot Studio core aur D365 agents ke baad week 14 par AB-620; har phase ki detail Session 9 mein hai.
+Phases 2 and 3 matter most: after the Copilot Studio core and the Dynamics 365 agents comes AB-620 in week 14. Session 9 has the details of every phase.
 
-Azure + Microsoft Foundry track saath chalaayein to poora plan 30 hafte ka hai; dono tracks ka combined timeline Session 20 – Azure Roadmap aur Pricing mein hai.
+If you run the Azure + Microsoft Foundry track alongside, the full plan takes 30 weeks; the combined timeline for both tracks is in Session 20 – Azure Roadmap and Pricing.
 
 ## Quick reference: official links
 
-Yeh 12 links bookmark kar lein; Microsoft ke features aur prices har mahine badalte hain, aur yahi pages sab se pehle update hote hain.
+Bookmark these 12 links. Microsoft's features and prices change every month, and these pages are updated first.
 
-| Kya chahiye                       | Official link                                                                                                                                                         |
+| What you need                     | Official link                                                                                                                                                         |
 |-----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Copilot Studio documentation      | [Microsoft Learn: Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/)                                                                        |
 | Hands-on practice                 | [Agent Academy](https://microsoft.github.io/agent-academy/)                                                                                                           |
 | Copilot Studio pricing            | [Copilot Studio pricing](https://www.microsoft.com/en-us/microsoft-365/copilot/pricing/copilot-studio)                                                                |
-| Credits ke rates                  | [Copilot Studio billing rates](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management)                                           |
-| Trial aur licensing               | [Copilot Studio licensing and trial](https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-subscriptions)                                       |
+| Credit rates                      | [Copilot Studio billing rates](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management)                                           |
+| Trial and licensing               | [Copilot Studio licensing and trial](https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-subscriptions)                                       |
 | Microsoft 365 Copilot plans       | [Copilot business plans](https://www.microsoft.com/en-us/copilot/pricing/business)                                                                                    |
 | D365 Sales agents                 | [AI agents in Dynamics 365 Sales](https://learn.microsoft.com/en-us/dynamics365/sales/ai-agent-overview)                                                              |
 | D365 service agents               | [Autonomous agents in Customer Service](https://learn.microsoft.com/dynamics365/contact-center/administer/autonomous-agents-overview)                                 |
 | Power Platform updates (monthly)  | [Power Platform feature update, Sept 2026](https://www.microsoft.com/en-us/power-platform/blog/power-apps/whats-new-in-power-platform-september-2026-feature-update/) |
-| Certifications aur Applied Skills | [Microsoft Learn credentials](https://learn.microsoft.com/en-us/credentials/browse/)                                                                                  |
+| Certifications and Applied Skills | [Microsoft Learn credentials](https://learn.microsoft.com/en-us/credentials/browse/)                                                                                  |
 | Latest announcements              | [Ignite 2026 Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/)                                                                               |
 | Power Apps pricing                | [Power Apps pricing](https://www.microsoft.com/en-us/power-platform/products/power-apps/pricing)                                                                      |

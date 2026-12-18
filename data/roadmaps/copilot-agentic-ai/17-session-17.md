@@ -1,23 +1,23 @@
-# Session 17: Foundry + Copilot Studio se Enterprise AI Agents
+# Session 17: Enterprise AI Agents with Foundry + Copilot Studio
 
-![3D khaaka · enterprise stack ki layers](assets/img/roadmap/image22.png)
+![3D sketch · the layers of the enterprise stack](assets/img/roadmap/image22.png)
 
-3D khaaka · enterprise stack ki layers
+3D sketch · the layers of the enterprise stack
 
-Enterprise pattern ek line mein: **Copilot Studio front door, Foundry backend**. Copilot Studio users, channels, Dataverse aur Power Platform governance sambhalta hai; Foundry heavy reasoning, custom code, bari RAG aur custom models. Dono A2A/Activity protocol se jurte hain aur Entra + Agent 365 dono ko govern karte hain.
+The enterprise pattern in one line: **Copilot Studio as the front door, Foundry as the backend**. Copilot Studio handles users, channels, Dataverse and Power Platform governance; Foundry handles heavy reasoning, custom code, large-scale RAG and custom models. The two connect through the A2A/Activity protocol, and Entra + Agent 365 govern both.
 
-## 1. Dono kyun? Kaam ka batwara
+## 1. Why both? Dividing the work
 
-| Layer           | Copilot Studio                                           | Microsoft Foundry                                        |
-|-----------------|----------------------------------------------------------|----------------------------------------------------------|
-| User experience | Teams, Microsoft 365 Copilot, Power Pages, D365 channels | Zaroorat ho to apni app/API                              |
-| Orchestration   | Parent agent: intent, topics, approvals, handoff         | Specialist agents: complex reasoning, multi-step code    |
-| Business data   | Dataverse knowledge/tools, Power Platform connectors     | Dataverse MCP server, Foundry IQ, Azure data             |
-| Automation      | Workflows (Power Automate), D365 actions                 | Azure Functions, Logic Apps, hosted agent code           |
-| Knowledge       | SharePoint, Dataverse, Foundry IQ (preview)              | Foundry IQ knowledge bases, AI Search indexes            |
-| Models          | Managed models + bring your own Foundry model            | Poora catalog, fine-tuning, model router                 |
-| Governance      | PPAC, DLP, solutions, Copilot Credits                    | Azure RBAC, Policy, Foundry Control Plane, Azure billing |
-| Common          | Entra Agent ID, Agent 365, Purview, Defender             | Entra Agent ID, Agent 365, Purview, Defender             |
+| Layer           | Copilot Studio                                             | Microsoft Foundry                                         |
+|-----------------|------------------------------------------------------------|-----------------------------------------------------------|
+| User experience | Teams, Microsoft 365 Copilot, Power Pages, D365 channels   | Your own app/API when needed                              |
+| Orchestration   | Parent agent: intent, topics, approvals, handoff           | Specialist agents: complex reasoning, multi-step code     |
+| Business data   | Dataverse knowledge/tools, Power Platform connectors       | Dataverse MCP server, Foundry IQ, Azure data              |
+| Automation      | Workflows (Power Automate), D365 actions                   | Azure Functions, Logic Apps, hosted agent code            |
+| Knowledge       | SharePoint, Dataverse, Foundry IQ (preview)                | Foundry IQ knowledge bases, AI Search indexes             |
+| Models          | Managed models + bring your own Foundry model              | The full catalog, fine-tuning, model router               |
+| Governance      | Power Platform admin center, DLP, solutions, Copilot Credits | Azure RBAC, Policy, Foundry Control Plane, Azure billing |
+| Common          | Entra Agent ID, Agent 365, Purview, Defender               | Entra Agent ID, Agent 365, Purview, Defender              |
 
 ## 2. Reference architecture
 
@@ -25,93 +25,93 @@ Enterprise pattern ek line mein: **Copilot Studio front door, Foundry backend**.
 
 Enterprise architecture · Copilot Studio front door, Foundry backend
 
-Users sirf Copilot Studio se baat karte hain; mushkil kaam Foundry agents ko A2A/Activity protocol se delegate hota hai, aur data Dataverse (MCP), Foundry IQ aur APIs se aata hai.
+Users talk only to Copilot Studio; difficult work is delegated to Foundry agents through the A2A/Activity protocol, and data comes from Dataverse (MCP), Foundry IQ and APIs.
 
 ## 3. Step-by-step enterprise build
 
-1.  **Use case aur boundaries:** user-facing kya hai (Copilot Studio) aur specialist kya hai (Foundry); success KPIs.
+1.  **Use case and boundaries:** what is user-facing (Copilot Studio) and what is specialist work (Foundry); success KPIs.
 
-2.  **Environments:** Power Platform DEV/UAT/PROD + Azure subscriptions/resource groups DEV/UAT/PROD, naming aur tags.
+2.  **Environments:** Power Platform DEV/UAT/PROD + Azure subscriptions/resource groups for DEV/UAT/PROD, with naming and tags.
 
-3.  **Foundry side:** Foundry resource + project, model deployments, Foundry IQ knowledge base, Dataverse MCP tool, specialist agent(s).
+3.  **Foundry side:** a Foundry resource + project, model deployments, a Foundry IQ knowledge base, a Dataverse MCP tool, the specialist agent(s).
 
-4.  **Evaluate Foundry agent:** golden set, tracing, guardrails; phir publish aur Activity protocol on.
+4.  **Evaluate the Foundry agent:** a golden set, tracing, guardrails; then publish and turn on the Activity protocol.
 
-5.  **Copilot Studio side:** parent agent (user auth), Dataverse tools, workflows, approval topics.
+5.  **Copilot Studio side:** a parent agent (user authentication), Dataverse tools, workflows, approval topics.
 
-6.  **Connect:** Foundry agent ko connected agent banayein, saaf description ke saath.
+6.  **Connect:** make the Foundry agent a connected agent, with a clear description.
 
-7.  **Identity:** user flows ke liye On-Behalf-Of/user auth; autonomous flows ke liye agent identity least privilege ke saath.
+7.  **Identity:** On-Behalf-Of/user authentication for user flows; an agent identity with least privilege for autonomous flows.
 
-8.  **End-to-end tests:** delegation, permissions, failures (Foundry down ho to fallback message), prompt injection.
+8.  **End-to-end tests:** delegation, permissions, failures (a fallback message if Foundry is down), prompt injection.
 
-9.  **ALM:** Copilot Studio solution pipelines + Foundry agent definitions Git mein, Bicep/azd se deploy.
+9.  **ALM:** Copilot Studio solution pipelines + Foundry agent definitions in Git, deployed with Bicep/azd.
 
-10. **Go-live:** pilot group, monitoring dashboards, budgets aur spending policies.
+10. **Go-live:** a pilot group, monitoring dashboards, budgets and spending policies.
 
-11. **Improve:** analytics, evaluations aur agent optimizer se har release behtar.
+11. **Improve:** make every release better with analytics, evaluations and the agent optimizer.
 
-## 4. Identity aur security
+## 4. Identity and security
 
-- **Entra Agent ID:** Copilot Studio aur Foundry dono agents ki apni identities; Agent Registry mein visible.
+- **Entra Agent ID:** both Copilot Studio and Foundry agents have their own identities, visible in the Agent Registry.
 
-- **User context:** Dataverse ke liye user ki identity (OBO) taa ke security roles apply hon.
+- **User context:** the user's identity (OBO) for Dataverse, so security roles apply.
 
-- **Service accounts nahi:** managed identities aur agent identities, secrets Key Vault mein.
+- **No service accounts:** managed identities and agent identities, with secrets in Key Vault.
 
-- **Network:** Foundry private networking/VNet; data residency ke liye deployment type aur region.
+- **Network:** Foundry private networking/VNet; the deployment type and region for data residency.
 
 - **Guardrails:** content filters, cross-prompt injection protection, Content Safety.
 
-- **Data protection:** Purview DLP aur sensitivity labels; Power Platform DLP policies.
+- **Data protection:** Purview DLP and sensitivity labels; Power Platform DLP policies.
 
-## 5. Governance aur cost
+## 5. Governance and cost
 
-- **Agent 365:** organization ke saare agents ki inventory, risk, cost management (Copilot Studio spend bhi) aur policies; standalone \$15/user/month ya Microsoft 365 E7 mein.
+- **Agent 365:** inventory, risk, cost management (including Copilot Studio spend) and policies for all of the organization's agents; standalone at \$15/user/month or included in Microsoft 365 E7.
 
-- **Foundry Control Plane:** models, tools aur agents ki policies, quota aur cost Azure side par.
+- **Foundry Control Plane:** policies, quota and cost for models, tools and agents on the Azure side.
 
 - **Power Platform admin center:** environments, DLP, Copilot Credits allocation.
 
-- **Azure Cost Management:** budgets aur alerts Foundry resources par.
+- **Azure Cost Management:** budgets and alerts on Foundry resources.
 
-- **Do bills ek proposal mein:** Copilot Credits + Azure consumption (tokens, AI Search, compute).
+- **Two bills in one proposal:** Copilot Credits + Azure consumption (tokens, AI Search, compute).
 
-## 6. ALM aur DevOps
+## 6. ALM and DevOps
 
-| Side           | Kya version hota hai                                                               | Kaise deploy                                                            |
-|----------------|------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
-| Copilot Studio | Agent, topics, workflows, env variables, connection references                     | Solutions + Power Platform pipelines / PAC CLI; naya Copilot Studio CLI |
-| Foundry        | Agent definitions, instructions, toolbox, knowledge base config, hosted agent code | Git + GitHub Actions/Azure DevOps, Bicep, azd                           |
-| Shared config  | Endpoints, Agent IDs, model deployment names                                       | Environment variables aur Key Vault                                     |
+| Side           | What is versioned                                                                    | How it's deployed                                                          |
+|----------------|--------------------------------------------------------------------------------------|----------------------------------------------------------------------------|
+| Copilot Studio | Agent, topics, workflows, environment variables, connection references               | Solutions + Power Platform pipelines / PAC CLI; the new Copilot Studio CLI |
+| Foundry        | Agent definitions, instructions, toolbox, knowledge base config, hosted agent code   | Git + GitHub Actions/Azure DevOps, Bicep, azd                              |
+| Shared config  | Endpoints, Agent IDs, model deployment names                                         | Environment variables and Key Vault                                        |
 
-Rule: Foundry agent ka naya version pehle UAT mein evaluate ho, phir PROD Agent ID Copilot Studio ke PROD environment variable mein.
+Rule: a new version of the Foundry agent is evaluated in UAT first, then the PROD Agent ID goes into Copilot Studio's PROD environment variable.
 
 ## 7. Monitoring
 
-- Copilot Studio analytics: sessions, escalation, delegation success.
+- Copilot Studio analytics: sessions, escalations, delegation success.
 
-- Foundry tracing aur evaluations: har model/tool call, quality trends.
+- Foundry tracing and evaluations: every model/tool call, quality trends.
 
 - Application Insights: end-to-end correlation (Functions, hosted agents).
 
-- Agent 365 dashboards: agent usage, risk aur cost ek jagah.
+- Agent 365 dashboards: agent usage, risk and cost in one place.
 
-## 8. Enterprise misaal: Quote & Contract Intelligence
+## 8. An enterprise example: Quote & Contract Intelligence
 
-1.  Seller Teams mein Copilot Studio agent se kehta hai: "Contoso opportunity ke liye quote tayyar karo aur contract risk batao."
+1.  A seller tells the Copilot Studio agent in Teams: "Prepare a quote for the Contoso opportunity and tell me the contract risk."
 
-2.  Copilot Studio Dataverse se opportunity, products aur price list padhta hai.
+2.  Copilot Studio reads the opportunity, products and price list from Dataverse.
 
-3.  Contract risk ke liye Foundry "Contract Analyst" agent ko delegate karta hai (Foundry IQ: SharePoint contracts + legal playbook).
+3.  For contract risk, it delegates to a Foundry "Contract Analyst" agent (Foundry IQ: SharePoint contracts + the legal playbook).
 
-4.  Foundry agent risky clauses aur recommendations citations ke saath lautata hai.
+4.  The Foundry agent returns risky clauses and recommendations, with citations.
 
-5.  Copilot Studio quote draft banata hai; discount threshold se upar ho to manager approval (Teams).
+5.  Copilot Studio drafts the quote; if it's above the discount threshold, it asks for manager approval (Teams).
 
-6.  Approve hone par quote Dataverse mein aur summary Opportunity timeline par.
+6.  Once approved, the quote is saved in Dataverse and a summary goes on the Opportunity timeline.
 
-**Sources aur official links**
+**Sources and official links**
 
 - [Add a Foundry agent as a connected agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-agent-foundry)
 

@@ -1,176 +1,176 @@
-# Session 1: Copilot ki Basic Understanding
+# Session 1: Copilot Basics
 
-![3D khaaka · Copilot, Agent, Copilot Studio](assets/img/roadmap/image3.png)
+![3D sketch · Copilot, Agent, Copilot Studio](assets/img/roadmap/image3.png)
 
-3D khaaka · Copilot, Agent, Copilot Studio
+3D sketch · Copilot, Agent, Copilot Studio
 
-Ek line mein: Copilot woh AI hai jo aap ke *saath* kaam karta hai, Agent woh AI hai jo aap ke *liye* kaam karta hai, aur Copilot Studio woh jagah hai jahan aap apne agents banate hain.
+In one line: Copilot is AI that works *with* you, an agent is AI that works *for* you, and Copilot Studio is where you build your own agents.
 
-## 1. Microsoft Copilot kya hai?
+## 1. What is Microsoft Copilot?
 
-Microsoft Copilot Microsoft ka AI assistant hai jo ab ek poora "AI work platform" ban chuka hai: aap sawal poochte hain, kaam delegate karte hain, aur natural language se apps tak bana lete hain.
+Microsoft Copilot is Microsoft's AI assistant, which has now become a full "AI work platform": you ask questions, delegate work, and even build apps with natural language.
 
-Do alag duniya yaad rakhein:
+Remember that there are two separate worlds:
 
-- **Personal Copilot** — consumer app (Windows, web, mobile), personal Microsoft account par.
+- **Personal Copilot** — the consumer app (Windows, web, mobile), used with a personal Microsoft account.
 
-- **Work Copilot** — Entra work account par; aap ke organization ke emails, meetings, files aur business data par grounded, aap ki permissions ke andar. Paid license ka naam ab bhi *Microsoft 365 Copilot* hai.
+- **Work Copilot** — used with a Microsoft Entra work account; grounded in your organization's emails, meetings, files and business data, within your permissions. The paid licence is still called *Microsoft 365 Copilot*.
 
-Copilot app ke main hisse (Sept–Nov 2026 tak):
+Main parts of the Copilot app (as of Sept–Nov 2026):
 
-| Hissa             | Kya karta hai                                                   | Example                                      |
-|-------------------|-----------------------------------------------------------------|----------------------------------------------|
-| Chat              | Fori sawal-jawab, drafts, summaries                             | "Kal ki Contoso meeting ka summary do"       |
-| Cowork            | Poora kaam delegate; end-to-end result wapas                    | RFP response, customer briefing pack         |
-| Office in Copilot | Word, Excel, PowerPoint app ke andar                            | Chat se seedha deck ya budget workbook       |
-| Code              | Natural language se apps, dashboards, trackers                  | "Meri team ke open cases ka tracker bana do" |
-| Autopilot         | Persistent, proactive personal agent (apni identity aur memory) | Supplier review ke follow-ups khud chalana   |
+| Part              | What it does                                                    | Example                                                |
+|-------------------|-----------------------------------------------------------------|--------------------------------------------------------|
+| Chat              | Instant questions and answers, drafts, summaries                | "Summarize yesterday's Contoso meeting"                |
+| Cowork            | Delegate a whole piece of work; get the end-to-end result back  | RFP response, customer briefing pack                   |
+| Office in Copilot | Inside Word, Excel and PowerPoint                               | A deck or budget workbook straight from chat           |
+| Code              | Apps, dashboards and trackers from natural language             | "Build a tracker of my team's open cases"              |
+| Autopilot         | A persistent, proactive personal agent (own identity and memory) | Running supplier-review follow-ups by itself           |
 
-Copilot ka context **Microsoft IQ** se aata hai: Work IQ (emails, chats, meetings, files), Fabric IQ (business data, Power BI models), Foundry IQ (documents) aur Web IQ (web). Dynamics 365 aur Power Platform data par grounding public preview mein hai, yani proposal likhte waqt Copilot deal history aur support tickets khud utha sakta hai.
+Copilot's context comes from **Microsoft IQ**: Work IQ (emails, chats, meetings, files), Fabric IQ (business data, Power BI models), Foundry IQ (documents) and Web IQ (the web). Grounding on Dynamics 365 and Power Platform data is in public preview, which means that while writing a proposal Copilot can pull in deal history and support tickets by itself.
 
-Note: Autopilot jaise features abhi Frontier program (early access) mein hain, is liye har tenant mein nazar nahi aayenge.
+Note: features such as Autopilot are currently in the Frontier program (early access), so you won't see them in every tenant.
 
-## 2. GitHub Copilot kya hai?
+## 2. What is GitHub Copilot?
 
-GitHub Copilot developers ka AI pair programmer aur coding agent hai: code likhta, samjhata, tests banata, review karta, aur GitHub issue se khud pull request tak bana sakta hai.
+GitHub Copilot is the AI pair programmer and coding agent for developers: it writes and explains code, creates tests, reviews code, and can go from a GitHub issue all the way to a pull request by itself.
 
-- **Kahan chalta hai:** VS Code, Visual Studio, JetBrains, GitHub.com, GitHub Copilot CLI aur GitHub Copilot app.
+- **Where it runs:** VS Code, Visual Studio, JetBrains, GitHub.com, GitHub Copilot CLI and the GitHub Copilot app.
 
-- **Aap ke kaam mein:** C# plugins, JavaScript web resources, PCF controls, PAC CLI scripts, unit tests aur code review.
+- **In Dynamics 365 work:** C# plugins, JavaScript web resources, PCF controls, PAC CLI scripts, unit tests and code review.
 
-- **Example prompt:** "Is Lead plugin mein PreOperation par duplicate email check add karo aur us ka unit test likho."
+- **Example prompt:** "In this Lead plugin, add a duplicate email check on PreOperation and write its unit test."
 
-- **Microsoft Copilot SDK** (pehle GitHub Copilot SDK): developers isi agent engine ko apni applications ke andar embed kar sakte hain.
+- **Microsoft Copilot SDK** (formerly GitHub Copilot SDK): developers can embed the same agent engine inside their own applications.
 
-## 3. Microsoft Copilot aur GitHub Copilot mein farq
+## 3. Microsoft Copilot vs GitHub Copilot
 
-| Pehlu            | Microsoft Copilot (work)                             | GitHub Copilot                           |
+| Aspect           | Microsoft Copilot (work)                             | GitHub Copilot                           |
 |------------------|------------------------------------------------------|------------------------------------------|
-| Kis ke liye      | Har knowledge worker                                 | Software developers                      |
-| Kahan chalta hai | Copilot app, Teams, Outlook, Word, Excel, PowerPoint | IDE, GitHub.com, CLI, GitHub Copilot app |
+| Who it's for     | Every knowledge worker                               | Software developers                      |
+| Where it runs    | Copilot app, Teams, Outlook, Word, Excel, PowerPoint | IDE, GitHub.com, CLI, GitHub Copilot app |
 | Context          | Emails, meetings, files, CRM/ERP data (Microsoft IQ) | Code repository, issues, pull requests   |
 | Output           | Answers, documents, delegated tasks, apps            | Code, tests, PRs, code reviews           |
-| License          | Microsoft 365 Copilot + usage-based features         | GitHub Copilot plans (Session 7)         |
+| Licence          | Microsoft 365 Copilot + usage-based features         | GitHub Copilot plans (Session 7)         |
 
-Dono ki technology qareeb aa rahi hai: Copilot ka Code feature GitHub Copilot wali technology par chalta hai, aur Copilot Studio ka naya harness bhi isi buniyad par bana hai.
+The technology behind the two is converging: Copilot's Code feature runs on GitHub Copilot technology, and Copilot Studio's new harness is built on the same foundation.
 
-## 4. Copilot Studio kya hai?
+## 4. What is Copilot Studio?
 
-Copilot Studio Microsoft ka agent-building platform hai: low-code canvas se le kar pro-code CLI tak, yahan aap custom agents aur workflows banate, test, publish aur govern karte hain.
+Copilot Studio is Microsoft's agent-building platform: from a low-code canvas to a pro-code CLI, this is where you build, test, publish and govern custom agents and workflows.
 
-Ek agent in building blocks se banta hai:
+An agent is built from these building blocks:
 
-- **Instructions** — agent ka role, tone aur business rules.
+- **Instructions** — the agent's role, tone and business rules.
 
-- **Knowledge** — SharePoint, Dataverse tables, websites, files; jawab inhi par grounded hote hain.
+- **Knowledge** — SharePoint, Dataverse tables, websites and files; answers are grounded in these.
 
-- **Tools** — connectors, workflows (Power Automate), prompts, REST APIs, MCP servers, computer use.
+- **Tools** — connectors, workflows (Power Automate), prompts, REST APIs, MCP servers and computer use.
 
-- **Topics** — fixed conversation paths, jahan predictable flow chahiye.
+- **Topics** — fixed conversation paths, where you need a predictable flow.
 
-- **Triggers** — event par agent khud chale (naya record, email, schedule).
+- **Triggers** — the agent runs by itself on an event (a new record, an email, a schedule).
 
-- **Channels** — Teams, Microsoft 365 Copilot, website, Power Pages, D365 Customer Service.
+- **Channels** — Teams, Microsoft 365 Copilot, a website, Power Pages, Dynamics 365 Customer Service.
 
-Copilot Studio Power Platform par chalta hai: environments, Dataverse, solutions, DLP policies aur pipelines. Aap ka DEV → UAT → Prod wala ALM experience seedha yahan kaam aata hai.
+Copilot Studio runs on Power Platform: environments, Dataverse, solutions, DLP policies and pipelines. Your DEV → UAT → Prod ALM experience applies directly here.
 
-**Harness** agent ka orchestration engine hai jo reasoning, planning aur tool use sambhalta hai. Copilot Studio mein chaar harness hain: Standard, Microsoft Copilot (pehle naam GitHub Copilot harness), Customer Conversation, aur Copilot Chat harness (detail Session 21). Microsoft ke apne evaluation mein naya harness Standard ke muqable kaafi zyada tasks pass karta hai, aur tool fail hone par haar nahi maanta balke dobara koshish karta hai.
+The **harness** is the agent's orchestration engine, which handles reasoning, planning and tool use. Copilot Studio has four harnesses: Standard, Microsoft Copilot (formerly the GitHub Copilot harness), Customer Conversation, and the Copilot Chat harness (details in Session 21). In Microsoft's own evaluation, the new harness passes considerably more tasks than Standard, and when a tool fails it doesn't give up — it tries again.
 
-2026 ki aham additions: har naye agent ko automatically Microsoft Entra Agent ID milti hai; agent accounts, business process memory aur triggers se agents persistent aur proactive bante hain; aur Copilot Studio agents ko locally develop kar ke CLI se publish karne ka pehla version announce hua hai.
+Important 2026 additions: every new agent automatically gets a Microsoft Entra Agent ID; agent accounts, business process memory and triggers make agents persistent and proactive; and the first version of developing Copilot Studio agents locally and publishing them from the CLI has been announced.
 
-Example: "Sales Assistant" agent jo Dataverse se user ki open opportunities padhe, stale deals flag kare, follow-up email draft kare, aur workflow se Task record banaye.
+Example: a "Sales Assistant" agent that reads the user's open opportunities from Dataverse, flags stale deals, drafts a follow-up email and creates a Task record through a workflow.
 
-## 5. AI Agent kya hota hai?
+## 5. What is an AI agent?
 
-AI Agent woh software hai jo goal leta hai, khud plan banata hai, tools se actions leta hai, result check karta hai, aur zaroorat ho to rasta badalta hai — sirf text jawab nahi deta.
+An AI agent is software that takes a goal, makes its own plan, takes actions with tools, checks the result and changes course when needed — it doesn't just reply with text.
 
-Har agent ke paanch hisse:
+Every agent has five parts:
 
-1.  **Model (brain)** — LLM jo samajhta aur decide karta hai.
+1.  **Model (brain)** — the LLM that understands and decides.
 
-2.  **Instructions** — role, boundaries, business rules.
+2.  **Instructions** — role, boundaries and business rules.
 
-3.  **Knowledge** — woh data jis par jawab grounded hon.
+3.  **Knowledge** — the data its answers are grounded in.
 
-4.  **Tools/Actions** — record create/update, email bhejna, API call.
+4.  **Tools/Actions** — creating or updating records, sending email, calling APIs.
 
-5.  **Memory aur triggers** — pichla context yaad rakhna, events par khud chalna.
+5.  **Memory and triggers** — remembering earlier context and running by itself on events.
 
-Misaal: chatbot receptionist ki tarah FAQ ka jawab deta hai. Agent junior employee ki tarah hai: aap kaam dete hain, woh aap ki di hui permissions ke saath systems mein kaam mukammal kar ke report karta hai.
+An analogy: a chatbot is like a receptionist who answers FAQs. An agent is like a junior employee: you give it a task, and it completes the work in your systems with the permissions you gave it, then reports back.
 
-D365 example: "Naya lead aaye to company research karo, BANT ke hisaab se score do, sahi owner assign karo, aur intro email draft kar ke approval ke liye rakho."
+Dynamics 365 example: "When a new lead arrives, research the company, score it using BANT, assign the right owner, and draft an intro email for approval."
 
-## 6. Agentic AI kya hai?
+## 6. What is agentic AI?
 
-Agentic AI woh approach hai jisme AI systems khud-mukhtari (autonomy) ke saath multi-step kaam karte hain: plan → act → observe → adjust, aksar kai agents mil kar.
+Agentic AI is the approach in which AI systems do multi-step work with autonomy: plan → act → observe → adjust, often with several agents working together.
 
-- **Goal-driven** — "summary likho" nahi, balke "yeh case resolve karo".
+- **Goal-driven** — not "write a summary" but "resolve this case".
 
-- **Tool use** — asal systems mein actions.
+- **Tool use** — actions in real systems.
 
-- **Memory** — pichle steps aur business context yaad rehta hai.
+- **Memory** — earlier steps and business context are remembered.
 
-- **Autonomy levels** — sirf suggest karna, approval ke saath karna, ya guardrails ke andar khud karna.
+- **Autonomy levels** — only suggesting, acting with approval, or acting alone within guardrails.
 
-- **Multi-agent** — ek orchestrator agent kaam ko specialist agents mein baant deta hai.
+- **Multi-agent** — an orchestrator agent splits the work among specialist agents.
 
-- **Long-running** — ghanton ya dino tak chalne wale kaam (Autopilot, persistent agents).
+- **Long-running** — work that runs for hours or days (Autopilot, persistent agents).
 
-Real-world signal: Microsoft ki apni support team ka resolution agent August 2026 mein 35% se zyada cases bina insani madad ke resolve kar raha tha.
+A real-world signal: in August 2026, Microsoft's own support team's resolution agent was resolving more than 35% of cases without human help.
 
-## 7. Generative AI vs Agentic AI
+## 7. Generative AI vs agentic AI
 
-| Pehlu            | Generative AI                       | Agentic AI                                                                               |
-|------------------|-------------------------------------|------------------------------------------------------------------------------------------|
-| Asal kaam        | Content banana (text, image, code)  | Goal poora karna (actions lena)                                                          |
-| Kaun chalata hai | Har step par insaan prompt deta hai | Goal ya event; agent khud agla step chunta hai                                           |
-| Output           | Draft, summary, jawab               | Updated records, bheji hui emails, mukammal process                                      |
-| Tools            | Zaroori nahi                        | Bunyadi hissa (APIs, connectors, workflows)                                              |
-| Risk             | Galat jawab                         | Galat action, is liye governance aur approvals zaroori                                   |
-| D365 example     | "Is case ka summary likho"          | "Har naye case ko classify aur route karo, reply draft karo, SLA risk par escalate karo" |
+| Aspect           | Generative AI                          | Agentic AI                                                                                       |
+|------------------|----------------------------------------|--------------------------------------------------------------------------------------------------|
+| Core job         | Creating content (text, images, code)  | Achieving a goal (taking actions)                                                                |
+| Who drives it    | A person gives a prompt at every step  | A goal or an event; the agent chooses the next step itself                                       |
+| Output           | Drafts, summaries, answers             | Updated records, sent emails, a completed process                                                |
+| Tools            | Not required                           | A core part (APIs, connectors, workflows)                                                        |
+| Risk             | A wrong answer                         | A wrong action, so governance and approvals are essential                                        |
+| D365 example     | "Write a summary of this case"         | "Classify and route every new case, draft a reply, and escalate when the SLA is at risk"         |
 
-Generative AI agentic AI ka engine hai: agent andar LLM hi use karta hai, magar us ke gird planning, tools aur memory ka dhaancha hota hai.
+Generative AI is the engine of agentic AI: an agent uses an LLM inside, but surrounds it with a structure of planning, tools and memory.
 
-## 8. Copilot aur AI Agents ka main purpose
+## 8. The main purpose of Copilot and AI agents
 
-Copilot ka maqsad insaan ki productivity barhana hai (assist); agent ka maqsad poora process ya us ka hissa khud sambhalna hai (act).
+Copilot's purpose is to boost people's productivity (assist); an agent's purpose is to handle a whole process, or part of it, by itself (act).
 
-- **Waqt bachana** — emails, summaries, data entry, meeting notes.
+- **Saving time** — emails, summaries, data entry, meeting notes.
 
-- **Behtar faisle** — CRM data se insights: kaunsi deal risk par hai, kaunsa customer churn kar sakta hai.
+- **Better decisions** — insights from CRM data: which deal is at risk, which customer might churn.
 
-- **Judgement wali automation** — jahan Power Automate ke fixed rules kaafi nahi (unstructured email, intent samajhna).
+- **Automation that needs judgement** — where Power Automate's fixed rules aren't enough (unstructured email, understanding intent).
 
-- **24/7 engagement** — customer self-service aur minutes mein lead response.
+- **24/7 engagement** — customer self-service and lead responses within minutes.
 
-- **Scale** — wahi team zyada volume sambhale; insaan exceptions aur relationships par focus kare.
+- **Scale** — the same team handles more volume, while people focus on exceptions and relationships.
 
-## 9. Market mein aaj kal kis type ke AI Agents use ho rahe hain
+## 9. Types of AI agents in use today
 
-| Category              | Kya karte hain                                                 | Microsoft misaal                                                    |
+| Category              | What they do                                                   | Microsoft example                                                   |
 |-----------------------|----------------------------------------------------------------|---------------------------------------------------------------------|
 | Customer service      | Case triage, self-service chat, intent, reply drafts           | D365 Customer Service agents, Copilot Studio customer-facing agents |
 | Sales                 | Lead qualification, account research, meeting prep, follow-ups | D365 Sales plugin in Copilot, D365 Sales agents (Session 4)         |
 | Employee self-service | HR policies, IT helpdesk, onboarding                           | Copilot Studio agents in Teams                                      |
-| Personal productivity | Briefs, follow-ups, recurring kaam                             | Cowork, Autopilot                                                   |
+| Personal productivity | Briefs, follow-ups, recurring work                             | Cowork, Autopilot                                                   |
 | Coding                | Code, tests, reviews, PRs                                      | GitHub Copilot coding agent                                         |
 | Security              | Alert triage, investigation, threat hunting                    | Microsoft Perception agents                                         |
 | IT operations         | Incident investigation, database health                        | Azure SRE Agent, database agents                                    |
-| Computer use          | APIs ke baghair legacy apps chalana                            | Windows 365 for Agents (Copilot Studio tool)                        |
+| Computer use          | Operating legacy apps without APIs                             | Windows 365 for Agents (Copilot Studio tool)                        |
 | Finance/ERP           | Requisitions, purchase orders, source-to-pay                   | D365 ERP apps plugin in Copilot                                     |
-| Data/analytics        | Business data par natural language sawal                       | Fabric data agents, Fabric IQ                                       |
+| Data/analytics        | Natural-language questions over business data                  | Fabric data agents, Fabric IQ                                       |
 
-Aap ke liye sab se zyada demand wali categories customer service aur sales agents hain, kyun ke dono Dataverse aur D365 par bante hain.
+For a Dynamics 365 developer, the categories in highest demand are customer service and sales agents, because both are built on Dataverse and Dynamics 365.
 
-**Sources aur aage padhne ke liye**
+**Sources and further reading**
 
 - [Microsoft Ignite 2026 Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/) — Copilot, Microsoft IQ, Agent 365, Foundry, Windows 365 for Agents
 
 - [Introducing the new Copilot with Home, Code and Autopilot](https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/) (Sept 25, 2026)
 
-- [GitHub Copilot harness ab Microsoft Copilot harness hai](https://www.microsoft.com/en-us/copilot/blog/copilot-studio/the-github-copilot-harness-in-copilot-studio-is-now-the-microsoft-copilot-harness/) (Oct 28, 2026)
+- [The GitHub Copilot harness is now the Microsoft Copilot harness](https://www.microsoft.com/en-us/copilot/blog/copilot-studio/the-github-copilot-harness-in-copilot-studio-is-now-the-microsoft-copilot-harness/) (Oct 28, 2026)
 
-- [Copilot Studio: Entra Agent ID aur harness updates](https://www.microsoft.com/microsoft-copilot/blog/copilot-studio/new-and-improved-github-copilot-harness-agent-skills-and-richer-context/) (Sept 2026)
+- [Copilot Studio: Entra Agent ID and harness updates](https://www.microsoft.com/microsoft-copilot/blog/copilot-studio/new-and-improved-github-copilot-harness-agent-skills-and-richer-context/) (Sept 2026)
 
 - [Copilot Studio documentation (Microsoft Learn)](https://learn.microsoft.com/en-us/microsoft-copilot-studio/)
 

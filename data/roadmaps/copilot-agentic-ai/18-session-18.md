@@ -1,121 +1,121 @@
-# Session 18: Foundry Real-World Projects aur Industry Solutions
+# Session 18: Real-World Foundry Projects and Industry Solutions
 
-![3D khaaka · 8 industries](assets/img/roadmap/image24.png)
+![3D sketch · 8 industries](assets/img/roadmap/image24.png)
 
-3D khaaka · 8 industries
+3D sketch · 8 industries
 
-Foundry par aaj zyada tar solutions chaar kaamon ke gird bante hain: customer service agents, document processing, knowledge (RAG) assistants, aur multi-agent business processes. Neeche industry map, chand official customer misaalen, aur aap ke portfolio ke liye 6 Foundry projects hain.
+Most solutions on Foundry today are built around four kinds of work: customer service agents, document processing, knowledge (RAG) assistants, and multi-agent business processes. Below are an industry map, a few official customer examples, and 6 Foundry projects for your portfolio.
 
 ## 1. Industry-level solutions
 
-| Industry                      | Solution                                                                                 | Azure/Foundry components                                         |
-|-------------------------------|------------------------------------------------------------------------------------------|------------------------------------------------------------------|
-| Banking                       | Customer service agent, dispute resolution, KYC documents, risk monitoring               | Agent Service, Document Intelligence, Foundry IQ, Content Safety |
-| Insurance                     | Claims intake, underwriting assistant, fraud signals                                     | Content Understanding, agents, Azure ML                          |
-| Healthcare                    | Documentation aur prior-authorization paperwork, patient FAQ (sakht compliance ke saath) | Speech, Language (PII), Foundry IQ, private networking           |
-| Retail                        | Shopping assistant, store operations agents, demand insights                             | Agents, Foundry Models, Fabric IQ                                |
-| Manufacturing                 | Field service knowledge agent, quality incident analysis, R&D code generation            | Foundry IQ, Vision, coding models                                |
-| Public sector                 | Citizen services portal, form processing                                                 | Power Pages + Foundry agent, Document Intelligence               |
-| Legal / professional services | Contract risk analysis, RFP/proposal drafting                                            | Foundry IQ, reasoning models, multi-agent                        |
-| IT operations                 | Incident triage aur root cause                                                           | Azure SRE Agent, agents + monitoring data                        |
+| Industry                      | Solution                                                                                     | Azure/Foundry components                                          |
+|-------------------------------|----------------------------------------------------------------------------------------------|-------------------------------------------------------------------|
+| Banking                       | Customer service agent, dispute resolution, KYC documents, risk monitoring                   | Agent Service, Document Intelligence, Foundry IQ, Content Safety  |
+| Insurance                     | Claims intake, underwriting assistant, fraud signals                                         | Content Understanding, agents, Azure ML                           |
+| Healthcare                    | Documentation and prior-authorization paperwork, patient FAQ (with strict compliance)        | Speech, Language (PII), Foundry IQ, private networking            |
+| Retail                        | Shopping assistant, store operations agents, demand insights                                 | Agents, Foundry Models, Fabric IQ                                 |
+| Manufacturing                 | Field service knowledge agent, quality incident analysis, R&D code generation                | Foundry IQ, Vision, coding models                                 |
+| Public sector                 | Citizen services portal, form processing                                                     | Power Pages + Foundry agent, Document Intelligence                |
+| Legal / professional services | Contract risk analysis, RFP/proposal drafting                                                | Foundry IQ, reasoning models, multi-agent                         |
+| IT operations                 | Incident triage and root cause                                                               | Azure SRE Agent, agents + monitoring data                         |
 
-## 2. Official customer misaalen
+## 2. Official customer examples
 
-- **Commerzbank:** Foundry Agent Service par bana "Ava" agent har mahine takreeban 30,000 customer conversations sambhalta hai (Microsoft ki story, Nov 2025).
+- **Commerzbank:** the "Ava" agent built on Foundry Agent Service handles about 30,000 customer conversations a month (Microsoft story, Nov 2025).
 
-- **Banco Popular Dominicano:** Copilot Studio aur Power Platform par specialized agents (AURA) ke zariye operational risk monitoring takreeban 40% se 100% coverage tak (Microsoft FY26 blog).
+- **Banco Popular Dominicano:** operational risk monitoring coverage went from about 40% to 100% through specialized agents (AURA) on Copilot Studio and Power Platform (Microsoft FY26 blog).
 
-- **Canadian Tire:** Azure par MOSaiC retail intelligence platform jo loyalty, sales, weather aur local events se customer needs ka andaza lagata hai.
+- **Canadian Tire:** the MOSaiC retail intelligence platform on Azure, which predicts customer needs from loyalty, sales, weather and local events.
 
-- **Microsoft khud:** Customer Service and Support ka resolution agent (Copilot harness) August 2026 mein 35% se zyada cases bina insani madad ke resolve kar raha tha.
+- **Microsoft itself:** in August 2026, the Customer Service and Support resolution agent (Copilot harness) was resolving more than 35% of cases without human help.
 
-Yeh customer-reported numbers hain; interview mein inhein "Microsoft case study ke mutabiq" keh kar quote karein.
+These are customer-reported numbers; in an interview, quote them as "according to a Microsoft case study".
 
-## 3. Aap ke portfolio ke liye 6 Foundry projects
+## 3. 6 Foundry projects for your portfolio
 
 ### F1 (Beginner): Email Intelligence API
 
-- **Purpose:** kisi bhi email ka intent, priority aur summary JSON mein dena.
+- **Purpose:** return the intent, priority and summary of any email as JSON.
 
-- **Business problem:** Power Automate flows mein AI logic bikhri hui hai; ek reusable, governed API chahiye.
+- **Business problem:** AI logic is scattered across Power Automate flows; a reusable, governed API is needed.
 
-- **Azure tools:** Azure OpenAI deployment (mini model), Azure Function (C#), API Management, Key Vault.
+- **Azure tools:** an Azure OpenAI deployment (mini model), Azure Function (C#), API Management, Key Vault.
 
 - **Architecture:** Power Automate (custom connector) → API Management → Function → Foundry model → JSON.
 
-- **Steps:** model deploy → Function mein structured-output prompt → managed identity → APIM se publish → custom connector → D365 Case flow mein use → 30 emails par test.
+- **Steps:** deploy the model → a structured-output prompt in the Function → managed identity → publish through APIM → custom connector → use it in a Dynamics 365 Case flow → test on 30 emails.
 
-- **D365 integration:** Case/Lead create flows isi API ko call karte hain.
+- **Dynamics 365 integration:** Case/Lead creation flows call this API.
 
 ### F2 (Beginner): Invoice-to-Dataverse
 
-- **Purpose:** supplier invoices se fields aur line items khud Dataverse mein.
+- **Purpose:** fields and line items from supplier invoices go into Dataverse automatically.
 
-- **Business problem:** manual data entry aur ghaltiyan.
+- **Business problem:** manual data entry and errors.
 
 - **Azure tools:** Document Intelligence (prebuilt invoice), Blob Storage, Azure Function, Power Automate approvals.
 
-- **Architecture:** shared mailbox → Blob → Function → Document Intelligence → Dataverse Vendor Invoice + lines → mismatch par approval.
+- **Architecture:** shared mailbox → Blob → Function → Document Intelligence → Dataverse Vendor Invoice + lines → approval on a mismatch.
 
-- **Steps:** prebuilt model test → Dataverse tables → Function mapping → confidence threshold → approval flow → 20 real-style invoices test.
+- **Steps:** test the prebuilt model → Dataverse tables → mapping in the Function → a confidence threshold → an approval flow → test on 20 realistic invoices.
 
 ### F3 (Intermediate): Product Knowledge Agent with Foundry IQ
 
-- **Purpose:** sales aur service teams ko product manuals se cited jawab.
+- **Purpose:** cited answers from product manuals for the sales and service teams.
 
-- **Business problem:** manuals hazaron pages; jawab dhoondne mein ghante.
+- **Business problem:** manuals run to thousands of pages; finding an answer takes hours.
 
-- **Azure tools:** Blob/SharePoint, Azure AI Search, Foundry IQ knowledge base, prompt agent.
+- **Azure tools:** Blob/SharePoint, Azure AI Search, a Foundry IQ knowledge base, a prompt agent.
 
-- **Architecture:** sources → Foundry IQ → Foundry agent → Teams publish → Copilot Studio connected agent.
+- **Architecture:** sources → Foundry IQ → Foundry agent → published to Teams → a Copilot Studio connected agent.
 
-- **Steps:** knowledge source → knowledge base (Low effort) → agent → evaluation set → Teams publish → Copilot Studio mein connect.
+- **Steps:** knowledge source → knowledge base (Low effort) → agent → evaluation set → publish to Teams → connect in Copilot Studio.
 
-### F4 (Intermediate): D365 Case Triage Service
+### F4 (Intermediate): Dynamics 365 Case Triage Service
 
-- **Purpose:** har naye case ka intent, priority, summary aur suggested queue.
+- **Purpose:** the intent, priority, summary and suggested queue for every new case.
 
-- **Business problem:** triage slow; SLA breaches.
+- **Business problem:** slow triage; SLA breaches.
 
-- **Azure tools:** Service Bus, Azure Function, Foundry prompt agent, Application Insights.
+- **Azure tools:** Service Bus, Azure Function, a Foundry prompt agent, Application Insights.
 
-- **Architecture:** Session 15 ka async pattern: Case create → Service Bus → Function → Foundry agent → Dataverse update.
+- **Architecture:** the async pattern from Session 15: Case created → Service Bus → Function → Foundry agent → Dataverse update.
 
-- **Steps:** service endpoint register → Function → agent + golden set → retries aur dead-letter → dashboard → shadow mode mein 2 hafte.
+- **Steps:** register the service endpoint → Function → agent + golden set → retries and a dead-letter queue → a dashboard → 2 weeks in shadow mode.
 
 ### F5 (Advanced): Multi-Agent Deal Desk
 
-- **Purpose:** bari deals par pricing, legal aur credit check ek saath, phir recommendation.
+- **Purpose:** pricing, legal and credit checks on large deals at the same time, then a recommendation.
 
-- **Business problem:** deal desk reviews dino lete hain.
+- **Business problem:** deal desk reviews take days.
 
-- **Azure tools:** Microsoft Agent Framework (concurrent pattern) hosted agent, Foundry IQ (contracts), Dataverse MCP, Copilot Studio front door.
+- **Azure tools:** a Microsoft Agent Framework (concurrent pattern) hosted agent, Foundry IQ (contracts), Dataverse MCP, a Copilot Studio front door.
 
-- **Architecture:** seller → Copilot Studio → Foundry hosted orchestrator → Pricing, Legal, Credit agents parallel → combined recommendation → manager approval → Dataverse.
+- **Architecture:** seller → Copilot Studio → Foundry hosted orchestrator → Pricing, Legal and Credit agents in parallel → a combined recommendation → manager approval → Dataverse.
 
-- **Steps:** har agent alag banayein aur evaluate karein → orchestration workflow → human approval step → hosted agent deploy (azd) → Copilot Studio connect → end-to-end tests.
+- **Steps:** build and evaluate each agent separately → the orchestration workflow → a human approval step → deploy the hosted agent (azd) → connect Copilot Studio → end-to-end tests.
 
 ### F6 (Advanced): Voice Customer Service Agent
 
-- **Purpose:** phone par order status aur basic support, case creation ke saath.
+- **Purpose:** order status and basic support over the phone, with case creation.
 
-- **Business problem:** call volume zyada; simple calls par reps ka waqt.
+- **Business problem:** high call volume; reps spend time on simple calls.
 
-- **Azure tools:** Foundry voice-based prompt agent (Voice Live), Teams Phone ya Twilio channel, Dataverse MCP, Application Insights.
+- **Azure tools:** a Foundry voice-based prompt agent (Voice Live), a Teams Phone or Twilio channel, Dataverse MCP, Application Insights.
 
-- **Architecture:** caller → phone channel → voice agent → Dataverse (order lookup, case create) → zaroorat par human transfer.
+- **Architecture:** caller → phone channel → voice agent → Dataverse (order lookup, case creation) → transfer to a human when needed.
 
-- **Steps:** voice agent configure (model, voice, turn detection) → Dataverse tools → telephony channel → latency aur accuracy test → full-conversation evaluation.
+- **Steps:** configure the voice agent (model, voice, turn detection) → Dataverse tools → the telephony channel → latency and accuracy tests → full-conversation evaluation.
 
-## 4. Kaunse projects pehle?
+## 4. Which projects first?
 
-Aap ke CRM-centric goal ke liye: **F2** (jaldi visible business value), **F4** (architect-level async pattern), aur **F5** (multi-agent depth). In ke saath Session 5 ka Project 4 milayein to Power Platform + Azure dono taraf ki mahirat portfolio mein dikhti hai.
+For a CRM-centric goal: **F2** (quick, visible business value), **F4** (an architect-level async pattern) and **F5** (multi-agent depth). Combine them with Project 4 from Session 5 and your portfolio shows skills on both the Power Platform and the Azure side.
 
-**Sources aur official links**
+**Sources and official links**
 
 - [Commerzbank story (Microsoft)](https://labs.ai.azure.com/?p=834)
 
-- [Looking back on Microsoft's FY26](https://blogs.microsoft.com/blog/2026/07/28/looking-back-on-microsofts-fy26-from-ai-experimentation-to-frontier-transformation/) — Banco Popular aur dusri stories
+- [Looking back on Microsoft's FY26](https://blogs.microsoft.com/blog/2026/07/28/looking-back-on-microsofts-fy26-from-ai-experimentation-to-frontier-transformation/) — Banco Popular and other stories
 
 - [Microsoft AI in action (customer stories)](https://news.microsoft.com/ai-in-action)
 
