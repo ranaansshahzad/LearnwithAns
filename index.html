@@ -34,9 +34,11 @@
     <nav aria-label="Main">
       <ul class="nav-links" id="nav-links">
         <li><a href="index.html" data-nav="home">Home</a></li>
-        <li><a href="interview-questions.html" data-nav="interview">Interview Questions</a></li>
-        <li><a href="certifications.html" data-nav="certifications">Certifications</a></li>
+        <li><a href="interview-questions.html" data-nav="interview">Interview Q&amp;A</a></li>
         <li><a href="roadmaps.html" data-nav="roadmaps">Roadmaps</a></li>
+        <li><a href="articles.html" data-nav="articles">Articles</a></li>
+        <li><a href="implementations.html" data-nav="implementations">Implementations</a></li>
+        <li><a href="certifications.html" data-nav="certifications">Certifications</a></li>
         <li><a href="about.html" data-nav="about">About</a></li>
         <li><a class="nav-cta" href="about.html#contact">Contact</a></li>
       </ul>
@@ -105,7 +107,7 @@
           <article class="card card-link path-card tint-warm reveal">
             <div class="icon-tile" aria-hidden="true">💬</div>
             <h3>Interview Questions</h3>
-            <p>Topic-wise questions with clear, practical answers, from basics to senior-level scenarios, many with a Roman Urdu note.</p>
+            <p>Topic-wise questions with clear, practical answers, from basics to senior-level scenarios, each with a short "in simple words" note.</p>
             <ul>
               <li>Dynamics 365 CE, plugins, JavaScript and Dataverse</li>
               <li>Azure, SAP, Business Central and HMRC integrations</li>
@@ -126,14 +128,14 @@
           </article>
           <article class="card card-link path-card tint-rose reveal">
             <div class="icon-tile" aria-hidden="true">🚀</div>
-            <h3>Real Projects</h3>
-            <p>Enterprise solutions delivered for clients in the USA, UK, UAE, Australia, New Zealand and Singapore.</p>
+            <h3>Implementations</h3>
+            <p>Real enterprise solutions delivered for clients in the USA, UK, UAE, Australia, New Zealand and Singapore.</p>
             <ul>
-              <li>Dynamics 365 customizations and ALM</li>
+              <li>AI-powered Teams meeting automation for CRM</li>
               <li>SAP, Business Central and Intercom integrations</li>
-              <li>AI meeting automation with Teams</li>
+              <li>Dynamics 365 customizations and ALM</li>
             </ul>
-            <a class="tc-go stretched" href="about.html#projects">See projects →</a>
+            <a class="tc-go stretched" href="implementations.html">See implementations →</a>
           </article>
         </div>
       </div>
@@ -156,9 +158,21 @@
         <div class="section-head reveal">
           <span class="eyebrow">Learning roadmaps</span>
           <h2>From CRM developer to <span class="grad">AI agent developer</span></h2>
-          <p>Step-by-step roadmaps for Microsoft Copilot, Copilot Studio, AI Builder and Microsoft Foundry, in Roman Urdu with English technical terms.</p>
+          <p>Step-by-step roadmaps for Microsoft Copilot, Copilot Studio, AI Builder and Microsoft Foundry, with Dynamics 365 examples.</p>
         </div>
         <div class="roadmap-grid" id="roadmap-list"></div>
+      </div>
+    </section>
+
+    <section class="section" id="articles">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Articles &amp; updates</span>
+          <h2>What's new, what's <span class="grad">changing</span></h2>
+          <p>New features, changes and retirements across Power Platform, Dynamics 365, Copilot and agents — and what they mean for your projects.</p>
+        </div>
+        <div class="flex-grid" id="latest-articles"></div>
+        <div class="more-wrap"><a class="btn btn-ghost" href="articles.html">All articles <span class="arr">→</span></a></div>
       </div>
     </section>
 
@@ -219,15 +233,16 @@
     <div class="container footer-grid">
       <div>
         <a class="brand" href="index.html"><span class="brand-mark">AS</span><span>Learn with Ans</span></a>
-        <p class="footer-about">Interview questions, learning roadmaps, certification notes and real project lessons for Dynamics 365 CE, Power Platform and AI Copilot, by Rana Ans Shahzad.</p>
+        <p class="footer-about">Interview questions, learning roadmaps, articles on the latest updates, real implementations and certification notes for Dynamics 365 CE, Power Platform and AI Copilot, by Rana Ans Shahzad.</p>
       </div>
       <div>
         <h4>Learn</h4>
         <ul class="footer-links">
           <li><a href="interview-questions.html">Interview questions</a></li>
           <li><a href="roadmaps.html">Learning roadmaps</a></li>
+          <li><a href="articles.html">Articles &amp; updates</a></li>
+          <li><a href="implementations.html">Implementations</a></li>
           <li><a href="certifications.html">Certifications</a></li>
-          <li><a href="about.html#projects">Real projects</a></li>
           <li><a href="about.html">About Ans</a></li>
         </ul>
       </div>
@@ -258,8 +273,10 @@
   <script src="data/topics.js"></script>
   <script src="data/certifications.js"></script>
   <script src="data/roadmaps.js"></script>
+  <script src="data/articles.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/roadmaps.js"></script>
+  <script src="assets/js/articles.js"></script>
   <script src="assets/js/home.js"></script>
 </body>
 </html>
