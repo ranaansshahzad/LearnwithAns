@@ -1,0 +1,3 @@
+# Backup setting for GitHub Pages. The .nojekyll file already turns Jekyll off;
+# if that file ever goes missing, this line still keeps the .md question files as plain files.
+require_front_matter: true
