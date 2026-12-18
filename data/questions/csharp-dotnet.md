@@ -16,8 +16,7 @@ Level: Basic
 
 **Simple Answer:** Encapsulation hides details behind a class interface, abstraction exposes only what matters, inheritance reuses a base class, and polymorphism lets the same call run different implementations. A PluginBase class shows all four: it implements IPlugin, hides plumbing (context, services, tracing, error handling), and each plugin inherits it and overrides one method.
 
-**Roman Urdu mein:** *PluginBase sab common kaam karta hai (context, service, tracing). Har plugin is se inherit karta hai aur apna logic override karta hai. Platform sirf Execute call karta hai, lekin har plugin ka apna logic chalta hai; yahi polymorphism hai.*
-
+**In simple words:** PluginBase handles all the common work (context, service, tracing). Every plugin inherits from it and overrides its own logic. The platform only calls Execute, but each plugin runs its own logic; that is polymorphism.
 **Code Example (C#):**
 
 ```csharp
@@ -56,8 +55,7 @@ Level: Basic
 
 **Simple Answer:** Entity is a record (logical name, Id and attributes). EntityReference points to a record (logical name and Id), used for lookups. OptionSetValue holds a choice value, OptionSetValueCollection holds multi-select choices, Money wraps currency values, and EntityCollection holds query results.
 
-**Roman Urdu mein:** *Entity poora record hai, EntityReference sirf record ka pointer (lookup), OptionSetValue choice ki value, Money currency, aur EntityCollection query ka result.*
-
+**In simple words:** Entity is a whole record, EntityReference is just a pointer to a record (a lookup), OptionSetValue is a choice value, Money is a currency amount, and EntityCollection is the result of a query.
 **Code Example (C#):**
 
 ```csharp
@@ -90,8 +88,7 @@ Level: Intermediate
 
 **Simple Answer:** An interface is a contract with no state; a class can implement many. An abstract class can hold fields, constructors and implemented methods, but a class inherits only one. In plugins (.NET Framework 4.6.2, C# 7.3), interfaces have no default implementations, so shared code goes in abstract classes.
 
-**Roman Urdu mein:** *Interface sirf contract hai ke kya karna hai; abstract class mein shared code bhi ho sakta hai. Testing ke liye interfaces bohat kaam aate hain kyun ke fake implementation de sakte hain.*
-
+**In simple words:** An interface is only a contract that says what must be done; an abstract class can also contain shared code. Interfaces are very useful for testing because you can pass in a fake implementation.
 **Practical Implementation:** I define IPricingService and IAccountRepository interfaces; the plugin uses real implementations and unit tests use fakes, so logic is tested without Dataverse.
 
 **Real-World Scenario:** A pricing rule changed every quarter; isolating it behind IPricingService let us test new rules in minutes with fakes.
@@ -112,8 +109,7 @@ Level: Intermediate
 
 **Simple Answer:** Generics give type safety, like GetAttributeValue&lt;Money&gt;, List&lt;Entity&gt; or Dictionary&lt;Guid, Entity&gt;. LINQ with lambdas filters, groups and projects collections in memory: Where, Select, GroupBy, Any, ToDictionary. In plugins I filter on the server with QueryExpression first and use LINQ only on the small result set.
 
-**Roman Urdu mein:** *Generics se type safety milti hai aur LINQ se collections ko filter, group aur map karna asaan hota hai. Lekin pehle server par filter karein, bara data memory mein la kar filter karna galat hai.*
-
+**In simple words:** Generics give you type safety, and LINQ makes it easy to filter, group and map collections. But filter on the server first; loading large data into memory and filtering there is wrong.
 **Code Example (C#):**
 
 ```csharp
@@ -143,8 +139,7 @@ Level: Intermediate
 
 **Simple Answer:** Catch specific exceptions first, add context, and rethrow with throw; (not throw ex;) to keep the stack trace. Use finally or using for cleanup. Separate transient errors (timeouts, 429, 503) that deserve retry from permanent errors (bad data) that need logging and human action. Custom exception types make intent clear.
 
-**Roman Urdu mein:** *Specific exception pehle pakrein, stack trace bachane ke liye throw; use karein. Temporary errors par retry aur permanent errors par log aur alert; har error ko aik jaisa treat karna galat hai.*
-
+**In simple words:** Catch specific exceptions first, and use `throw;` to keep the stack trace. Retry temporary errors, and log and alert on permanent ones; treating every error the same way is wrong.
 **Code Example (C#):**
 
 ```csharp
@@ -172,8 +167,7 @@ Level: Intermediate
 
 **Simple Answer:** Late-bound uses Entity with string names: flexible and needs no generation, but typos fail only at runtime. Early-bound uses generated classes (pac modelbuilder build, which replaced CrmSvcUtil): IntelliSense, compile-time checks and enums for choices, but needs regeneration when the schema changes. I prefer early-bound for large projects and late-bound for generic utilities.
 
-**Roman Urdu mein:** *Late-bound mein strings use hoti hain, galti runtime par pata chalti hai. Early-bound mein generated classes hoti hain, galti compile time par pakri jati hai. Bare project mein early-bound behtar hai.*
-
+**In simple words:** Late-bound code uses strings, so mistakes only show up at runtime. Early-bound code uses generated classes, so mistakes are caught at compile time. Early-bound is better for big projects.
 **Code Example (C#):**
 
 ```csharp
@@ -202,8 +196,7 @@ Level: Intermediate
 
 **Simple Answer:** QueryExpression is best for dynamic queries in C#; FetchXML for aggregates and for reuse in JavaScript, Web API, SSRS and views; LINQ (OrganizationServiceContext) for simple readable queries. RetrieveMultiple returns up to 5,000 rows per page, so I loop with PageInfo and the paging cookie (FetchXML uses page and paging-cookie attributes; the Web API uses odata.maxpagesize and @odata.nextLink).
 
-**Roman Urdu mein:** *Dynamic query ke liye QueryExpression, aggregate aur reuse ke liye FetchXML. Aik page mein 5,000 records aate hain, is liye paging cookie ke saath loop chalate hain.*
-
+**In simple words:** Use QueryExpression for dynamic queries, and FetchXML for aggregates and reuse. One page returns 5,000 records, so we loop with a paging cookie.
 **Code Example (C#):**
 
 ```csharp
@@ -237,8 +230,7 @@ Level: Advanced
 
 **Simple Answer:** async/await frees threads while waiting for I/O, which matters in Azure Functions and web APIs handling many requests. The plugin Execute method is synchronous, so I keep plugin code synchronous; when a library offers only async HTTP methods, I wait with GetAwaiter().GetResult() and a short timeout. Real async work belongs in Functions.
 
-**Roman Urdu mein:** *Async/await I/O ke dauran thread free karta hai, Functions mein bohat useful hai. Plugin ka Execute synchronous hai, is liye plugin mein heavy async kaam nahi; woh Azure Function mein karte hain.*
-
+**In simple words:** Async/await frees the thread while waiting for I/O, which is very useful in Azure Functions. A plugin's Execute method is synchronous, so heavy async work doesn't belong in a plugin; we do it in an Azure Function.
 **Code Example (C#):**
 
 ```csharp
@@ -270,8 +262,7 @@ Level: Advanced
 
 **Simple Answer:** Create, Retrieve, RetrieveMultiple, Update, Delete, Associate, Disassociate and Execute for any other message. For bulk: CreateMultiple, UpdateMultiple and UpsertMultiple (best throughput for one table), ExecuteMultipleRequest (up to 1,000 requests per call, ContinueOnError) and ExecuteTransactionRequest for atomic sets. External code uses ServiceClient (Microsoft.PowerPlatform.Dataverse.Client); CrmServiceClient is legacy.
 
-**Roman Urdu mein:** *Bulk kaam ke liye CreateMultiple/UpdateMultiple sab se tez hain. Sab ya kuch nahi chahiye ho to ExecuteTransaction. Bahar ke code mein ServiceClient use karein, CrmServiceClient purana hai.*
-
+**In simple words:** For bulk work, CreateMultiple and UpdateMultiple are the fastest. If you need all-or-nothing, use ExecuteTransaction. In external code use ServiceClient; CrmServiceClient is the old one.
 **Code Example (C#):**
 
 ```csharp
@@ -303,8 +294,7 @@ Level: Advanced
 
 **Simple Answer:** In plugins, extra libraries go into a plugin package (NuGet-based dependent assemblies); ILMerge is legacy and unsupported. In Azure Functions and console tools, I use NuGet with pinned versions, dependency injection in Program.cs, and Azure Key Vault plus app settings for configuration. Fewer dependencies in plugins means faster loading and fewer conflicts.
 
-**Roman Urdu mein:** *Plugin mein extra DLL ke liye plugin package use karein, ILMerge mat karein. Functions mein NuGet, dependency injection aur Key Vault se configuration aati hai.*
-
+**In simple words:** If a plugin needs extra DLLs, use a plugin package instead of ILMerge. In Azure Functions, dependencies come from NuGet, and configuration comes through dependency injection and Key Vault.
 **Code Example (C#):**
 
 ```csharp
@@ -341,8 +331,7 @@ Level: Advanced
 
 **Simple Answer:** Single responsibility: one plugin, one job. Open/closed: add new pricing rules as new strategy classes without editing old ones. Liskov: any IPricingService implementation works in the plugin. Interface segregation: small interfaces like IAccountReader instead of one huge repository. Dependency inversion: business logic depends on interfaces, and the plugin wires real implementations.
 
-**Roman Urdu mein:** *SOLID ka matlab hai har class ka aik kaam, nayi rules naye classes se, aur logic interfaces par depend kare. Is se code test karna aur badalna asaan hota hai.*
-
+**In simple words:** SOLID means every class has one job, new rules come in new classes, and logic depends on interfaces. This makes code easier to test and change.
 **Code Example (C#):**
 
 ```csharp

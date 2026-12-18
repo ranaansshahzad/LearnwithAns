@@ -16,8 +16,7 @@ Level: Basic
 
 **Simple Answer:** Through middleware: Azure Integration Services (Logic Apps, Service Bus, API Management, Functions), SAP Integration Suite, or the client's existing integration platform. SAP interfaces are OData services (standard in S/4HANA), BAPIs and RFCs for function calls, and IDocs for asynchronous documents. Power Automate's SAP connectors suit light scenarios; Logic Apps' SAP connector supports RFC, BAPI and IDoc for enterprise volume.
 
-**Roman Urdu mein:** *SAP aur CRM ke darmiyan middleware hota hai. SAP side par OData, BAPI aur IDoc, aur CRM side par Web API. Bara volume ho to Logic Apps ka SAP connector.*
-
+**In simple words:** There is middleware between SAP and the CRM: OData, BAPIs and IDocs on the SAP side, and the Web API on the CRM side. For high volume, use the SAP connector in Logic Apps.
 **Practical Implementation:** On-premises SAP is reached through the on-premises data gateway or a private network link; credentials sit in Key Vault.
 
 **Real-World Scenario:** A manufacturer's ECC system had no OData; BAPIs through the Logic Apps SAP connector handled orders, while S/4HANA later moved to OData.
@@ -38,8 +37,7 @@ Level: Intermediate
 
 **Simple Answer:** S/4HANA publishes standard OData APIs on the SAP Business Accelerator Hub, like API\_BUSINESS\_PARTNER and API\_SALES\_ORDER\_SRV. Write calls need a CSRF token fetched first with a GET using x-csrf-token: fetch. Use $filter, $select and $batch to keep calls efficient. Older ECC systems use BAPIs like BAPI\_SALESORDER\_CREATEFROMDAT2 or custom Gateway services.
 
-**Roman Urdu mein:** *S/4HANA mein OData APIs hoti hain. Likhne se pehle CSRF token lena parta hai, warna 403 aata hai. Purane ECC systems mein BAPI use hoti hai.*
-
+**In simple words:** S/4HANA has OData APIs. Before writing you must fetch a CSRF token, otherwise you get a 403. Older ECC systems use BAPIs.
 **Code Example (HTTP):**
 
 ```http
@@ -73,8 +71,7 @@ Level: Intermediate
 
 **Simple Answer:** Middleware translates and controls traffic: transforms CRM JSON into SAP OData or IDoc XML, bridges protocols, centralizes credentials and network access, and handles queuing, retries and monitoring. In Azure, API Management secures APIs, Service Bus decouples systems, Logic Apps orchestrate with the SAP connector, Functions hold custom logic and Event Grid routes events.
 
-**Roman Urdu mein:** *Middleware dono systems ke beech translator aur traffic controller hai. Is ke baghair har change CRM ya SAP ke code mein karna parta hai aur failed messages dekhne ki koi aik jagah nahi hoti.*
-
+**In simple words:** Middleware is the translator and traffic controller between the two systems. Without it, every change has to be made in CRM or SAP code, and there is no single place to see failed messages.
 **Practical Implementation:** A canonical "Customer" and "Order" JSON in middleware means CRM and SAP each map only to that model.
 
 **Real-World Scenario:** When the client upgraded ECC to S/4HANA, only middleware mappings changed; CRM was untouched.
@@ -95,8 +92,7 @@ Level: Advanced
 
 **Simple Answer:** Customers are Business Partners in S/4HANA. An approved CRM account creates the Business Partner with the customer role; SAP returns the customer number, stored as an alternate key, and SAP then owns financial fields. Accepted quotes create SAP sales orders because pricing and delivery live in SAP; order number and status events flow back. Invoices are created in SAP and shown in CRM through nightly summaries or a virtual table.
 
-**Roman Urdu mein:** *Account approve ho kar SAP mein Business Partner banta hai, quote accept ho kar sales order, aur invoices SAP se CRM mein sirf dekhne ke liye aati hain. Har field ka malik pehle tay karte hain.*
-
+**In simple words:** An approved account becomes a Business Partner in SAP, an accepted quote becomes a sales order, and invoices come from SAP into the CRM for viewing only. We agree on the owner of every field first.
 **Practical Implementation:** Materials and price lists flow SAP to CRM nightly as deltas so quotes always use current prices.
 
 **Real-World Scenario:** Sales created accounts that finance rejected in SAP; adding a CRM approval step before sending cut rejections by 90 %.
@@ -117,8 +113,7 @@ Level: Advanced
 
 **Simple Answer:** Real-time reads (credit exposure, order status) call SAP OData through API Management with short timeouts and caching. Real-time writes happen only if the user needs the SAP number immediately, with fallback to async "Pending". Large volumes use delta extraction (change pointers or delta-enabled extraction, for example with Data Factory's SAP connectors), staging, and bulk upserts into Dataverse outside business hours.
 
-**Roman Urdu mein:** *Real-time sirf wahan jahan user ko foran jawab chahiye. Bara data delta mein, staging ke zariye, raat ko bulk upsert se.*
-
+**In simple words:** Real time only where the user needs an immediate answer. Large data moves as deltas, through staging, with bulk upserts overnight.
 **Practical Implementation:** First question: does CRM need all 2 million materials? Often only sellable ones are needed, and the rest are looked up live.
 
 **Real-World Scenario:** Syncing all materials nightly took nine hours; delta-only extraction of changed materials ran in 20 minutes.
@@ -139,8 +134,7 @@ Level: Scenario
 
 **Simple Answer:** Dataverse events go to Service Bus topics; Logic Apps with the SAP connector and Functions transform and call SAP; inbound IDocs or events come through middleware and upsert into Dataverse. Technical errors retry with backoff then dead-letter; business errors (blocked material, failed credit check) go back to CRM as Failed with SAP's message. Every message carries a correlation ID; SAP-side IDoc errors (like status 51) are monitored and reprocessed, for example with BD87.
 
-**Roman Urdu mein:** *Technical error par retry, business error CRM mein wapas jata hai taa ke user theek kare. Correlation ID se har message CRM se SAP tak track hota hai.*
-
+**In simple words:** Technical errors are retried; business errors go back to the CRM so the user can fix them. A correlation ID tracks every message from the CRM to SAP.
 **Architecture Breakdown:**
 
 - **Components:** Dataverse, API Management, Service Bus topics, Logic Apps with SAP connector, Functions, Key Vault, data gateway, Application Insights

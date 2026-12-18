@@ -16,8 +16,7 @@ Level: Basic
 
 **Simple Answer:** SonarQube is static code analysis: it scans code without running it and reports bugs, vulnerabilities, code smells, duplication, complexity and coverage per branch. SonarQube Server is self-managed; SonarQube Cloud (formerly SonarCloud) is Sonar's SaaS; the free Community Build analyzes only the main branch. Plugins run inside every save, so a null reference or hard-coded secret becomes a production incident.
 
-**Roman Urdu mein:** *SonarQube code ko chalaye baghair uski quality check karta hai. Server khud host hota hai, Cloud SaaS hai. Plugin har save par chalta hai, is liye uski quality bohat zaroori hai.*
-
+**In simple words:** SonarQube checks code quality without running the code. Server is self-hosted, while Cloud is SaaS. A plugin runs on every save, so its quality really matters.
 **Practical Implementation:** SonarQube runs on every pull request and on main; Power Platform Solution Checker adds Dataverse-specific rules that generic C# analysis doesn't know.
 
 **Real-World Scenario:** Sonar caught a static field storing request data in a plugin, the exact thread-safety bug that had caused a production incident months earlier.
@@ -38,8 +37,7 @@ Level: Intermediate
 
 **Simple Answer:** Bugs are likely runtime errors (null dereference, undisposed resources). Vulnerabilities are exploitable code (hard-coded credentials, disabled certificate validation, weak crypto). Code smells are maintainability problems (long methods, deep nesting, magic strings, unused code). Security hotspots are sensitive code a person must review, like HTTP calls or regular expressions. Newer versions group findings by security, reliability and maintainability.
 
-**Roman Urdu mein:** *Bug galat chalne wala code, vulnerability hackable code, code smell ganda ya mushkil code, aur hotspot wo code jisko insaan ko review karna hai.*
-
+**In simple words:** A bug is code that behaves wrongly, a vulnerability is code that can be exploited, a code smell is messy or hard-to-maintain code, and a hotspot is code a person needs to review.
 **Code Example (C#):**
 
 ```csharp
@@ -67,8 +65,7 @@ Level: Intermediate
 
 **Simple Answer:** Duplication compares token sequences across files and reports duplicated blocks and percentages. Cyclomatic complexity counts independent paths (roughly one plus decision points) and tells you how many tests a method needs. Cognitive complexity measures how hard code is to understand, adding points for breaks in flow and extra for nesting; Sonar flags C# methods above 15 by default. Guard clauses usually fix it.
 
-**Roman Urdu mein:** *Duplication copy-paste code pakarta hai. Cyclomatic complexity batati hai kitne tests chahiye, aur cognitive complexity batati hai code samajhna kitna mushkil hai. Nested if ki jagah early return.*
-
+**In simple words:** Duplication catches copy-pasted code. Cyclomatic complexity tells you how many tests you need, and cognitive complexity tells you how hard the code is to understand. Use early returns instead of nested ifs.
 **Code Example (C#):**
 
 ```csharp
@@ -98,8 +95,7 @@ Level: Intermediate
 
 **Simple Answer:** A quality gate is the pass/fail rule set, usually on new code ("Clean as You Code"). A gate like Sonar way checks no new issues, all new hotspots reviewed, at least 80 % coverage and at most 3 % duplication on new code. When it fails, read which condition failed: fix real bugs and vulnerabilities, review hotspots, add tests for low coverage, and mark false positives with written justification approved by the tech lead.
 
-**Roman Urdu mein:** *Quality gate batata hai code merge ho sakta hai ya nahi. Fail ho to wajah dekhein aur theek karein; gate ko chupke se dheela karna sab se ghalat kaam hai.*
-
+**In simple words:** The quality gate decides whether code can be merged. If it fails, find the reason and fix it; quietly loosening the gate is the worst thing you can do.
 **Practical Implementation:** True emergencies follow an agreed exception process: tech lead approval, issues logged as debt with a due date.
 
 **Real-World Scenario:** A hotfix failed the gate on coverage; two FakeXrmEasy tests took 20 minutes and the release went out on time.
@@ -120,8 +116,7 @@ Level: Advanced
 
 **Simple Answer:** Install the SonarQube Server or SonarQube Cloud extension, create a service connection, then add Prepare Analysis before build, Run Code Analysis after build and tests, and Publish Quality Gate Result. Set sonar.qualitygate.wait=true to fail the build on a red gate, run it as PR build validation, and require the gate status before merge.
 
-**Roman Urdu mein:** *Prepare task build se pehle, Analyze build aur tests ke baad, aur Publish result. Quality gate red ho to build fail aur PR merge nahi hota.*
-
+**In simple words:** The Prepare task runs before the build, Analyze runs after the build and tests, and then Publish reports the result. If the quality gate is red, the build fails and the pull request can't be merged.
 **Code Example (YAML):**
 
 ```yaml
@@ -159,8 +154,7 @@ Level: Advanced
 
 **Simple Answer:** Small plugins with one responsibility, a PluginBase for plumbing, business logic in testable service classes behind interfaces, guard clauses, constants or early-bound names, no hard-coded GUIDs, URLs or secrets, targeted columns, filtering attributes, useful tracing and clear exceptions. Quality is layered: SonarQube for IDE while typing, PR checklist, Sonar and unit tests in the build, Solution Checker for Dataverse rules.
 
-**Roman Urdu mein:** *Plugin chhota, aik kaam, logic alag class mein, aur hard-coded values nahi. Quality har layer par check hoti hai: IDE, PR review, build aur Solution Checker.*
-
+**In simple words:** Keep plugins small with one job, logic in separate classes, and no hard-coded values. Quality is checked at every layer: the IDE, pull request reviews, the build and Solution Checker.
 **Practical Implementation:** Our definition of done includes: tests for new logic, gate passed, Solution Checker clean, trace messages meaningful.
 
 **Real-World Scenario:** A team's average plugin went from 400 lines to 80 after adopting PluginBase and service classes; production defects dropped noticeably.

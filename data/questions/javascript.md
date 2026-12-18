@@ -16,8 +16,7 @@ Level: Basic
 
 **Simple Answer:** OnLoad runs when the form opens: set up visibility, defaults for new records (getFormType() equals 1), lookup filters and dynamic handlers. OnChange runs when a column value changes and the user leaves the field. OnSave runs before saving and can cancel the save with getEventArgs().preventDefault(); getSaveMode() tells you if it is save, save and close, or auto-save.
 
-**Roman Urdu mein:** *OnLoad form khulte waqt setup ke liye, OnChange field badalne par dependent logic ke liye, aur OnSave save se pehle final validation ke liye. Script se value set karein to OnChange khud nahi chalta, fireOnChange() call karna parta hai.*
-
+**In simple words:** OnLoad sets things up when the form opens, OnChange runs dependent logic when a field changes, and OnSave does the final validation before saving. Setting a value from script doesn't fire OnChange by itself; you have to call fireOnChange().
 **Code Example (JavaScript):**
 
 ```javascript
@@ -55,8 +54,7 @@ Level: Basic
 
 **Simple Answer:** The handler receives executionContext; executionContext.getFormContext() returns formContext, which reads and changes columns, controls, tabs and sections. Xrm.Page (deprecated since version 9.0) is global and can point to the wrong form when a main form and a quick create form are open. Global features remain on Xrm: Xrm.WebApi, Xrm.Navigation and Xrm.Utility.
 
-**Roman Urdu mein:** *formContext hamesha usi form ka hota hai jis ne event chalaya, is liye safe hai. Xrm.Page purana global tareeqa hai jo galat form pakar sakta hai; naye code mein sirf formContext use karein.*
-
+**In simple words:** formContext always belongs to the form that raised the event, so it's safe. Xrm.Page is the old global approach and can pick up the wrong form; new code should only use formContext.
 **Practical Implementation:** In grids and subgrids, executionContext.getFormContext() returns the row context for editable grid events, so the same pattern works everywhere.
 
 **Real-World Scenario:** A quick create form for contacts changed fields on the parent account form because old code used Xrm.Page; switching to formContext fixed the cross-form bug.
@@ -77,8 +75,7 @@ Level: Basic
 
 **Simple Answer:** If a business rule can do it, I use the rule, because functional consultants can maintain it without code: show or hide fields, lock, set values, defaults, required level and error messages. With Entity (table) scope, value and validation logic also runs on the server. JavaScript is for Web API calls, related-record logic, tab and section visibility, lookup filtering, OnSave logic and complex conditions.
 
-**Roman Urdu mein:** *Simple logic business rule se, complex logic JavaScript se. Business rule tab ya section hide nahi kar sakti, lookup filter nahi kar sakti aur Web API call nahi kar sakti.*
-
+**In simple words:** Simple logic goes in a business rule, complex logic in JavaScript. A business rule can't hide a tab or section, can't filter a lookup and can't call the Web API.
 **Practical Implementation:** I keep a decision log in the design: rule-based logic in business rules, everything else in one namespaced web resource per table, so nobody hunts through both for the same field.
 
 **Real-World Scenario:** A form had 14 business rules plus scripts fighting over the same field. We consolidated: simple visibility in two rules, and all value logic in one script, which removed the flicker.
@@ -99,8 +96,7 @@ Level: Basic
 
 **Simple Answer:** Use control methods for visibility and lock state, attribute methods for requirement level, and the tabs and sections collections for layout. Remember a field can appear on the form more than once, so loop through its controls.
 
-**Roman Urdu mein:** *setVisible se show/hide, setDisabled se lock/unlock, aur setRequiredLevel se required banate hain. Agar field form par do jagah ho to dono controls update karne parte hain.*
-
+**In simple words:** setVisible shows or hides, setDisabled locks or unlocks, and setRequiredLevel makes a field required. If a field appears twice on the form, you have to update both controls.
 **Code Example (JavaScript):**
 
 ```javascript
@@ -139,8 +135,7 @@ Level: Intermediate
 
 **Simple Answer:** For a field error I use control.setNotification(message, id), which also blocks saving until clearNotification. For a banner I use formContext.ui.setFormNotification(message, "ERROR" \| "WARNING" \| "INFO", id). Xrm.Navigation.openAlertDialog and openConfirmDialog handle dialogs. Client-side validation is only user experience: imports and APIs bypass it, so important rules also live on the server.
 
-**Roman Urdu mein:** *Field par error setNotification se aur form ke upar banner setFormNotification se. Lekin client-side validation sirf user ki suhulat ke liye hai; asal rule plugin ya Entity-scope business rule mein bhi hona chahiye.*
-
+**In simple words:** Use setNotification for an error on a field and setFormNotification for a banner at the top of the form. But client-side validation is only for the user's convenience; the real rule must also live in a plugin or an entity-scope business rule.
 **Code Example (JavaScript):**
 
 ```javascript
@@ -171,8 +166,7 @@ Level: Intermediate
 
 **Simple Answer:** Xrm.WebApi provides createRecord, retrieveRecord, retrieveMultipleRecords, updateRecord and deleteRecord, plus execute for actions, functions and Custom APIs; all return promises. Use $select, set lookups with @odata.bind, read lookups from \_name\_value and the FormattedValue annotation, and strip braces from form IDs.
 
-**Roman Urdu mein:** *Xrm.WebApi se record bana, parh, update aur delete kar sakte hain. Lookup set karne ke liye @odata.bind use hota hai aur hamesha $select se sirf zaroori columns mangwayein.*
-
+**In simple words:** Xrm.WebApi can create, read, update and delete records. Use @odata.bind to set a lookup, and always use $select to fetch only the columns you need.
 **Code Example (JavaScript):**
 
 ```javascript
@@ -204,8 +198,7 @@ Level: Intermediate
 
 **Simple Answer:** Web API calls return promises, so I use async/await with try/catch and Promise.all for independent calls. Model-driven apps support async OnLoad and async OnSave handlers when enabled in app settings; the form waits for the returned promise up to a short timeout. Without that setting, the classic OnSave pattern is preventDefault first, validate asynchronously, then save again with a flag. Synchronous XMLHttpRequest is deprecated.
 
-**Roman Urdu mein:** *Async/await se code saaf rehta hai. OnSave async ho to save khud wait nahi karta jab tak app setting enable na ho; purana tareeqa hai pehle save roko, check karo, phir dobara save karo.*
-
+**In simple words:** Async/await keeps code clean. If OnSave is async, the save doesn't wait for it unless the app setting is turned on; the older approach is to stop the save, run the check, then save again.
 **Code Example (JavaScript):**
 
 ```javascript
@@ -241,8 +234,7 @@ Level: Intermediate
 
 **Simple Answer:** Use addPreSearch on the lookup control and call addCustomFilter with a FetchXML filter inside the handler. For filters involving related tables, use addCustomView with your own FetchXML and layout. Remove the handler with removePreSearch when conditions change. For simple cases, the form designer's related-records filtering needs no code.
 
-**Roman Urdu mein:** *addPreSearch aur addCustomFilter se lookup filter hota hai, jaise sirf selected account ke contacts dikhana. Condition badle to purana pre-search hatana zaroori hai warna filters jama ho jate hain.*
-
+**In simple words:** addPreSearch and addCustomFilter filter a lookup, for example showing only the selected account's contacts. When the condition changes, remove the old pre-search handler, otherwise the filters pile up.
 **Code Example (JavaScript):**
 
 ```javascript
@@ -285,8 +277,7 @@ Level: Advanced
 
 **Simple Answer:** The modern command designer adds buttons in the app designer with visibility and action logic in Power Fx or a JavaScript function. For classic ribbon XML (commands, enable rules, display rules, hiding standard buttons) I use Ribbon Workbench in XrmToolBox. JavaScript enable rules can return a promise, so they can check data before showing a button.
 
-**Roman Urdu mein:** *Naya tareeqa modern command designer aur Power Fx hai; purane ya complex case ke liye Ribbon Workbench se ribbon XML edit karte hain. Enable rule halki rakhni chahiye kyun ke baar baar chalti hai.*
-
+**In simple words:** The modern way is the command designer with Power Fx; for older or complex cases we edit the ribbon XML with Ribbon Workbench. Keep enable rules light, because they run again and again.
 **Code Example (Power Fx):**
 
 ```text
@@ -312,8 +303,7 @@ Level: Advanced
 
 **Simple Answer:** Every async call goes in try/catch with a friendly dialog and console logging. For performance: few and parallel Web API calls on load, $select only, cache static data in sessionStorage-like variables, lazy-load logic for collapsed tabs (TabStateChange), avoid synchronous requests, and measure with the Monitor tool and browser developer tools.
 
-**Roman Urdu mein:** *Har call ko try/catch mein rakhein aur user ko saaf message dein. Form tez rakhne ke liye OnLoad par kam calls, parallel calls, aur collapsed tabs ka kaam tab khulne par karein.*
-
+**In simple words:** Wrap every call in try/catch and show the user a clear message. To keep the form fast, make fewer calls on OnLoad, run calls in parallel, and do the work for collapsed tabs when the tab is opened.
 **Practical Implementation:** On larger projects I write TypeScript with @types/xrm, bundle and minify, keep one namespace per table, use web resource dependencies for shared libraries, and debug against real data with Fiddler AutoResponder.
 
 **Real-World Scenario:** An opportunity form made nine sequential Web API calls on load. Combining them into two parallel calls and moving one to TabStateChange cut load time by six seconds.
@@ -372,8 +362,7 @@ Level: Scenario
 
 **Simple Answer:** Add an OnChange handler on customerid. If cleared, clear dependent fields; if it is a contact, skip; if an account, retrieve only the needed columns, set values and show a form warning when credit is on hold. If the hold must block the deal, enforce it in a plugin too.
 
-**Roman Urdu mein:** *Customer change par account ki details Web API se laate hain aur form par set karte hain. Credit hold ho to warning dikhate hain, aur agar deal rokni ho to plugin mein bhi rule lagate hain.*
-
+**In simple words:** When the customer changes, we fetch the account's details through the Web API and set them on the form. If the account is on credit hold we show a warning, and if the deal must be blocked we also enforce the rule in a plugin.
 **Code Example (JavaScript):**
 
 ```javascript

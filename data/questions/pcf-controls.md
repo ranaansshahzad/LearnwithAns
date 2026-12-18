@@ -16,8 +16,7 @@ Level: Basic
 
 **Simple Answer:** The Power Apps Component Framework builds reusable code components in TypeScript (optionally React) for model-driven forms and views, canvas apps and Power Pages. A standard (field) control binds to one column, like a slider or star rating. A dataset control binds to a view or subgrid and renders many records, like cards, kanban or calendar. Compared with HTML web resources, PCF is data-bound, themed, solution-packaged and reusable.
 
-**Roman Urdu mein:** *PCF se custom UI components bante hain. Field control aik column ke liye, dataset control poori view ya subgrid ke liye. Purane HTML web resources se zyada behtar aur reusable.*
-
+**In simple words:** PCF lets you build custom UI components. A field control is for one column; a dataset control is for a whole view or subgrid. They are better and more reusable than old HTML web resources.
 **Practical Implementation:** I build PCF only when standard controls and configuration can't meet the need, and check the community gallery first.
 
 **Real-World Scenario:** A visual credit-risk gauge on the account form replaced a confusing number and improved how quickly reps spotted risky customers.
@@ -38,8 +37,7 @@ Level: Intermediate
 
 **Simple Answer:** Namespace, constructor, version, display name and control type (standard, or virtual for React); properties with types and usage (bound or input); type-group for several column types; data-set for dataset controls; resources (code, CSS, resx, platform libraries for React and Fluent); and feature-usage (Web API, device features). Always increase the version when updating, or the environment may keep the old one.
 
-**Roman Urdu mein:** *Manifest control ki pehchan aur properties batata hai. Update karte waqt version zaroor barhayein, warna purana version hi chalta rehta hai.*
-
+**In simple words:** The manifest defines the control's identity and properties. Always increase the version when you update it, otherwise the old version keeps running.
 **Code Example (XML):**
 
 ```xml
@@ -73,8 +71,7 @@ Level: Intermediate
 
 **Simple Answer:** init(context, notifyOutputChanged, state, container) runs once: build UI and register handlers. updateView(context) runs when anything in context changes (value, size, disabled state) and re-renders. When the user changes a value, call notifyOutputChanged; the framework then calls getOutputs() to save it. destroy() cleans up listeners, timers and React roots. The context object gives parameters, mode, formatting, resources, webAPI, navigation and device APIs.
 
-**Roman Urdu mein:** *init aik dafa, updateView har change par, getOutputs value wapas dene ke liye, aur destroy safai ke liye. Context se parameters aur Web API milte hain.*
-
+**In simple words:** init runs once, updateView on every change, getOutputs returns the value, and destroy cleans up. The context provides parameters and the Web API.
 **Code Example (TypeScript):**
 
 ```typescript
@@ -111,8 +108,7 @@ Level: Advanced
 
 **Simple Answer:** Virtual (React) controls use React and Fluent UI provided by the platform, so updateView returns a React element and bundles stay small. Dataset controls read context.parameters.dataset: records, columns, sortedRecordIds, paging (loadNextPage, setPageSize), sorting and filtering, plus openDatasetItem to open a record.
 
-**Roman Urdu mein:** *React control mein platform ka React use hota hai, is liye bundle chhota. Dataset control records, columns aur paging dataset API se leta hai.*
-
+**In simple words:** A React control uses the platform's React library, so the bundle stays small. A dataset control gets records, columns and paging from the dataset API.
 **Code Example (TypeScript):**
 
 ```typescript
@@ -142,8 +138,7 @@ Level: Advanced
 
 **Simple Answer:** Build with pac pcf init, npm install and npm start watch (test harness). Deploy quickly with pac pcf push --publisher-prefix; for ALM, create a solution project (pac solution init, add-reference) and build managed and unmanaged zips for the pipeline. Troubleshoot: version bumped, published, cache cleared, manifest types match the column, browser console, Fiddler AutoResponder for live debugging. Optimize: small bundles, platform libraries, debounce events, lazy load.
 
-**Roman Urdu mein:** *Dev ke liye pac pcf push, ALM ke liye solution project. Control na dikhe to version, publish, cache aur manifest types check karein.*
-
+**In simple words:** Use pac pcf push for development and a solution project for ALM. If the control doesn't show, check the version, publishing, the cache and the manifest types.
 **Code Example (Shell):**
 
 ```
@@ -173,8 +168,7 @@ Level: Scenario
 
 **Simple Answer:** A field control bound to address line 1 with input properties for related columns. It calls an address API through a secured backend (Custom API or API Management) as the user types, with debounce and minimum characters, shows suggestions in a Fluent dropdown, and on selection fills street, city, postcode and country through outputs or the form context. Keys never sit in the bundle.
 
-**Roman Urdu mein:** *User type kare to backend ke zariye address API se suggestions aati hain aur select karne par baaqi fields bhar jati hain. API key kabhi bhi control ke code mein nahi.*
-
+**In simple words:** As the user types, suggestions come from an address API through a backend, and choosing one fills in the other fields. The API key never goes in the control's code.
 **Practical Implementation:** Accessibility (keyboard navigation, screen reader labels), offline fallback to plain text entry and unit tests for the debounce logic are part of done.
 
 **Real-World Scenario:** Address errors on new accounts dropped sharply, and delivery failures from bad addresses fell in the next quarter.

@@ -16,8 +16,7 @@ Level: Basic
 
 **Simple Answer:** Dynamics 365 online allows only FetchXML-based reports, built in Visual Studio with the Report Authoring Extension and uploaded to Reports. On-premises allows SQL reports against filtered views (FilteredAccount), which apply user security; querying base tables bypasses security and is unsupported. For new reporting, Power BI and paginated reports are the modern choice.
 
-**Roman Urdu mein:** *Online mein sirf FetchXML reports chalti hain. On-premises mein SQL report filtered views par banti hai taa ke security lage. Naye reports ke liye Power BI behtar hai.*
-
+**In simple words:** Online, only FetchXML reports run. On-premises, SQL reports are built on filtered views so security applies. For new reports, Power BI is the better choice.
 **Code Example (FetchXML):**
 
 ```xml
@@ -47,8 +46,7 @@ Level: Intermediate
 
 **Simple Answer:** Parameters filter data with defaults and available values, including multi-value. Hidden CRM\_URL builds drill-through links back to records. Subreports receive parameters but run once per parent row, so large data uses grouping or Lookup functions instead. Deployment: upload the .rdl in the app (subreports uploaded separately and linked to the parent) and include reports in solutions for ALM.
 
-**Roman Urdu mein:** *Parameters se filter, subreport har row ke liye chalta hai is liye bare data mein mehnga hai. Reports solution mein dal kar deploy karte hain.*
-
+**In simple words:** Parameters filter the report; a subreport runs once per row, so it's expensive with large data. Reports are deployed by adding them to a solution.
 **Practical Implementation:** Reports live in Git as .rdl files and are added to the solution, so they move through the same pipeline as other components.
 
 **Real-World Scenario:** A statement report with a subreport per account took four minutes for 500 accounts; one dataset with grouping took 15 seconds.
@@ -69,8 +67,7 @@ Level: Intermediate
 
 **Simple Answer:** Extract with the KingswaySoft CRM source (FetchXML or table) or SQL sources, transform with data conversion, derived columns, lookups and conditional splits, and load to SQL or Dataverse destinations. Packages are parameterized per environment, logged (start, end, rows, errors) and scheduled with SQL Agent or Azure Data Factory's Azure-SSIS runtime.
 
-**Roman Urdu mein:** *SSIS package data nikalta, badalta aur load karta hai. Har environment ke parameters alag, aur har run ka log rakhte hain.*
-
+**In simple words:** An SSIS package extracts, transforms and loads data. Each environment has its own parameters, and every run is logged.
 **Practical Implementation:** For outbound analytics, I now prefer Synapse Link or the Fabric link; SSIS stays for transformations into legacy databases.
 
 **Real-World Scenario:** Finance needed nightly CRM orders in their SQL warehouse; an SSIS package with incremental extraction ran in eight minutes.
@@ -91,8 +88,7 @@ Level: Advanced
 
 **Simple Answer:** Incremental: a modifiedon watermark, or better, Dataverse change tracking (RetrieveEntityChangesRequest) which also returns deletes. Batch: process in chunks with batch size and threads, commit per batch and checkpoint progress. Errors: redirect failed rows to error tables with reasons, use event handlers for package failures, retry transient connection errors, and alert on failure.
 
-**Roman Urdu mein:** *Incremental load ke liye watermark ya change tracking jo deletes bhi batata hai. Fail rows error table mein, aur package fail ho to alert.*
-
+**In simple words:** For incremental loads, use a watermark or change tracking, which also reports deletes. Failed rows go to an error table, and an alert fires if the package fails.
 **Code Example (C#):**
 
 ```csharp

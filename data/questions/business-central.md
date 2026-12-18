@@ -16,8 +16,7 @@ Level: Basic
 
 **Simple Answer:** First, Business Central's built-in Dataverse integration: assisted setup, integration table mappings, couplings and synchronization by job queue entries, plus event-based sync for coupled records. Second, Business Central virtual tables in Dataverse (Business Central Virtual Entity app) for live data without copying. Third, custom integration through Business Central APIs with Power Automate, Logic Apps or Functions.
 
-**Roman Urdu mein:** *Pehle built-in Dataverse integration, live data ke liye virtual tables, aur custom zarurat ke liye BC APIs. Standard cheez ko custom code se dobara mat banayein.*
-
+**In simple words:** Start with the built-in Dataverse integration, use virtual tables for live data, and use Business Central APIs for custom needs. Don't rebuild standard features with custom code.
 **Practical Implementation:** Standard master data uses the built-in sync; balances and invoices show through virtual tables; custom documents use APIs.
 
 **Real-World Scenario:** A distributor wanted customers synced and invoices visible in CRM; built-in sync plus virtual tables delivered it without custom code.
@@ -38,8 +37,7 @@ Level: Intermediate
 
 **Simple Answer:** In the standard mapping, Customers and Vendors both map to Dataverse Accounts, separated by Relationship Type, and only active, non-blocked records sync. Contacts sync when the BC contact is a person linked to a company; salespeople come from Dataverse users; currencies flow from BC to Dataverse. Configuration templates (CDSCUST, CDSACCOUNT) fill mandatory fields like posting groups for new records, and transformation rules fix value differences.
 
-**Roman Urdu mein:** *BC ke Customer aur Vendor dono Dataverse ke Account se map hote hain, Relationship Type se farq hota hai. Naye customer ke liye CDSCUST template posting groups jaisi zaroori fields bhar deta hai.*
-
+**In simple words:** Business Central customers and vendors both map to the Dataverse Account; the Relationship Type tells them apart. For a new customer, the CDSCUST template fills required fields such as posting groups.
 **Code Example (HTTP):**
 
 ```http
@@ -65,8 +63,7 @@ Level: Intermediate
 
 **Simple Answer:** BC exposes REST/OData v4 standard APIs (v2.0) for customers, vendors, items, sales orders and invoices, per environment and company, plus custom API pages built in AL. For server-to-server, an Entra app gets the BC application permission (API.ReadWrite.All) with admin consent and is registered on BC's Microsoft Entra Applications page with only the needed permission sets.
 
-**Roman Urdu mein:** *BC ke REST APIs se customers, orders aur invoices parhte aur likhte hain. App ko Entra mein permission aur BC ke andar permission sets dono chahiye.*
-
+**In simple words:** Business Central's REST APIs read and write customers, orders and invoices. The app needs permission in Microsoft Entra ID and permission sets inside Business Central.
 **Practical Implementation:** Filter on lastModifiedDateTime for deltas, send If-Match with the ETag on updates, use webhook subscriptions (renewed before they expire) for change notifications, and handle 429.
 
 **Real-World Scenario:** A custom "project invoice" document needed a custom API page in AL, built by the BC developer and consumed by a Logic App.
@@ -87,8 +84,7 @@ Level: Intermediate
 
 **Simple Answer:** Couplings link each Dataverse row to exactly one BC record, and by default only coupled records sync. Before enabling creation of new records, run match-based coupling on fields like name, email or VAT number, otherwise the first full sync duplicates everything. In custom integrations, store the BC number as an alternate key in Dataverse and the CRM ID in BC, and always upsert.
 
-**Roman Urdu mein:** *Coupling har CRM record ko aik BC record se jorta hai. Pehli sync se pehle match-based coupling chalayein, warna sab kuch duplicate ho jata hai. Custom integration mein dono systems ke IDs aik doosre mein store karein.*
-
+**In simple words:** Coupling links each CRM record to one Business Central record. Run match-based coupling before the first sync, otherwise everything gets duplicated. In a custom integration, store each system's ID in the other system.
 **Practical Implementation:** Agree which system creates each record type: customers start in CRM when a deal is won, vendors only in BC.
 
 **Real-World Scenario:** A trial run created 4,000 duplicate accounts because both systems already had customers; match-based coupling on VAT number fixed the real run.
@@ -109,8 +105,7 @@ Level: Advanced
 
 **Simple Answer:** Prevent most conflicts with field ownership: BC owns credit limit, payment terms and blocked status; CRM owns sales data, with each field mapping's direction following that. For real conflicts, table mappings have strategies: Resolve Update Conflicts (send BC version, take Dataverse version or manual) and Resolve Deletion Conflicts (restore, remove coupling or manual), handled on the Coupled Data Synchronization Errors page with Retry All. Scheduled sync suits master data; virtual tables or APIs give real-time reads.
 
-**Roman Urdu mein:** *Har field ka malik aik system ho to conflicts kam hote hain. Phir bhi conflict ho to BC mein strategies hain ke kis system ka data jeete. Real-time data ke liye virtual tables.*
-
+**In simple words:** When every field has one owning system, conflicts are rare. If a conflict still happens, Business Central has strategies that decide which system's data wins. Use virtual tables for real-time data.
 **Practical Implementation:** In custom integrations I copy the same rule: compare versions or modified dates, apply ownership, and log conflicts instead of silently overwriting.
 
 **Real-World Scenario:** Credit limits changed in CRM kept overwriting finance's values; making the field BC-to-CRM only ended the dispute.
@@ -131,8 +126,7 @@ Level: Scenario
 
 **Simple Answer:** Customers: built-in Dataverse integration with BC owning financial fields, CDSCUST template and match-based coupling for the initial load. Orders: accepted quote creates a BC sales order through the Sales integration or a Logic App calling the salesOrders API, and the order number and status flow back. Invoices and balances: virtual tables on the account form. Power Automate handles simple maker-owned steps, Logic Apps the IT-owned flows, Functions any heavy logic.
 
-**Roman Urdu mein:** *Customers built-in sync se, orders Logic App ya Sales integration se, aur invoices virtual tables se. Monitoring ke liye sync errors page, integration log aur alerts.*
-
+**In simple words:** Customers through the built-in sync, orders through a Logic App or the Sales integration, and invoices through virtual tables. For monitoring, use the sync errors page, the integration log and alerts.
 **Architecture Breakdown:**
 
 - **Components:** BC Dataverse integration, virtual tables, Logic Apps, Functions, Service Bus, Key Vault

@@ -16,8 +16,7 @@ Level: Basic
 
 **Simple Answer:** Marketing SMS: Customer Insights - Journeys with built-in providers. Agent conversations: the Customer Service SMS channel. Transactional SMS from any app: custom integration with Twilio or Azure Communication Services. Twilio sends through its Messages API with status callbacks and signed webhooks (X-Twilio-Signature) and adds services like Verify. ACS sends through SDK or REST with managed identity, and delivery reports and inbound SMS arrive as Event Grid events.
 
-**Roman Urdu mein:** *Marketing ke liye Customer Insights, support ke liye SMS channel, aur notifications ke liye Twilio ya ACS. Twilio global coverage aur extra services, ACS Azure billing aur Entra authentication.*
-
+**In simple words:** Customer Insights for marketing, the SMS channel for support, and Twilio or Azure Communication Services for notifications. Twilio offers global coverage and extra services; ACS offers Azure billing and Entra authentication.
 **Practical Implementation:** Number rules differ by country: US numbers need registration, and UK alphanumeric sender IDs cannot receive replies.
 
 **Real-World Scenario:** A UK client chose an alphanumeric sender for reminders, then needed replies; a long-code number was added for two-way flows.
@@ -38,8 +37,7 @@ Level: Intermediate
 
 **Simple Answer:** An SMS activity table stores recipient, body, status and provider message ID. Power Automate is the default for simple notifications with the Twilio or ACS connector. A synchronous plugin should not call the provider directly; a plugin can queue the message when complex server logic decides, and a Function sends it. High volume and retries belong in Functions.
 
-**Roman Urdu mein:** *Simple SMS ke liye Power Automate, complex logic ke liye plugin message queue karta hai aur Function bhejta hai. Sync plugin se direct SMS provider call mat karein.*
-
+**In simple words:** Use Power Automate for simple SMS. For complex logic, a plugin queues the message and a Function sends it. Never call the SMS provider directly from a sync plugin.
 **Code Example (C#):**
 
 ```csharp
@@ -69,8 +67,7 @@ Level: Intermediate
 
 **Simple Answer:** The inbound webhook (Twilio) or Event Grid event (ACS) reaches a Function that validates the signature, normalizes the sender to E.164, matches a normalized, indexed mobile column, handles keywords (STOP, START, YES) first, then creates an inbound SMS activity regarding the contact or open case. Status callbacks update activities by message ID, map error codes to readable reasons, and flag invalid numbers.
 
-**Roman Urdu mein:** *Aane wale SMS ka number normalize karke contact dhoondte hain aur activity banate hain. Delivery status se pata chalta hai message pohncha ya nahi, aur ghalat number flag kar dete hain.*
-
+**In simple words:** For incoming SMS we normalize the number, find the contact and create an activity. The delivery status shows whether the message arrived, and wrong numbers get flagged.
 **Practical Implementation:** After a hard failure (invalid number, landline, carrier filtering such as Twilio error 30007), the mobile is flagged so we stop paying for undeliverable messages.
 
 **Real-World Scenario:** 8 % of reminders failed silently; status tracking found old landline numbers, and a cleanup lifted delivery to 99 %.
@@ -91,8 +88,7 @@ Level: Advanced
 
 **Simple Answer:** Prefer a provider service like Twilio Verify. If building it: a "Send OTP" Custom API generates a cryptographically random code, stores only a hash with a short expiry and attempt counter, and sends it; "Verify OTP" checks hash, expiry and attempts, then invalidates it. Rate-limit per number and IP to stop SMS pumping fraud, never log codes, and keep personal data out of message text.
 
-**Roman Urdu mein:** *OTP ka sirf hash store karein, expiry chhoti rakhein aur attempts limit karein. Rate limit se SMS pumping fraud rukta hai.*
-
+**In simple words:** Store only a hash of the OTP, keep the expiry short and limit attempts. Rate limiting stops SMS pumping fraud.
 **Code Example (C#):**
 
 ```csharp
@@ -121,8 +117,7 @@ Level: Scenario
 
 **Simple Answer:** Individual (transactional) SMS is event-driven and fast; bulk (marketing) needs explicit consent, opt-out text, quiet hours and throttling. For reminders, a scheduled Function finds appointments 24 hours ahead, checks consent and a valid mobile, queues messages, and a sender Function sends and saves activities. Replies C or X update the appointment; STOP updates consent immediately. Health details never go in the message.
 
-**Roman Urdu mein:** *Reminder individual SMS hai, marketing bulk SMS. Har message se pehle consent check, STOP par foran opt-out, aur message mein bimari ya treatment ki detail kabhi nahi.*
-
+**In simple words:** A reminder is an individual SMS; marketing is bulk SMS. Check consent before every message, opt out immediately on STOP, and never put illness or treatment details in a message.
 **Architecture Breakdown:**
 
 - **Components:** Dataverse appointments and consent, Functions, Service Bus, ACS or Twilio, Key Vault

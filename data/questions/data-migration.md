@@ -16,8 +16,7 @@ Level: Basic
 
 **Simple Answer:** Phases: analysis and mapping, building packages, trial runs, validation, cutover and sign-off. Tools by need: Import Data wizard for small simple files; Configuration Migration tool for configuration data with the same GUIDs; dataflows (Power Query) for medium loads with transformations; SSIS with KingswaySoft or Azure Data Factory for large or complex migrations; custom SDK code only for logic no tool handles.
 
-**Roman Urdu mein:** *Migration aik project hai: mapping, packages, trial runs, validation aur cutover. Chhota data wizard se, config data CMT se, aur bara ya complex data SSIS/KingswaySoft ya Data Factory se.*
-
+**In simple words:** Migration is a project: mapping, packages, trial runs, validation and cutover. Small data goes through the import wizard, configuration data through CMT, and large or complex data through SSIS/KingswaySoft or Data Factory.
 **Practical Implementation:** Every migration gets a mapping document signed by the business, a staging database, re-runnable packages and a reconciliation report template before the first load.
 
 **Real-World Scenario:** A client tried migrating 2 million records with Excel imports; moving to SSIS with staging finished in a weekend with full traceability.
@@ -38,8 +37,7 @@ Level: Basic
 
 **Simple Answer:** The Import Data wizard is in-app: upload Excel or CSV, map columns, create records. Good for business users and small loads, but no GUID preservation and little error control. The Configuration Migration tool (or pac data commands) moves reference data between environments with a schema, keeps the same GUIDs so lookups and code still work, and can be packaged with Package Deployer.
 
-**Roman Urdu mein:** *Wizard chhote, simple imports ke liye; CMT configuration data environments ke beech same GUID ke saath le jane ke liye. Lakhon transactional records ke liye dono munasib nahi.*
-
+**In simple words:** The wizard is for small, simple imports; CMT moves configuration data between environments with the same GUIDs. Neither is suitable for millions of transactional records.
 **Code Example (Shell):**
 
 ```
@@ -65,8 +63,7 @@ Level: Intermediate
 
 **Simple Answer:** One package per table or table group; the KingswaySoft connection uses an application user with OAuth, parameterized per environment. Packages read staging, transform, and write with the CRM destination: create, update, upsert by alternate key, batch size, multiple threads, and lookups resolved by business key or text. Error outputs write failed rows and messages to an error table; a control package runs packages in order and can restart from a failed step.
 
-**Roman Urdu mein:** *Har table ka package, staging se data, KingswaySoft destination se upsert, aur fail rows error table mein. Control package sab ko sahi order mein chalata hai.*
-
+**In simple words:** One package per table, data from staging, upserts through the KingswaySoft destination, and failed rows into an error table. A control package runs everything in the right order.
 **Practical Implementation:** SSIS projects deploy to SSISDB or Azure-SSIS IR with environment references for Dev, UAT and Production connections.
 
 **Real-World Scenario:** A rerun after a network glitch created duplicates in an earlier project; switching every destination to upsert by legacy ID made reruns safe.
@@ -87,8 +84,7 @@ Level: Intermediate
 
 **Simple Answer:** A mapping document lists every target column: source, rule, default and owner. Transformations run in staging: trim and format, convert dates to UTC, map old choice values, split or merge fields, translate IDs. Validation runs before loading (required fields, lengths, valid choices, references) and after loading (counts, totals, samples). Reconciliation compares source and target per table and is signed off by the business.
 
-**Roman Urdu mein:** *Har column ki mapping likhi hui ho. Staging mein data saaf hota hai, load se pehle aur baad dono jagah validation, aur akhir mein source aur target ki ginti aur totals ka muqabla.*
-
+**In simple words:** Every column's mapping is written down. Data is cleaned in staging, validated both before and after the load, and at the end the counts and totals of source and target are compared.
 **Code Example (SQL):**
 
 ```sql
@@ -117,8 +113,7 @@ Level: Intermediate
 
 **Simple Answer:** A full migration loads everything at once: simpler, but long downtime. Incremental (delta) loads only changes since the last run, using a modified-date watermark or change tracking, and shortens cutover. My cutover: bulk history weeks before go-live, nightly deltas, two dress rehearsals, then at cutover freeze the source, run the last delta, reconcile, get sign-off and go live.
 
-**Roman Urdu mein:** *Full migration sab data aik dafa, incremental sirf tabdeel shuda data. Bara project ho to history pehle, phir roz delta, aur cutover par sirf aakhri din ka data.*
-
+**In simple words:** A full migration moves all data at once; an incremental one moves only changed data. On big projects, load history first, then daily deltas, and at cutover only the last day's data.
 **Practical Implementation:** The cutover runbook lists each step with owner, start time, duration from rehearsal, go/no-go checkpoints and the rollback trigger.
 
 **Real-World Scenario:** A weekend cutover planned for 40 hours finished in 9 because 95 % of the data was already loaded through deltas.
@@ -148,8 +143,7 @@ Level: Advanced
 
 **Simple Answer:** Load parents before children and resolve lookups to GUIDs through a source-to-target cross-reference or an alternate key on the legacy ID. Owners map by email or domain name with a fallback user. Self-references (parent account) and circular references (account primary contact and contact company) need two passes: load without the lookup, then update it. Polymorphic lookups need GUID plus table; many-to-many links load last by associating records.
 
-**Roman Urdu mein:** *Pehle parent, phir child. Self-reference jaise parent account ke liye do pass: pehle record, phir lookup update. Polymorphic lookup mein GUID ke saath table ka naam bhi chahiye.*
-
+**In simple words:** Parents first, then children. For self-references such as a parent account, use two passes: first the records, then the lookup update. A polymorphic lookup needs the table name as well as the GUID.
 **Practical Implementation:** Load order: users and business units, currencies and reference data, accounts (pass 1), contacts, accounts (pass 2 for parent and primary contact), opportunities and products, activities, notes and attachments, then status changes.
 
 **Real-World Scenario:** Activities failed because their regarding opportunity hadn't loaded; reordering packages and adding a pre-check fixed it.
@@ -170,8 +164,7 @@ Level: Advanced
 
 **Simple Answer:** Dataverse can't roll back millions of rows in one transaction, so design for failure: a migration batch ID on every record, idempotent upsert packages, error tables for row-level failures, an on-demand backup before the final load, and agreed go/no-go criteria. Rollback options: restore the backup, or bulk delete by batch ID, while the legacy system stays available until sign-off.
 
-**Roman Urdu mein:** *Lakhon records ek transaction mein rollback nahi hote, is liye batch ID, upsert aur backup pehle se tayyar rakhte hain. Legacy system sign-off tak band nahi karte.*
-
+**In simple words:** Millions of records can't be rolled back in one transaction, so we prepare a batch ID, upserts and a backup in advance. The legacy system isn't switched off until sign-off.
 **Practical Implementation:** Row-level failures are fixed in staging and reprocessed alone; package-level failures restart from the failed step.
 
 **Real-World Scenario:** A mapping bug assigned wrong owners to 300,000 contacts; a bulk update by batch ID corrected them in an hour, no full restore needed.
@@ -192,8 +185,7 @@ Level: Advanced
 
 **Simple Answer:** Performance: bypass custom plugins and flows with approval (BypassBusinessLogicExecution), pause duplicate jobs and heavy rollups, upsert by alternate key instead of lookup calls, multiple threads and parallel packages, several application users (service protection limits are per user), SSIS in the same Azure region, only needed columns, and attachments separately. Duplicates: clean in staging (exact SQL matches plus SSIS Fuzzy Grouping), and legacy-ID keys with upsert.
 
-**Roman Urdu mein:** *Tezi ke liye plugins bypass, parallel threads, kai app users aur same region. Duplicates staging mein saaf karein aur legacy ID ki key se upsert.*
-
+**In simple words:** For speed: bypass plugins, use parallel threads, several application users and the same Azure region. Clean duplicates in staging and upsert on a legacy-ID key.
 **Practical Implementation:** Timed trial runs on a production-like copy give real throughput numbers that drive the cutover plan.
 
 **Real-World Scenario:** Throughput rose from 40 to 400 records per second after bypassing plugins, using five app users and moving SSIS into the same region.
@@ -214,8 +206,7 @@ Level: Scenario
 
 **Simple Answer:** Source systems are extracted to an Azure SQL staging database with cross-reference, error and reconciliation tables. SSIS with KingswaySoft runs on an Azure VM near Dataverse and loads through several application users with upsert by legacy-ID keys. Old activities and attachments go to an archive. Reconciliation and business sign-off gate the go-live, with the pre-load backup as rollback.
 
-**Roman Urdu mein:** *Source se staging, staging se KingswaySoft ke zariye Dataverse, purana data archive mein, aur reconciliation ke baad sign-off. Rollback ke liye backup aur legacy system tayyar.*
-
+**In simple words:** Source to staging, staging to Dataverse through KingswaySoft, old data to an archive, and sign-off after reconciliation. For rollback, keep a backup and the legacy system ready.
 ![Diagram](assets/img/qa/d4c7030aad9a.png)
 
 *Figure 3: Enterprise data migration architecture*

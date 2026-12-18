@@ -16,8 +16,7 @@ Level: Basic
 
 **Simple Answer:** Standard tables, activity tables (email, task, phone call; shown on the timeline), virtual tables (external data, not copied) and elastic tables (very high volume, Azure Cosmos DB-based). Ownership is user/team or organization and cannot change later. Columns include text, numbers, currency, choice and choices, lookup and customer, date with behavior (user local, date only, time-zone independent), file, image, autonumber, calculated, rollup and formula.
 
-**Roman Urdu mein:** *Dataverse mein standard, activity, virtual aur elastic tables hoti hain. Table ki ownership baad mein nahi badalti, is liye shuru mein soch kar decide karein. Date behavior galat ho to date aik din aage peeche dikhti hai.*
-
+**In simple words:** Dataverse has standard, activity, virtual and elastic tables. A table's ownership can't be changed later, so decide carefully at the start. If the date behavior is wrong, dates show one day earlier or later.
 **Practical Implementation:** I document every table in a data dictionary (Metadata Document Generator) with owner, purpose, ownership type and retention.
 
 **Real-World Scenario:** A "date of birth" stored as user local showed the wrong day for users in other time zones; changing to date-only behavior fixed it.
@@ -38,8 +37,7 @@ Level: Basic
 
 **Simple Answer:** One-to-many and many-to-one are the same relationship seen from each side; the "many" table holds the lookup. Native N:N uses a hidden intersect table with only two IDs; a manual N:N uses a custom table with two lookups when the link needs its own data. Cascade options: Parental, Referential, Referential Restrict Delete and Configurable (per action: assign, share, unshare, reparent, delete, merge).
 
-**Roman Urdu mein:** *1:N aur N:1 aik hi relationship hai do taraf se. N:N mein extra data chahiye to custom intersect table banate hain. Cascade batata hai parent par action ka child par kya asar hoga.*
-
+**In simple words:** 1:N and N:1 are the same relationship seen from both sides. If an N:N relationship needs extra data, we create a custom intersect table. Cascade rules define what an action on the parent does to its children.
 **Practical Implementation:** A table can be the child in only one parental relationship. I use Restrict Delete for master data like products that must not disappear when referenced.
 
 **Real-World Scenario:** Deleting an account deleted all its invoices because of a parental relationship; switching to Restrict Delete protected financial history.
@@ -73,8 +71,7 @@ Level: Intermediate
 
 **Simple Answer:** A lookup references one table; a customer lookup references account or contact; regarding and some custom polymorphic lookups reference many tables. In code you need both the GUID and the table name. Local choices belong to one column; global choices are shared across columns and tables, so one change updates all.
 
-**Roman Urdu mein:** *Lookup aik table ko point karta hai, customer lookup account ya contact ko, aur polymorphic lookup kai tables ko. Global choice aik jagah define hoti hai aur kai columns mein use hoti hai.*
-
+**In simple words:** A lookup points to one table, a customer lookup points to an account or a contact, and a polymorphic lookup points to several tables. A global choice is defined once and used in many columns.
 **Code Example (JSON):**
 
 ```json
@@ -102,8 +99,7 @@ Level: Intermediate
 
 **Simple Answer:** An alternate key is a unique key on one or more non-GUID columns, like an ERP customer number. Dataverse creates a unique index, blocking duplicates at the database level, and integrations can address records by key. Upsert creates or updates based on the key, which makes retries safe.
 
-**Roman Urdu mein:** *Alternate key se record ko GUID ke bajaye business number se pehchan sakte hain, aur duplicates database level par ruk jate hain. Upsert se agar record ho to update, warna create.*
-
+**In simple words:** An alternate key lets you identify a record by a business number instead of a GUID, and it blocks duplicates at the database level. Upsert updates the record if it exists, otherwise it creates it.
 **Code Example (HTTP):**
 
 ```http
@@ -132,8 +128,7 @@ Level: Intermediate
 
 **Simple Answer:** Calculated columns compute on read from the same or parent record. Rollup columns aggregate child records, recalculated by a background job (hourly by default) or on demand, so they are not real-time. Formula columns use Power Fx, calculate in real time and are Microsoft's modern direction. Changes in calculated or formula values do not fire Update events.
 
-**Roman Urdu mein:** *Calculated column record parhte waqt calculate hota hai, rollup child records ka total background job se, aur formula column Power Fx se real-time. Inki value badalne par plugin ya flow trigger nahi hota.*
-
+**In simple words:** A calculated column is calculated when the record is read, a rollup totals child records through a background job, and a formula column uses Power Fx in real time. Changes to their values don't trigger plugins or flows.
 **Practical Implementation:** For real-time child totals I use a plugin (see Q15); for simple derived fields, formula columns.
 
 **Real-World Scenario:** A dashboard used a rollup "Open cases" count that lagged an hour behind; the business accepted it once we explained, saving a plugin.
@@ -154,8 +149,7 @@ Level: Intermediate
 
 **Simple Answer:** Duplicate detection rules (published, up to five per table) warn users in the UI, can run during imports, and scheduled jobs find existing duplicates. Users can ignore warnings, and API calls skip checks unless the caller sets SuppressDuplicateDetection to false. For real prevention, use alternate keys or plugin validation.
 
-**Roman Urdu mein:** *Duplicate detection rules sirf warning deti hain, user ignore kar sakta hai aur API calls inhein skip karti hain. Pakki rok ke liye alternate key ya plugin lagate hain.*
-
+**In simple words:** Duplicate detection rules only show a warning: the user can ignore it and API calls skip it. To truly block duplicates, use an alternate key or a plugin.
 **Code Example (HTTP):**
 
 ```http
@@ -183,8 +177,7 @@ Level: Intermediate
 
 **Simple Answer:** Enable auditing for the environment, then per table and per column, and set a retention period. Users see the Audit History tab; admins see audit summaries; code can read audit data, for example with RetrieveRecordChangeHistory. Audit data uses log storage, so audit only what the business needs.
 
-**Roman Urdu mein:** *Auditing environment, table aur column teeno levels par on hoti hai. Har cheez audit na karein kyun ke log storage bharti hai; retention policy zaroor set karein.*
-
+**In simple words:** Auditing is turned on at three levels: environment, table and column. Don't audit everything, because the logs fill up storage; always set a retention policy.
 **Practical Implementation:** I agree audited columns with compliance, enable access logging only where required, and add Microsoft Purview activity logging for user activity across the platform (see Q135).
 
 **Real-World Scenario:** An integration updated 2 million rows nightly with full auditing and filled log capacity; auditing only the business-relevant columns fixed it.
@@ -205,8 +198,7 @@ Level: Intermediate
 
 **Simple Answer:** Business units structure data separation. Security roles grant privileges at user, BU, parent-child BU or organization level. Users get roles directly or through owner teams, Entra ID group teams and access teams. Access can also come from sharing, hierarchy security and field security. Modernized business units let a record's owning BU differ from its owner's BU, which helps matrix organizations.
 
-**Roman Urdu mein:** *Business units data alag karti hain, roles privileges deti hain, aur teams ke zariye roles milte hain. Sharing, hierarchy aur field security extra layers hain. Access issue ho to "Check access" se pata chalta hai user ko access kahan se mila.*
-
+**In simple words:** Business units separate data, roles grant privileges, and users can get roles through teams. Sharing, hierarchy security and field security are extra layers. For access issues, "Check access" shows where a user's access comes from.
 **Practical Implementation:** I design security with a matrix of roles vs business units, use Entra group teams so IT manages membership, and avoid mass sharing because it bloats the PrincipalObjectAccess table.
 
 **Real-World Scenario:** A salesperson saw other regions' accounts through an org-level read inherited from a team role; Check access found it in a minute.
@@ -227,8 +219,7 @@ Level: Intermediate
 
 **Simple Answer:** It is a RESTful OData v4 endpoint (/api/data/v9.2/). GET with $select, $filter, $expand, $orderby and $top reads data; POST creates; PATCH updates or upserts; DELETE deletes. It supports FetchXML queries, functions, actions and Custom APIs. Useful headers: Prefer return=representation, odata.include-annotations, odata.maxpagesize and If-Match for concurrency.
 
-**Roman Urdu mein:** *Web API REST endpoint hai jisse har language Dataverse se baat kar sakti hai. $select aur $filter se zaroori data aur If-Match se concurrency control milta hai.*
-
+**In simple words:** The Web API is a REST endpoint that lets any language talk to Dataverse. $select and $filter fetch only the data you need, and If-Match gives you concurrency control.
 **Code Example (HTTP):**
 
 ```http
@@ -257,8 +248,7 @@ Level: Intermediate
 
 A lookup table wins when values need extra attributes, ownership, security, or business users adding values without a deployment, like product categories with a manager and a commission rate.
 
-**Roman Urdu mein:** *Choti, fixed list ke liye choice; extra data ya admin editing ke liye lookup table.*
-
+**In simple words:** Use a choice for a small, fixed list; use a lookup table when you need extra data or admins need to edit the list.
 **Follow-up Questions:**
 
 - *What happens to existing data when you delete a choice value?*
@@ -269,8 +259,7 @@ Level: Advanced
 
 **Simple Answer:** Integrity comes from required columns, alternate keys, relationships with restrict delete, plugins for complex rules and optimistic concurrency (If-Match with the ETag) so one user doesn't overwrite another's change. For atomic multi-record writes, use a Web API $batch change set or ExecuteTransactionRequest; synchronous plugins already share the pipeline transaction.
 
-**Roman Urdu mein:** *Data sahi rakhne ke liye keys, required fields, plugins aur concurrency control. Kai records ek saath save karne hon to $batch changeset ya ExecuteTransaction, taa ke ya sab save hon ya koi nahi.*
-
+**In simple words:** To keep data correct, use keys, required fields, plugins and concurrency control. If several records must be saved together, use a $batch changeset or ExecuteTransaction so either all of them save or none do.
 **Code Example (C#):**
 
 ```csharp
@@ -298,8 +287,7 @@ Level: Advanced
 
 **Simple Answer:** Query with selective, indexed filters and $select; avoid leading-wildcard searches and unfiltered views; use bulk messages (CreateMultiple, UpdateMultiple) and parallel batches within service protection limits (about 6,000 requests and 20 minutes of execution per user per five minutes, plus a concurrency limit). Move analytics to Synapse Link or Fabric, use the TDS endpoint for read-only SQL, elastic tables for huge logs, and retention or bulk delete for old data.
 
-**Roman Urdu mein:** *Bara data ho to server par filter, sirf zaroori columns, bulk operations aur parallel batches. Reporting ke liye Synapse/Fabric link aur purana data archive ya bulk delete.*
-
+**In simple words:** With large data: filter on the server, select only the columns you need, and use bulk operations and parallel batches. For reporting, use Synapse Link or Fabric Link, and archive or bulk-delete old data.
 **Code Example (SQL):**
 
 ```sql

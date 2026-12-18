@@ -16,8 +16,7 @@ Level: Basic
 
 **Simple Answer:** Power Pages (formerly Power Apps portals) hosts external websites on Dataverse: pages in the design studio, web templates in Liquid, content snippets, site settings, lists and forms, web roles, table permissions and authentication providers. New sites use the enhanced data model, which stores configuration in fewer system tables and simplifies ALM compared with older adx\_ tables. Advanced settings live in the Portal Management app.
 
-**Roman Urdu mein:** *Power Pages Dataverse par bani external website hai jahan customers ya partners login karte hain. Naye sites enhanced data model use karti hain jo ALM asaan banata hai.*
-
+**In simple words:** Power Pages is an external website built on Dataverse where customers or partners sign in. New sites use the enhanced data model, which makes ALM easier.
 **Practical Implementation:** Sites move between environments in solutions; site settings and environment-specific values use environment variables where supported.
 
 **Real-World Scenario:** A warranty portal let customers register products and track claims without calling support.
@@ -38,8 +37,7 @@ Level: Basic
 
 **Simple Answer:** A basic form shows one Dataverse form for create, edit or read-only. A multistep form (formerly advanced form) is a wizard with steps, conditions and branching across tables. A list shows records from a view with view, edit, delete, create actions, search and filters. All respect table permissions and can add custom JavaScript and validation, but key validation must also run on the server.
 
-**Roman Urdu mein:** *Basic form aik record ke liye, multistep form wizard ke liye, aur list records dikhane ke liye. Teenon table permissions follow karte hain.*
-
+**In simple words:** A basic form is for one record, a multistep form is for a wizard, and a list displays records. All three follow table permissions.
 **Practical Implementation:** Multistep forms suit applications like grants or warranty claims, with session state saved between steps.
 
 **Real-World Scenario:** A grant application with six screens became a multistep form with conditional steps based on applicant type.
@@ -87,8 +85,7 @@ Level: Intermediate
 
 **Simple Answer:** External users are contacts. Web roles (built-in Anonymous and Authenticated, plus custom roles) get table permissions with privileges and scope: Global, Contact (own records), Account (records of the contact's company), Self (the contact record) and Parent (through a relationship). Lists, forms, Liquid fetchxml and the Web API all respect table permissions; page permissions restrict pages to roles.
 
-**Roman Urdu mein:** *Web role security role jaisi hai. Table permission ka scope sab se ahem hai: Contact apne records, Account company ke records, aur Parent relationship ke zariye.*
-
+**In simple words:** A web role is like a security role. The most important part of a table permission is its scope: Contact for the user's own records, Account for their company's records, and Parent through a relationship.
 **Practical Implementation:** I design the permission matrix first and test with real users from two different companies.
 
 **Real-World Scenario:** A wrong Global scope exposed every customer's cases on a test site; Account scope fixed it before go-live.
@@ -109,8 +106,7 @@ Level: Intermediate
 
 **Simple Answer:** Liquid is a server-side template language: Power Pages runs it before sending HTML, with Dataverse access under table permissions. JavaScript runs in the browser after load for interactivity. Objects output data ({{ user.fullname }}, page, request, settings, snippets, sitemarkers, entities), tags add logic ({% if %}, {% for %}, {% assign %}, {% include %}, fetchxml) and filters format output (date, escape, default, has\_role).
 
-**Roman Urdu mein:** *Liquid server par chalta hai aur HTML banata hai, JavaScript browser mein. Objects data dete hain, tags logic, aur filters formatting.*
-
+**In simple words:** Liquid runs on the server and produces HTML; JavaScript runs in the browser. Objects provide data, tags provide logic, and filters handle formatting.
 **Code Example (Liquid):**
 
 ```liquid
@@ -141,8 +137,7 @@ Level: Intermediate
 
 **Simple Answer:** The fetchxml tag runs a query on the server and stores results; loop over results.entities, with more\_records and total count for paging; table permissions apply. The entities object loads one record by table and ID, like entities.account\[id\], returning an entity object whose columns, lookups (id, name), choices (label, value) and relationships you can read. Always validate IDs from the URL and null-check.
 
-**Roman Urdu mein:** *fetchxml tag se query chalti hai aur entities object se aik record ID se milta hai. URL se aane wali ID ko validate karein aur null check zaroor karein.*
-
+**In simple words:** The fetchxml tag runs a query, and the entities object gets a single record by ID. Validate any ID that comes from the URL and always check for null.
 **Code Example (Liquid):**
 
 ```liquid
@@ -189,8 +184,7 @@ Level: Advanced
 
 **Simple Answer:** include inserts a web template with parameters, ideal for cards and badges. extends and block give template inheritance: a layout defines blocks and child templates fill them. The user object is the signed-in contact (empty for anonymous), user.roles lists web roles, and the has\_role filter checks one. Site settings and snippets hold values the business can change without editing templates.
 
-**Roman Urdu mein:** *include se chhote reusable components, extends aur block se layout inheritance. user object se login contact ki info aur has\_role se role check.*
-
+**In simple words:** Use include for small reusable components, and extends with block for layout inheritance. The user object gives the signed-in contact's details, and has\_role checks a role.
 **Code Example (Liquid):**
 
 ```liquid
@@ -219,8 +213,7 @@ Level: Advanced
 
 **Simple Answer:** The Web API under /\_api/ lets client-side JavaScript create, read, update and delete records, enabled per table with site settings (enabled and allowed fields) and always limited by table permissions; requests need the anti-forgery token (the safeAjax wrapper handles it). Authentication uses Microsoft Entra External ID or other OpenID Connect providers for customers, Entra ID for employees, plus SAML and social providers; local username and password is not recommended. Invitations control registration.
 
-**Roman Urdu mein:** *Portal Web API se JavaScript records parh aur likh sakti hai, lekin sirf table permissions ke andar. Login ke liye Entra External ID ya OpenID Connect, aur partner portal ke liye invitations.*
-
+**In simple words:** With the portal Web API, JavaScript can read and write records, but only within table permissions. Use Microsoft Entra External ID or OpenID Connect for sign-in, and invitations for a partner portal.
 **Code Example (JavaScript):**
 
 ```javascript
@@ -252,8 +245,7 @@ Level: Advanced
 
 **Simple Answer:** Security: escape user-entered output to prevent cross-site scripting, never trust request parameters, keep secrets out of templates and rendered settings, rely on table permissions instead of hidden links, and keep anonymous roles minimal. Performance: avoid queries inside loops (N+1), select only needed columns, page results, load heavy sections on demand through the Web API, and use header/footer output caching with the substitution tag for user-specific content.
 
-**Roman Urdu mein:** *Security ke liye escape, parameters par bharosa nahi, aur secrets template mein nahi. Performance ke liye loop ke andar query nahi, paging aur caching.*
-
+**In simple words:** For security: escape output, never trust parameters, and keep secrets out of templates. For performance: no queries inside loops, plus paging and caching.
 **Practical Implementation:** Page timing tests run before release with realistic data for the largest customer accounts.
 
 **Real-World Scenario:** A dashboard ran one fetchxml per row and took 14 seconds; one query with a link-entity took it under one second.

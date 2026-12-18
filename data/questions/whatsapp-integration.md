@@ -16,8 +16,7 @@ Level: Basic
 
 **Simple Answer:** The WhatsApp Business Platform lets businesses message customers from their own systems; it is used through Meta's hosted Cloud API (the older self-hosted API has been phased out). If the client has Dynamics 365 Customer Service, its native WhatsApp channel (through Azure Communication Services) gives routing and agent workspace; otherwise a custom integration uses the Cloud API with Functions and stores messages as activities.
 
-**Roman Urdu mein:** *WhatsApp Business Platform Meta ka API hai jo Cloud API se use hota hai. Customer Service ho to native WhatsApp channel, warna Cloud API aur Azure Functions se custom integration.*
-
+**In simple words:** The WhatsApp Business Platform is Meta's API, used through the Cloud API. With Customer Service, use the native WhatsApp channel; otherwise build a custom integration with the Cloud API and Azure Functions.
 **Practical Implementation:** Setup needs a Meta Business account, WhatsApp Business account, registered phone number with its phone number ID, a Meta app, and a system user access token stored in Key Vault.
 
 **Real-World Scenario:** A Sales-only client built a custom integration; a support-center client used the native channel with queues and transcripts.
@@ -38,8 +37,7 @@ Level: Intermediate
 
 **Simple Answer:** A customer message opens a 24-hour customer service window; inside it, the business can send free-form session messages. To start a conversation or after the window closes, only Meta-approved templates can be sent. Template categories are marketing, utility and authentication, with variables like names or order numbers.
 
-**Roman Urdu mein:** *Customer ka message aaye to 24 ghante tak free-form reply ho sakta hai. Us ke baad ya naya conversation shuru karne ke liye sirf approved template.*
-
+**In simple words:** After a customer sends a message, you can reply freely for 24 hours. After that, or to start a new conversation, you can only use an approved template.
 **Practical Implementation:** The CRM send screen checks the last inbound message time: within 24 hours agents type freely, otherwise they pick from a synced list of approved templates.
 
 **Real-World Scenario:** Agents' replies failed with error 131047 after the window closed; the UI now switches to templates automatically.
@@ -60,8 +58,7 @@ Level: Intermediate
 
 **Simple Answer:** A custom "WhatsApp Message" activity table stores direction, body, template, status and WhatsApp message ID. A "Send WhatsApp" custom page creates the activity as Pending; an event queues it; a Function checks consent and the 24-hour rule, calls the Cloud API, and writes back the message ID and status.
 
-**Roman Urdu mein:** *WhatsApp message ko activity bana kar timeline par dikhate hain. Function consent aur 24 ghante ka rule check karke message bhejta hai aur ID wapas save karta hai.*
-
+**In simple words:** We turn each WhatsApp message into an activity and show it on the timeline. A Function checks consent and the 24-hour rule, sends the message and saves the returned ID.
 **Code Example (JSON):**
 
 ```json
@@ -96,8 +93,7 @@ Level: Advanced
 
 **Simple Answer:** Meta pushes incoming messages and statuses to an HTTPS webhook. The endpoint first answers Meta's verification GET (verify token and challenge), then validates the X-Hub-Signature-256 signature on every POST with the app secret, queues the payload and returns 200 fast. A processor normalizes the number to E.164, matches contacts, attaches the message to an open case or creates one, and downloads media to SharePoint because media links are temporary.
 
-**Roman Urdu mein:** *Webhook par Meta naye messages bhejta hai. Signature check karke message queue mein dalte hain, phir number se contact dhoondte hain aur case ke saath jorte hain.*
-
+**In simple words:** Meta sends new messages to the webhook. We verify the signature and put the message in a queue, then find the contact by phone number and link it to the case.
 **Code Example (C#):**
 
 ```csharp
@@ -127,8 +123,7 @@ Level: Advanced
 
 **Simple Answer:** Status webhooks (sent, delivered, read, failed) update the activity by message ID. Temporary errors retry with backoff; permanent ones like an invalid number or a closed 24-hour window are marked Failed with the reason. WhatsApp requires opt-in: store consent date, source and purpose; handle STOP immediately; apply GDPR retention and field security.
 
-**Roman Urdu mein:** *Status webhooks se pata chalta hai message deliver hua ya read. Bina opt-in message nahi bhej sakte; STOP par foran consent update karein.*
-
+**In simple words:** Status webhooks tell you whether a message was delivered or read. You can't send messages without an opt-in; update consent immediately when someone sends STOP.
 **Practical Implementation:** A dashboard shows failure reasons; a jump usually means a rejected template or a drop in the phone number's quality rating.
 
 **Real-World Scenario:** A marketing push without proper opt-in lowered the number's quality rating; consent checks in the sending Function prevented a repeat.
@@ -149,8 +144,7 @@ Level: Scenario
 
 **Simple Answer:** Agent conversations use the native Customer Service WhatsApp channel when licensed. Automatic order updates use approved utility templates through the Cloud API: order status change, Service Bus, Function (consent, template, send), status webhooks through API Management back to a Function that updates activities. Power Automate handles light business-owned steps like VIP alerts.
 
-**Roman Urdu mein:** *Agents ke liye native channel, automatic updates ke liye Cloud API aur Functions, aur choti business logic ke liye Power Automate.*
-
+**In simple words:** The native channel for agents, the Cloud API with Functions for automatic updates, and Power Automate for small pieces of business logic.
 **Architecture Breakdown:**
 
 - **Components:** Dataverse activities, Service Bus, Functions, API Management, Key Vault, Application Insights

@@ -16,8 +16,7 @@ Level: Basic
 
 **Simple Answer:** Automated flows start from an event, such as the Dataverse trigger "When a row is added, modified or deleted". Instant flows start from a person: a button, a Power App, or the Dataverse "When a row is selected" trigger on a model-driven record. Scheduled flows run on a recurrence. Desktop flows (RPA) automate legacy screens, and classic workflows are legacy: new automation goes to cloud flows.
 
-**Roman Urdu mein:** *Automated flow event par chalta hai, instant flow user ke button se, aur scheduled flow time par. Purane classic workflows ki jagah ab cloud flows banaye jate hain.*
-
+**In simple words:** An automated flow runs on an event, an instant flow runs from a user's button, and a scheduled flow runs on a timer. Cloud flows now replace the old classic workflows.
 **Practical Implementation:** All production flows live in solutions with connection references, owned by a service account or service principal, never by a personal user.
 
 **Real-World Scenario:** Lead created: automated flow notifies the manager on Teams. "Send quote for signature": instant flow from the record. 7 a.m. daily: scheduled flow finds overdue tasks and sends reminders.
@@ -38,8 +37,7 @@ Level: Intermediate
 
 **Simple Answer:** Narrow the trigger: change type, scope, "Select columns" so it fires only for relevant columns, "Filter rows" with OData, and trigger conditions for anything else. Choose "Run as" (flow owner, row owner or modifying user) deliberately. For actions, use List rows with $select, $filter or FetchXML, and use "Perform a changeset request" when several writes must succeed or fail together.
 
-**Roman Urdu mein:** *Trigger ko jitna ho sake narrow karein: select columns, filter rows aur trigger conditions. Is se API calls bachti hain aur faltu runs nahi hote. Kai writes ek saath chahiye hon to changeset request.*
-
+**In simple words:** Make the trigger as narrow as possible: select columns, filter rows and trigger conditions. This saves API calls and avoids unnecessary runs. If you need several writes together, use a changeset request.
 **Code Example (Expression):**
 
 ```
@@ -67,8 +65,7 @@ Level: Intermediate
 
 **Simple Answer:** The Approvals connector's "Start and wait for an approval" supports everyone-must-approve, first-to-respond and custom responses, answered from email, Teams or the approvals center. Multi-level approval is sequential actions with conditions; parallel approvals use parallel branches. A flow run cannot last more than 30 days, so long approvals need reminders, escalation and a restart path.
 
-**Roman Urdu mein:** *Approval connector se approvals bante hain; multi-level ke liye aik ke baad doosra approval. Har step ke baad record par status update karein taa ke business dekh sake approval kahan ruka hai.*
-
+**In simple words:** The Approvals connector creates approvals; for multi-level approval, one approval follows another. Update the status on the record after each step so the business can see where an approval is stuck.
 **Practical Implementation:** I write status to the record ("Pending Manager", "Pending Director", "Approved"), store the approver in a lookup, and send the outcome to the requester.
 
 **Real-World Scenario:** Discounts up to 10 % need the manager, above that the director after the manager; finance and legal approve contracts in parallel.
@@ -89,8 +86,7 @@ Level: Intermediate
 
 **Simple Answer:** Put main actions in a "Try" scope; a "Catch" scope runs after Try has failed or timed out; a "Finally" scope runs after both for cleanup. In Catch, result('Try') returns the failed action's error, and workflow() builds a link to the run. End Catch with Terminate (Failed), otherwise the run shows Succeeded and nobody notices.
 
-**Roman Urdu mein:** *Try scope mein asal kaam, Catch scope tab chalta hai jab Try fail ho, aur Finally hamesha. Catch ke akhir mein Terminate Failed lagana zaroori hai warna run Succeeded dikhata hai.*
-
+**In simple words:** The Try scope does the real work, the Catch scope runs when Try fails, and Finally always runs. Add a Terminate (Failed) action at the end of Catch, otherwise the run shows as Succeeded.
 **Code Example (Expression):**
 
 ```
@@ -118,8 +114,7 @@ Level: Intermediate
 
 **Simple Answer:** A child flow is a reusable flow called with "Run a Child Flow". It uses a manual trigger with inputs and returns outputs with "Respond to a PowerApp or flow". Both flows must be in a solution, and the child's connections must be fixed ("use this connection"), not "provided by run-only user".
 
-**Roman Urdu mein:** *Child flow dobara use hone wala flow hai, jaise "error log likho" ya "approver dhoondo". Is se logic aik jagah rehta hai aur parent flows chhote rehte hain.*
-
+**In simple words:** A child flow is a reusable flow, such as "write an error log" or "find the approver". It keeps logic in one place and keeps parent flows small.
 **Practical Implementation:** I keep a small library of child flows: error logging, approver lookup, Teams notification, and document generation, each with clear input and output contracts.
 
 **Real-World Scenario:** Eleven flows each had their own error logging; one child flow replaced them, and a change to the log format became a single edit.
@@ -140,8 +135,7 @@ Level: Intermediate
 
 **Simple Answer:** List rows returns 5,000 rows by default; turning on pagination with a threshold returns more, up to the license limit. "Apply to each" can run iterations in parallel with concurrency control (degree up to 50) when order doesn't matter. Concurrency on the trigger limits how many runs execute at once, which protects downstream systems.
 
-**Roman Urdu mein:** *Zyada rows ke liye pagination on karte hain. Loop tez karne ke liye concurrency on karte hain jab order zaroori na ho; trigger concurrency downstream systems ko overload se bachati hai.*
-
+**In simple words:** Turn on pagination for many rows. To speed up a loop, turn on concurrency when order doesn't matter; trigger concurrency protects downstream systems from overload.
 **Practical Implementation:** Inside parallel loops I never use "Set variable" (race conditions); I use Compose or append-to-array. For ordered processing, I keep concurrency at 1.
 
 **Real-World Scenario:** A nightly flow updated 3,000 records one by one in four hours; concurrency 20 cut it to 15 minutes, within API limits.
@@ -162,8 +156,7 @@ Level: Intermediate
 
 **Simple Answer:** Each action has a retry policy: default exponential, fixed interval, or none. Throttling (429) and transient 5xx responses are retried; 4xx validation errors should not be. I combine retry policies with Try-Catch scopes, idempotent design (upsert by alternate key) and an error log, so a retried action never creates duplicates.
 
-**Roman Urdu mein:** *Har action ki retry policy hoti hai. Temporary errors par retry theek hai, lekin galat data par retry bekar hai. Upsert use karein taa ke retry duplicate na banaye.*
-
+**In simple words:** Every action has a retry policy. Retrying temporary errors is fine, but retrying bad data is pointless. Use upsert so a retry doesn't create duplicates.
 **Practical Implementation:** For external APIs I set an explicit exponential policy (count and interval), add a timeout, and send failures to a queue table for later replay.
 
 **Real-World Scenario:** An ERP occasionally returned 503 at night; a retry policy with exponential backoff turned 40 failed runs a week into zero.
@@ -196,8 +189,7 @@ Level: Advanced
 
 **Simple Answer:** When a REST API has no standard connector and several flows or apps need it. I create it from an OpenAPI file, a Postman collection or from scratch; set authentication (API key, Basic, OAuth 2.0); define actions with request and response schemas; test each action; optionally add custom C# code for small transformations. It goes into a solution and must be classified in data policies.
 
-**Roman Urdu mein:** *Jab kisi system ka REST API ho lekin connector na ho, to custom connector banate hain. Authentication, actions aur schemas define karke test karte hain, phir solution mein dal kar deploy karte hain.*
-
+**In simple words:** When a system has a REST API but no connector, we build a custom connector: define authentication, actions and schemas, test it, then add it to a solution and deploy.
 **Code Example (JSON):**
 
 ```json
@@ -229,8 +221,7 @@ Level: Advanced
 
 **Simple Answer:** The premium HTTP action calls any REST API, but secrets in its headers are visible in run history unless secure inputs and outputs are turned on. "HTTP with Microsoft Entra ID" handles Entra authentication, and the Dataverse connector's "Invoke an HTTP request" calls the Dataverse Web API for operations the standard actions don't cover.
 
-**Roman Urdu mein:** *HTTP action se koi bhi API call ho sakti hai, lekin secrets run history mein na dikhen is liye secure inputs/outputs on karein aur secrets Key Vault ya environment variable mein rakhein.*
-
+**In simple words:** The HTTP action can call any API, but turn on secure inputs and outputs so secrets don't show in run history, and keep secrets in Key Vault or an environment variable.
 **Code Example (JSON):**
 
 ```json
@@ -260,8 +251,7 @@ Level: Advanced
 
 **Simple Answer:** Narrow triggers, avoid loops with Filter array and Select, use OData filters and $select, use FetchXML for aggregates, run loops in parallel where safe, call child flows for reuse, and use batch or changeset requests. For heavy volume, move processing to Azure Functions or Data Factory, because flows have request limits and are built for business processes, not bulk data.
 
-**Roman Urdu mein:** *Flow tez karne ke liye trigger narrow karein, loops kam karein, server par filter karein aur parallel processing karein. Bohat zyada data ho to Azure Function behtar hai.*
-
+**In simple words:** To make a flow faster: narrow the trigger, reduce loops, filter on the server and process in parallel. For very large data, an Azure Function is better.
 **Code Example (Expression):**
 
 ```

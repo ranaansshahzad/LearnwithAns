@@ -16,8 +16,7 @@ Level: Basic
 
 **Simple Answer:** A plugin is a C# class that implements IPlugin and runs on the Dataverse server when a message like Create, Update, Delete or Assign happens. It runs whatever the source of the change: form, Excel import, integration or API. Because synchronous plugins run inside the database transaction, they are the right tool for rules that must never be broken.
 
-**Roman Urdu mein:** *Plugin aik server-side C# code hai jo record create, update ya delete hone par chalta hai. Data form se aaye ya API se, plugin har haal mein chalega. Is liye data integrity wali rules plugin mein, UI wali cheezein JavaScript mein, aur background process Power Automate mein.*
-
+**In simple words:** A plugin is server-side C# code that runs when a record is created, updated or deleted. Whether the data comes from a form or the API, the plugin always runs. That's why data-integrity rules belong in plugins, UI behavior in JavaScript, and background processes in Power Automate.
 **Practical Implementation:** In projects I build plugins in a class library targeting .NET Framework 4.6.2, sign it, register the assembly and steps with the Plugin Registration Tool, and add the steps to a solution so they move through ALM. Online, every plugin runs in sandbox isolation.
 
 **Real-World Scenario:** A client needed "no opportunity above 1 million without a director lookup". JavaScript alone failed because integrations bypassed the form, so a Pre-Validation plugin enforced it for every channel.
@@ -38,8 +37,7 @@ Level: Basic
 
 **Simple Answer:** Every message passes four stages. Stage 10 Pre-Validation runs before the main operation and outside the database transaction. Stage 20 Pre-Operation runs inside the transaction before the row is written. Stage 30 is the core operation done by the platform. Stage 40 Post-Operation runs after the write, still inside the transaction for synchronous steps, and it is the only stage that allows asynchronous steps.
 
-**Roman Urdu mein:** *Pipeline ke chaar stages hain: Pre-Validation (transaction se bahar), Pre-Operation (save se pehle, transaction ke andar), Main Operation (platform khud record likhta hai) aur Post-Operation (record save ho chuka, ID mil jati hai). Async steps sirf Post-Operation mein register hote hain.*
-
+**In simple words:** The pipeline has four stages: Pre-Validation (outside the transaction), Pre-Operation (before the save, inside the transaction), Main Operation (the platform writes the record) and Post-Operation (the record is saved and has an ID). Async steps can only be registered on Post-Operation.
 ![Diagram](assets/img/qa/dd23d6608d98.png)
 
 *Figure 1: Plugin pipeline and the transaction boundary*
@@ -64,8 +62,7 @@ Level: Basic
 
 **Simple Answer:** I build a signed assembly, then use the Plugin Registration Tool (installed with pac tool prt) to register the assembly, the steps (message, table, stage, mode, filtering attributes, execution order, run-as user) and images. The steps are added to a solution for deployment. For dependencies, modern projects use plugin packages (dependent assemblies, created with pac plugin init); the old ILMerge approach is legacy and unsupported.
 
-**Roman Urdu mein:** *Registration ke liye assembly sign karte hain, Plugin Registration Tool mein assembly, steps aur images register karte hain, aur sab solution mein add karte hain. Extra DLLs chahiye hon to plugin package use karein, ILMerge purana tareeqa hai.*
-
+**In simple words:** To register, we sign the assembly, register the assembly, steps and images in the Plugin Registration Tool, and add everything to a solution. If you need extra DLLs, use a plugin package; ILMerge is the old way.
 **Code Example (Shell):**
 
 ```
@@ -93,8 +90,7 @@ Level: Intermediate
 
 **Simple Answer:** Pre-Validation is for stopping an operation early and cheaply, because nothing has entered the transaction yet; it also runs before security checks and sees child rows that cascade delete may remove later. Pre-Operation is for changing values on the record being saved. Post-Operation is for work that needs the saved record, such as creating related rows.
 
-**Roman Urdu mein:** *Rokna ho to Pre-Validation, isi record ki value badalni ho to Pre-Operation, aur related records banane hon to Post-Operation. Post-Operation mein Target change karne se kuch save nahi hota.*
-
+**In simple words:** Use Pre-Validation to block an operation, Pre-Operation to change values on the same record, and Post-Operation to create related records. Changing the Target in Post-Operation saves nothing.
 **Practical Implementation:** On Delete with cascade, I read child rows in Pre-Validation. For calculated values like total amount I set Target attributes in Pre-Operation, so no extra Update call is needed.
 
 **Code Example (C#):**
@@ -127,8 +123,7 @@ Level: Intermediate
 
 **Simple Answer:** A synchronous plugin runs immediately, the user waits, and in stages 20 and 40 it shares the transaction, so an exception rolls everything back. It has a two-minute limit. An asynchronous plugin is queued as a system job, runs shortly after outside the transaction, cannot roll back the original save, and the user does not wait.
 
-**Roman Urdu mein:** *Sync plugin foran chalta hai aur user intezar karta hai; error aaye to sab rollback. Async plugin system job ban kar baad mein chalta hai, rollback nahi kar sakta, lekin user ko wait nahi karna parta.*
-
+**In simple words:** A sync plugin runs immediately while the user waits, and if it throws an error everything rolls back. An async plugin runs later as a system job and can't roll back, but the user doesn't have to wait.
 **Practical Implementation:** I use async for heavy work and external calls, tick "Delete AsyncOperation if StatusCode = Successful" to keep the system job table small, and monitor failures in System Jobs or with alerts.
 
 **Real-World Scenario:** Creating 300 project tasks after an order was won made the save slow; moving it to an async step cut save time from 20 seconds to under one, with progress visible in a status column.
@@ -149,8 +144,7 @@ Level: Intermediate
 
 **Simple Answer:** IPluginExecutionContext describes the event: MessageName, PrimaryEntityName, Stage, Mode, Depth, InputParameters (Target), OutputParameters (id after Create), PreEntityImages, PostEntityImages, SharedVariables, UserId and InitiatingUserId. From IServiceProvider I also get IOrganizationServiceFactory and ITracingService.
 
-**Roman Urdu mein:** *Execution context plugin ko batata hai ke kya hua: kaunsa message, kaunsi table, kaunsa stage, Target record, images aur user. Target Create/Update par Entity hota hai aur Delete par EntityReference.*
-
+**In simple words:** The execution context tells the plugin what happened: which message, which table, which stage, the Target record, images and the user. On Create/Update the Target is an Entity; on Delete it is an EntityReference.
 **Code Example (C#):**
 
 ```csharp
@@ -190,8 +184,7 @@ Level: Intermediate
 
 **Simple Answer:** Depth counts nested calls: a user save is 1, a plugin update that triggers another plugin is 2, and so on. Past the limit (8 by default) Dataverse stops the chain as an infinite loop. Filtering attributes make an Update step fire only when listed columns change, which is the first and best loop protection.
 
-**Roman Urdu mein:** *Depth batata hai ke chain kitni gehri hai. 8 se upar platform loop samajh kar rok deta hai. Filtering attributes se Update step sirf zaroori columns change hone par chalta hai, is se loops aur faltu executions dono kam hote hain.*
-
+**In simple words:** Depth shows how deep the chain is. Above 8, the platform treats it as a loop and stops it. Filtering attributes make an Update step run only when the relevant columns change, which reduces both loops and unnecessary executions.
 **Practical Implementation:** I avoid blanket "if (Depth &gt; 1) return;", because it also skips legitimate calls from integrations. Instead: filtering attributes, compare old and new values before updating, and a SharedVariables flag when two plugins update each other.
 
 **Real-World Scenario:** Two plugins (Account updates Contacts, Contact updates Account) kept firing each other. Filtering attributes plus a value comparison stopped the loop without breaking the integration that also created contacts.
@@ -212,8 +205,7 @@ Level: Intermediate
 
 **Simple Answer:** Images are snapshots registered on a step. A Pre-Image holds values before the operation and a Post-Image after it. On Update, Target only contains changed columns, so I read unchanged columns or old values from the image instead of calling Retrieve. There is no Pre-Image on Create, no Post-Image on Delete, and Post-Images exist only in Post-Operation.
 
-**Roman Urdu mein:** *Update par Target mein sirf badle hue columns hotay hain. Purani value ya baaqi columns chahiye hon to Pre-Image use karte hain, is se extra Retrieve call bachti hai.*
-
+**In simple words:** On Update, the Target contains only the changed columns. If you need old values or other columns, use a Pre-Image, which saves an extra Retrieve call.
 **Code Example (C#):**
 
 ```csharp
@@ -244,8 +236,7 @@ Level: Intermediate
 
 **Simple Answer:** Both are strings set on the step and passed to the plugin constructor. Unsecure configuration travels with the solution and is visible to anyone who can read step registrations. Secure configuration is visible only to System Administrators and does not travel with solutions, so it is set per environment.
 
-**Roman Urdu mein:** *Unsecure config solution ke saath move hoti hai aur sab dekh sakte hain; secure config sirf admin dekh sakta hai aur har environment mein alag set hoti hai. Aaj kal secrets ke liye environment variables (Key Vault secret) behtar hain.*
-
+**In simple words:** Unsecure configuration moves with the solution and anyone can see it; secure configuration is visible only to admins and is set separately in each environment. Today, environment variables (Key Vault secrets) are better for secrets.
 **Practical Implementation:** Modern approach: environment variables for settings and Azure Key Vault-backed secret environment variables for credentials, read in the plugin by querying environment variable values, so nothing is hard-coded and no registration is edited after deployment.
 
 **Code Example (C#):**
@@ -278,8 +269,7 @@ Level: Intermediate
 
 **Simple Answer:** Wrap logic in try/catch, catch FaultException of OrganizationServiceFault for Dataverse errors, trace details, and throw InvalidPluginExecutionException with a business-friendly message. That exception shows the message to the user and, in synchronous steps, rolls back the transaction. Never swallow exceptions silently.
 
-**Roman Urdu mein:** *Error aaye to tracing mein detail likho aur user ko InvalidPluginExecutionException ke zariye saaf message do. Error chhupana sab se bura hai kyun ke data adha process ho jata hai.*
-
+**In simple words:** When an error happens, write the details to tracing and give the user a clear message through InvalidPluginExecutionException. Hiding errors is the worst option, because the data ends up half processed.
 **Code Example (C#):**
 
 ```csharp
@@ -335,8 +325,7 @@ Level: Advanced
 
 **Simple Answer:** SharedVariables is a property bag that passes data between plugins in the same pipeline, for example a value calculated in Pre-Operation and reused in Post-Operation. When a plugin performs an operation that triggers another pipeline, the new execution is a child: its ParentContext points to the caller. Values set in Pre-Validation are read later from context.ParentContext.SharedVariables.
 
-**Roman Urdu mein:** *SharedVariables se aik plugin doosre plugin ko data pass karta hai. Agar plugin ke andar se doosra operation trigger ho to wo child execution hota hai, aur ParentContext se parent ki information milti hai.*
-
+**In simple words:** SharedVariables let one plugin pass data to another plugin. If a plugin triggers another operation, that runs as a child execution, and ParentContext gives you the parent's information.
 **Practical Implementation:** I also read the "tag" optional parameter: a caller can pass a tag on an SDK or Web API request and it appears in SharedVariables, so plugins can skip user-only logic for integration traffic.
 
 **Code Example (C#):**
@@ -368,8 +357,7 @@ Level: Advanced
 
 **Simple Answer:** Synchronous steps in Pre-Operation and Post-Operation run in the same database transaction as the main operation, so any exception rolls back all data changes, including records my plugin created. Pre-Validation of the initial operation and all asynchronous steps run outside it. External calls (HTTP, email providers) are never rolled back, so they need compensation logic.
 
-**Roman Urdu mein:** *Sync plugin ka sara kaam aik transaction mein hota hai; exception aaye to sab wapas ho jata hai. Lekin external API call rollback nahi hoti, is liye usay async ya compensate karna parta hai.*
-
+**In simple words:** All the work of a sync plugin happens in one transaction; if an exception is thrown, everything is undone. But an external API call can't be rolled back, so it has to be made async or compensated.
 **Practical Implementation:** For "all or nothing" across several records inside a plugin, I rely on the pipeline transaction, not ExecuteTransactionRequest (batch requests are discouraged inside plugins). From external code, ExecuteTransactionRequest or a Web API $batch change set gives atomic multi-record writes.
 
 **Real-World Scenario:** A plugin created an invoice and then called a payment API; when a later step failed, the invoice rolled back but the payment did not. We moved the payment call to an async step after commit, with a status column and retry.
@@ -390,8 +378,7 @@ Level: Advanced
 
 **Simple Answer:** By default the step runs as the calling user (context.UserId). The step's "Run in user's context" can force a specific user, and in code factory.CreateOrganizationService(null) runs as SYSTEM, while a specific GUID impersonates that user. InitiatingUserId always keeps the real person. External code impersonates with CallerId on ServiceClient.
 
-**Roman Urdu mein:** *Plugin by default usi user ke naam par chalta hai jis ne action kiya. Zarurat ho to SYSTEM ya kisi aur user ke naam par service bana sakte hain, lekin audit ke liye InitiatingUserId hamesha asli user batata hai.*
-
+**In simple words:** By default, a plugin runs as the user who performed the action. If needed, you can create a service as SYSTEM or as another user, but for auditing InitiatingUserId always shows the real user.
 **Code Example (C#):**
 
 ```csharp
@@ -419,8 +406,7 @@ Level: Advanced
 
 **Simple Answer:** Performance: right message and table, filtering attributes, no ColumnSet(true), images instead of Retrieve, minimal writes, heavy work async or in Azure, short HTTP timeouts, and no ExecuteMultiple inside plugins. Stateless: the platform caches one plugin instance and may run it on many threads at once, so any per-request data in class fields can leak between users.
 
-**Roman Urdu mein:** *Plugin tez banane ke liye kam queries, sirf zaroori columns, aur heavy kaam async mein. Plugin class mein request ka data field mein store na karein, warna aik user ka data doosre user ke execution mein ja sakta hai.*
-
+**In simple words:** To make a plugin fast: fewer queries, only the columns you need, and heavy work in async. Never store request data in fields of the plugin class, otherwise one user's data can leak into another user's execution.
 **Code Example (C#):**
 
 ```csharp
@@ -459,8 +445,7 @@ Level: Advanced
 
 Target is an EntityReference and "RelatedEntities" is an EntityReferenceCollection. Example: when a Contact is linked to a Training Course through a custom N:N, I update the course's enrolment count.
 
-**Roman Urdu mein:** *N:N par Create nahi, Associate message chalta hai, is liye relationship ka naam check karna zaroori hai.*
-
+**In simple words:** For N:N relationships the Associate message runs, not Create, so you must check the relationship name.
 **Code Example (csharp):**
 
 ```
@@ -520,8 +505,7 @@ Level: Scenario
 
 **Simple Answer:** A rollup column is not real-time, so I use a plugin registered in Post-Operation on opportunity Create, Update (filtered to estimated value, status and the account lookup), Delete, and Win/Lose. A Pre-Image gives the old account so a moved opportunity updates both accounts. I recalculate with a FetchXML aggregate instead of adding or subtracting, which stays correct when two users save at the same time.
 
-**Roman Urdu mein:** *Rollup real-time nahi hota, is liye plugin har event par account ka total dobara calculate karta hai. Plus/minus ke bajaye poora sum dobara nikalte hain taa ke concurrency mein bhi total sahi rahe.*
-
+**In simple words:** A rollup isn't real time, so the plugin recalculates the account total on every event. We recompute the whole sum instead of adding or subtracting, so the total stays correct even with concurrent changes.
 **Code Example (FetchXML):**
 
 ```xml

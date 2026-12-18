@@ -16,8 +16,7 @@ Level: Basic
 
 **Simple Answer:** HMRC (HM Revenue & Customs) is the UK tax authority. Its Developer Hub publishes REST APIs, for example Making Tax Digital VAT, Self Assessment and agent services. Accounting firms and businesses integrate so CRM shows clients' VAT obligations and deadlines and can submit approved returns.
 
-**Roman Urdu mein:** *HMRC UK ka tax department hai. Accounting firms CRM ko HMRC se jor kar clients ki VAT deadlines CRM mein dekhti hain aur approved returns submit karti hain.*
-
+**In simple words:** HMRC is the UK's tax authority. Accounting firms connect their CRM to HMRC so they can see clients' VAT deadlines in the CRM and submit approved returns.
 **Practical Implementation:** The CRM stores each client's VAT registration number (VRN) on the account and a VAT Obligation table holds periods and due dates.
 
 **Real-World Scenario:** A firm with 1,200 VAT clients replaced a spreadsheet of deadlines with CRM tasks created automatically 14 days before each due date.
@@ -38,8 +37,7 @@ Level: Intermediate
 
 **Simple Answer:** Open endpoints need no auth. Application-restricted endpoints use OAuth 2.0 client credentials. User-restricted endpoints use the authorization code grant: the taxpayer or agent signs in with HMRC sign-in details, passes 2-step verification and grants scopes. The access token lasts 4 hours; the single-use refresh token works until authority expires after 18 months.
 
-**Roman Urdu mein:** *Sensitive data ke liye user khud HMRC mein sign in karke app ko ijazat deta hai. Token 4 ghante chalta hai, refresh token aik dafa use hota hai, aur 18 mahine baad dobara authorization chahiye.*
-
+**In simple words:** For sensitive data, the user signs in to HMRC and grants the app permission. The access token lasts 4 hours, a refresh token can be used only once, and after 18 months the user must authorize again.
 **Practical Implementation:** For an agent (accounting firm), one agent authorization covers access to its clients' data. A "Connect to HMRC" page hosted in Azure runs the OAuth journey with an HTTPS redirect URI registered with HMRC.
 
 **Real-World Scenario:** Tokens failed every morning because two Functions refreshed the same token in parallel; a lock around refresh fixed it, since refreshing invalidates the previous access token.
@@ -60,8 +58,7 @@ Level: Intermediate
 
 **Simple Answer:** They are separate applications with separate credentials: sandbox base URL test-api.service.hmrc.gov.uk, production api.service.hmrc.gov.uk. The sandbox uses test users and test data created with test support APIs, and many APIs let you simulate scenarios. Production credentials require HMRC approval, so plan time for it.
 
-**Roman Urdu mein:** *Sandbox mein test users aur test data hota hai, production mein asli taxpayers. Production credentials ke liye HMRC ki approval chahiye, is liye project plan mein waqt rakhein.*
-
+**In simple words:** The sandbox has test users and test data; production has real taxpayers. Production credentials need HMRC's approval, so leave time for it in the project plan.
 **Practical Implementation:** Dev and UAT CRM environments point to the sandbox through environment variables; only Production points to the live API, with credentials in a separate Key Vault.
 
 **Real-World Scenario:** A UAT environment accidentally pointed at production credentials after a copy; separate Key Vaults per environment and a post-copy checklist prevented a repeat.
@@ -82,8 +79,7 @@ Level: Intermediate
 
 **Simple Answer:** A scheduled Function (or a "Refresh from HMRC" button through a Custom API) gets a valid token and calls the obligations endpoint for the VRN and date range, with the Accept header selecting the API version. Results are upserted into a VAT Obligation table using an alternate key of VRN plus period key, then a flow creates reminder tasks.
 
-**Roman Urdu mein:** *Function HMRC se VAT obligations laata hai aur VRN aur period key ki alternate key se upsert karta hai, taa ke dobara chalne par duplicate na bane.*
-
+**In simple words:** The function fetches VAT obligations from HMRC and upserts them using an alternate key on VRN and period key, so running it again doesn't create duplicates.
 **Code Example (HTTP):**
 
 ```http
@@ -113,8 +109,7 @@ Level: Intermediate
 
 Dataverse holds donations and Gift Aid declarations. A scheduled Function selects eligible donations, builds and validates the XML, adds the IRmark and submits it with the charity's gateway credentials from Key Vault. A claim record tracks the result, and each donation is marked as claimed so it can't be claimed twice.
 
-**Roman Urdu mein:** *Gift Aid ka rasta XML channel hai; CRM donations se claim banata hai aur har donation ko "claimed" mark karta hai.*
-
+**In simple words:** Gift Aid uses the XML channel; the CRM builds the claim from donations and marks each donation as "claimed".
 **Best Practices:** The software vendor registers with HMRC's software developer support team for a vendor ID and test credentials. The technical pack I checked dates from 2018, so I'd confirm the current process with HMRC first. \[Verify\]
 
 **Follow-up Questions:**
@@ -127,8 +122,7 @@ Level: Advanced
 
 **Simple Answer:** HMRC's standard limit is 3 requests per second per application; exceeding it returns 429 MESSAGE\_THROTTLED\_OUT, and HMRC recommends pausing before retrying. All HMRC traffic goes through one queue with a rate-limited consumer. Fraud prevention headers (user, device and connection data) are mandatory for the VAT API. Secrets and tokens live in Key Vault, TLS 1.2+ is required, and an optional IP allow list works with static outbound IPs.
 
-**Roman Urdu mein:** *HMRC sirf 3 requests per second allow karta hai, is liye aik queue aur rate limiter lagate hain. VAT API ke liye fraud prevention headers lazmi hain, aur secrets Key Vault mein.*
-
+**In simple words:** HMRC allows only 3 requests per second, so we add a queue and a rate limiter. Fraud prevention headers are mandatory for the VAT API, and secrets live in Key Vault.
 **Practical Implementation:** Transient 503 and 504 errors retry with backoff; 400 and 403 INVALID\_SCOPE go to the dead-letter queue with an alert. For submissions, a timeout is not a failure: check HMRC's status before retrying so a return is never submitted twice.
 
 **Real-World Scenario:** A month-end batch of 1,200 clients hit 429 errors constantly; a token-bucket limiter at 2.5 requests per second finished the run without a single throttle.
@@ -149,8 +143,7 @@ Level: Scenario
 
 **Simple Answer:** The agent connects once through a "Connect to HMRC" page; tokens go to Key Vault. A nightly timer queues one message per client; a rate-limited consumer fetches obligations and upserts records; a flow creates tasks 14 days before due dates. VAT returns are prepared in CRM, approved through an approval flow, and a Custom API queues a submission that a Function sends with fraud prevention headers, storing the receipt on the record.
 
-**Roman Urdu mein:** *Agent aik dafa connect karta hai, raat ko obligations aati hain, tasks khud bante hain, aur approved VAT return Function ke zariye submit hota hai jiska receipt CRM mein save hota hai.*
-
+**In simple words:** The agent connects once, obligations arrive overnight, tasks are created automatically, and the approved VAT return is submitted through a Function, with the receipt saved in the CRM.
 **Architecture Breakdown:**
 
 - **Components:** Dataverse, Azure web app for OAuth, Service Bus, Functions, Key Vault, Application Insights

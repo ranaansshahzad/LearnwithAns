@@ -16,8 +16,7 @@ Level: Basic
 
 **Simple Answer:** Model-driven apps are data-first: built on Dataverse tables, forms, views, dashboards and business process flows, with a generated responsive UI, built-in security and relationships. Canvas apps are design-first: pixel control, Power Fx logic and hundreds of connectors, ideal for task-focused or mobile apps. Custom pages and embedded canvas apps combine both.
 
-**Roman Urdu mein:** *Model-driven app data aur process heavy kaam ke liye (jaise CRM), canvas app design aur mobile tasks ke liye. Dono ko custom pages se mila bhi sakte hain.*
-
+**In simple words:** Model-driven apps are for data- and process-heavy work (like CRM); canvas apps are for design-focused and mobile tasks. You can also combine them with custom pages.
 **Practical Implementation:** CRM processes go into model-driven apps; a site inspection with camera and GPS goes into a canvas app that writes to Dataverse; a guided wizard inside CRM is a custom page.
 
 **Real-World Scenario:** Field engineers found the full CRM form too heavy on phones; a three-screen canvas app for visit logging tripled adoption.
@@ -38,8 +37,7 @@ Level: Basic
 
 **Simple Answer:** Main forms hold tabs, sections, subgrids, quick view forms and components; quick create forms speed up data entry; views define columns, filters and sorting; dashboards combine charts and lists. The app designer selects tables, forms, views and the site map, and form order plus security-role assignment decide which form a user sees.
 
-**Roman Urdu mein:** *Form, view aur dashboard app ki buniyad hain. App designer mein decide karte hain ke app mein kaunsi tables, forms aur views hon, aur security role se kaunsa form kaun dekhe.*
-
+**In simple words:** Forms, views and dashboards are the foundation of the app. In the app designer you choose which tables, forms and views the app includes, and security roles decide who sees which form.
 **Practical Implementation:** I create role-based forms only when layouts truly differ; otherwise one form with sections shown by role or by data keeps maintenance low.
 
 **Real-World Scenario:** Five versions of the account form confused users and doubled testing; we merged them into one form with conditional sections.
@@ -143,8 +141,7 @@ Level: Intermediate
 
 **Simple Answer:** Power Fx is the Excel-like low-code language used in canvas apps, custom pages, commands, formula columns and Copilot Studio. Delegation means the data source does the filtering; if a function or operator isn't delegable, the app only processes the first 500 rows locally (up to 2,000 by setting) and gives wrong results silently.
 
-**Roman Urdu mein:** *Power Fx Excel jaisi formula language hai. Delegation ka matlab hai filter server par chale; agar delegable na ho to app sirf pehle 500 rows dekhti hai aur result galat ho sakta hai.*
-
+**In simple words:** Power Fx is an Excel-like formula language. Delegation means the filter runs on the server; if a query isn't delegable, the app only looks at the first 500 rows and the result can be wrong.
 **Code Example (Power Fx):**
 
 ```text
@@ -172,8 +169,7 @@ Level: Intermediate
 
 **Simple Answer:** A business process flow guides users through stages and steps, can span up to five tables and 30 stages, supports branching, and can trigger flows on stage entry or exit. Each process is its own table, and each instance stores the active stage and traversed path. In JavaScript, formContext.data.process reads and moves stages.
 
-**Roman Urdu mein:** *BPF user ko stages mein guide karta hai, jaise Qualify, Develop, Propose, Close. Code se stage move karni ho to traversed path ko bhi update karna zaroori hai.*
-
+**In simple words:** A business process flow guides the user through stages such as Qualify, Develop, Propose and Close. If you move the stage from code, you must also update the traversed path.
 **Code Example (JavaScript):**
 
 ```javascript
@@ -202,8 +198,7 @@ Level: Intermediate
 
 **Simple Answer:** Roles grant table privileges (create, read, write, delete, append, append to, assign, share) at user, business unit, parent-child business unit or organization level. Model-driven apps are shared through roles, and forms can be assigned per role. Canvas app sharing does not grant data access; users still need Dataverse roles.
 
-**Roman Urdu mein:** *Security role table par privileges deti hai aur app bhi roles se share hoti hai. Canvas app share karna data access nahi deta; user ko Dataverse role bhi chahiye.*
-
+**In simple words:** A security role grants privileges on tables, and apps are also shared through roles. Sharing a canvas app doesn't give data access; the user also needs a Dataverse role.
 **Practical Implementation:** I copy the closest standard role, remove what's not needed, and name custom roles by job function. A role matrix document maps job functions to roles.
 
 **Real-World Scenario:** A canvas app showed empty galleries for new users; they had the app but no role on the custom tables.
@@ -345,8 +340,7 @@ Level: Advanced
 
 **Simple Answer:** Custom pages are canvas-style pages inside model-driven apps, opened as a full page, center dialog or side pane, ideal for wizards and focused tasks. Modern commands use Power Fx for visibility and actions, or JavaScript. Xrm.Navigation.navigateTo opens a custom page and passes parameters.
 
-**Roman Urdu mein:** *Custom page model-driven app ke andar canvas page hota hai, jaise wizard ya dialog. Modern command bar mein Power Fx se button ki visibility aur action likhte hain.*
-
+**In simple words:** A custom page is a canvas page inside a model-driven app, such as a wizard or a dialog. In the modern command bar, Power Fx sets a button's visibility and action.
 **Code Example (JavaScript):**
 
 ```javascript
@@ -393,8 +387,7 @@ Level: Scenario
 
 **Simple Answer:** A Visit table related to Account, with outcome, notes and an image column. If reps need full CRM, I use the model-driven app with a mobile offline profile that limits data to their own accounts. If they need a fast "log a visit" task, a canvas app with offline support is better.
 
-**Roman Urdu mein:** *Visit table banate hain. Poora CRM chahiye to model-driven offline profile, sirf visit log karna ho to canvas app. Offline data kam rakhein warna sync slow ho jata hai.*
-
+**In simple words:** We create a Visit table. If the user needs the full CRM, use a model-driven offline profile; if they only need to log visits, use a canvas app. Keep offline data small, otherwise sync becomes slow.
 **Practical Implementation:** Offline profile filters: my accounts, my open opportunities, visits from the last 30 days; photos stored in an image column or SharePoint; conflict handling tested before go-live.
 
 **Real-World Scenario:** A pharma sales team in low-signal areas logged visits offline; sync on Wi-Fi uploaded 400 visits a day without conflicts.

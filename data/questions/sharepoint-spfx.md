@@ -16,8 +16,7 @@ Level: Basic
 
 **Simple Answer:** Server-based SharePoint integration stores files in SharePoint and shows them on the record's Documents tab. Document management is enabled per table; SharePoint Site and Document Location records link CRM records to folders. By default each table gets a library and each record a folder named with the record name and ID, with an option to build folders around Account or Contact.
 
-**Roman Urdu mein:** *Files SharePoint mein rehti hain aur CRM ke Documents tab par dikhti hain. Document Location record CRM record ko SharePoint folder se jorta hai.*
-
+**In simple words:** Files live in SharePoint and appear on the CRM record's Documents tab. A Document Location record links the CRM record to the SharePoint folder.
 **Practical Implementation:** Files don't use Dataverse storage, and users get versioning, co-authoring and search from SharePoint.
 
 **Real-World Scenario:** A legal firm moved 400 GB of attachments from notes to SharePoint, cutting storage costs and enabling co-authoring.
@@ -47,8 +46,7 @@ Level: Intermediate
 
 **Simple Answer:** By default the folder appears when a user first opens Documents. For automatic creation, a flow or Function creates the SharePoint folder, then creates a sharepointdocumentlocation record whose relativeurl is the folder name, parent is the library's location, and regarding is the CRM record. Without that record, Dynamics creates a second folder.
 
-**Roman Urdu mein:** *Record bante hi folder banana ho to flow pehle SharePoint folder aur phir Document Location record banata hai. Location record na bane to CRM doosra folder bana deta hai.*
-
+**In simple words:** To create the folder as soon as a record is created, a flow first creates the SharePoint folder and then the Document Location record. If the location record isn't created, the CRM creates a different folder.
 **Code Example (HTTP):**
 
 ```http
@@ -79,8 +77,7 @@ Level: Intermediate
 
 **Simple Answer:** Security is not synchronized. CRM roles decide who sees the record and Documents tab; SharePoint permissions decide who sees files. Users without SharePoint access get errors. Typical setup grants CRM users site access through a group; sensitive folders get broken inheritance managed manually, by a flow, or by a third-party permission sync tool. People can browse SharePoint directly, so SharePoint permissions are the real protection.
 
-**Roman Urdu mein:** *CRM aur SharePoint ki security alag alag hai. Files ki asal hifazat SharePoint permissions se hoti hai kyun ke log SharePoint seedha bhi khol sakte hain.*
-
+**In simple words:** CRM security and SharePoint security are separate. Files are really protected by SharePoint permissions, because people can also open SharePoint directly.
 **Practical Implementation:** For HR and legal, separate sites or libraries with their own groups are simpler than per-folder permissions.
 
 **Real-World Scenario:** A user could open HR documents directly in SharePoint though CRM hid the record; a separate HR site with its own group fixed the gap.
@@ -128,8 +125,7 @@ Level: Scenario
 
 **Simple Answer:** Architecture: server-based integration, one site per business area, libraries per table, automatic folder creation by flow, permissions through groups, and sensitive content in separate sites. Troubleshooting: all users or some? Some means SharePoint permissions or licensing; all means document management settings, site URL or integration health. Then check the record's document location for renamed or moved folders, special characters and browser cookie issues.
 
-**Roman Urdu mein:** *Pehle dekhein masla sab users ka hai ya kuch ka. Kuch ka ho to permissions, sab ka ho to settings. Phir document location ka path check karein.*
-
+**In simple words:** First check whether the problem affects all users or only some. If only some, check permissions; if everyone, check the settings. Then check the document location path.
 **Architecture Breakdown:**
 
 - **Components:** Dataverse, SharePoint sites and libraries, Power Automate for folders
