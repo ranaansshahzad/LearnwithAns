@@ -182,18 +182,19 @@
     }
   }
 
-  /* ---------- home page: one tile per roadmap ---------- */
+  /* ---------- home page: one tile per roadmap, built like the topic cards ---------- */
   const tiles = document.getElementById("cert-track-tiles");
   if (tiles) {
-    tiles.innerHTML = TRACKS.map((t) => {
-      const path = (t.stops || []).map((s) => (s.certs || []).filter((c) => c.type !== "learn").map((c) => c.code).join(" / ")).filter(Boolean);
-      const goal = ((t.goal && t.goal.certs) || []).map((c) => c.code).join(" / ");
-      return '<article class="card card-link track-tile reveal">' +
-        '<div class="tt-top">' + L.iconTile(t, "", "span") + '<span class="tt-count">' + (t.stops || []).length + " stages</span></div>" +
+    tiles.innerHTML = TRACKS.map((t, i) => {
+      const first = (t.stops || []).map((s) => (s.certs || []).filter((c) => c.type !== "learn").map((c) => c.code)[0]).filter(Boolean)[0];
+      const goal = ((t.goal && t.goal.certs) || []).map((c) => c.code)[0];
+      return '<article class="card card-link topic-card track-tile reveal">' +
+        '<div class="tc-top">' + L.iconTile(t, "🏅") + '<span class="tc-num">' + String(i + 1).padStart(2, "0") + "</span></div>" +
         "<h3>" + esc(t.title) + "</h3><p>" + esc(t.tagline || "") + "</p>" +
-        '<div class="tt-path">' + path.map((p) => '<span class="tt-code">' + esc(p) + "</span>").join('<span class="tt-arrow" aria-hidden="true">→</span>') +
+        '<div class="tt-path">' + (first ? '<span class="tt-code">' + esc(first) + "</span>" : "") +
         (goal ? '<span class="tt-arrow" aria-hidden="true">→</span><span class="tt-code tt-goal">🏁 ' + esc(goal) + "</span>" : "") + "</div>" +
-        '<a class="tc-go stretched" href="certifications.html#' + esc(t.id) + '" aria-label="Open the ' + esc(t.title) + ' roadmap">Open roadmap →</a>' +
+        '<div class="tc-foot"><span class="tc-count">' + (t.stops || []).length + " stages</span>" +
+        '<a class="tc-go stretched" href="certifications.html#' + esc(t.id) + '" aria-label="Open the ' + esc(t.title) + ' certification roadmap">Open →</a></div>' +
         "</article>";
     }).join("");
     L.reveal(tiles);
