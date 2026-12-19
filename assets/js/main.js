@@ -196,14 +196,34 @@
   }
 
   /* ---------- Certification logos ---------- */
-  var MS_LOGO = '<span class="issuer-mark" aria-hidden="true">MS</span>';
-  var G_LOGO = '<span class="issuer-mark im-g" aria-hidden="true">G</span>';
+  var MS_LOGO = '<img class="issuer-logo" src="assets/img/logos/microsoft.png" alt="Microsoft" loading="lazy" width="28" height="28">';
+  var G_LOGO = '<img class="issuer-logo" src="assets/img/logos/google.png" alt="Google" loading="lazy" width="28" height="28">';
   function logoHtml(logo) {
     var l = String(logo || "");
     if (l === "microsoft") return MS_LOGO;
     if (l === "google") return G_LOGO;
-    if (/\.(png|jpe?g|svg|webp|gif)$/i.test(l)) return '<img src="' + esc(l) + '" alt="" loading="lazy" width="28" height="28"' + (/badge|pl-900/i.test(l) ? ' class="real-badge"' : "") + ">";
+    if (/\.(png|jpe?g|svg|webp|gif)$/i.test(l)) return '<img src="' + esc(l) + '" alt="" loading="lazy" width="28" height="28"' + (/badges\/|pl-900/i.test(l) ? ' class="real-badge"' : /img\/logos\//.test(l) ? ' class="org-logo"' : "") + ">";
     return '<span aria-hidden="true">' + esc(l || "🏅") + "</span>";
+  }
+
+  /* ---------- Brand logos ---------- */
+  /* An icon tile with the item's logo when it has one, otherwise its emoji */
+  function iconTile(item, fallback, tag) {
+    tag = tag || "div";
+    var logo = item && item.logo;
+    return "<" + tag + ' class="icon-tile' + (logo ? " has-logo" : "") + '" aria-hidden="true">' +
+      (logo ? '<img src="' + esc(logo) + '" alt="" loading="lazy" decoding="async">' : esc((item && item.icon) || fallback || "")) +
+      "</" + tag + ">";
+  }
+  /* A small logo (or the emoji) for chips, pills and headings */
+  function iconMark(item) {
+    if (item && item.logo) return '<img class="mark-logo" src="' + esc(item.logo) + '" alt="" loading="lazy" decoding="async">';
+    return esc((item && item.icon) || "");
+  }
+  /* The logo of a company from data/profile.js (companyLogos) */
+  function companyLogo(name) {
+    var map = (window.LWA_PROFILE && window.LWA_PROFILE.companyLogos) || {};
+    return map[name] || "";
   }
 
   var GROUP_LABELS = { applied: "Applied Skills", microsoft: "Microsoft", other: "Other" };
@@ -226,7 +246,7 @@
   function topicCard(t, index, count) {
     var countLabel = typeof count === "number" ? (count ? plural(count, "question") : "Coming soon") : "Loading…";
     return '<article class="card card-link topic-card reveal">' +
-      '<div class="tc-top"><div class="icon-tile" aria-hidden="true">' + esc(t.icon || "💡") + '</div><span class="tc-num">' + String(index + 1).padStart(2, "0") + "</span></div>" +
+      '<div class="tc-top">' + iconTile(t, "💡") + '<span class="tc-num">' + String(index + 1).padStart(2, "0") + "</span></div>" +
       "<h3>" + esc(t.title) + "</h3><p>" + esc(t.description) + "</p>" +
       '<div class="tc-foot"><span class="tc-count" data-count-for="' + esc(t.id) + '">' + countLabel + "</span>" +
       '<a class="tc-go stretched" href="interview-questions.html?topic=' + encodeURIComponent(t.id) + '" aria-label="Open ' + esc(t.title) + ' questions">Open →</a></div>' +
@@ -252,6 +272,7 @@
     esc: esc, md: md, inline: inline, renderMarkdown: renderMarkdown, highlight: highlight, param: param, plural: plural,
     dateValue: dateValue, LEVELS: LEVELS, parseQuestions: parseQuestions, loadQuestions: loadQuestions,
     logoHtml: logoHtml, certCard: certCard, topicCard: topicCard, sortedCerts: sortedCerts,
+    iconTile: iconTile, iconMark: iconMark, companyLogo: companyLogo,
     GROUP_LABELS: GROUP_LABELS, reveal: reveal
   });
 

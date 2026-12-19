@@ -6,19 +6,19 @@
   const P = window.LWA_PROFILE || {};
   const PROJECTS = P.projects || [];
   const CATS = [
-    { id: "ai", title: "AI & automation", icon: "🤖" },
-    { id: "dynamics-365", title: "Dynamics 365", icon: "🧭" },
-    { id: "power-apps", title: "Power Apps & Power Platform", icon: "📱" },
+    { id: "ai", title: "AI & automation", icon: "🤖", logo: "assets/img/logos/copilot.png" },
+    { id: "dynamics-365", title: "Dynamics 365", icon: "🧭", logo: "assets/img/logos/dynamics-365.png" },
+    { id: "power-apps", title: "Power Apps & Power Platform", icon: "📱", logo: "assets/img/logos/power-apps.png" },
     { id: "integration", title: "Integrations", icon: "🔗" },
-    { id: "sharepoint", title: "SharePoint & SPFx", icon: "📁" },
-    { id: "reporting", title: "Reporting & BI", icon: "📊" }
+    { id: "sharepoint", title: "SharePoint & SPFx", icon: "📁", logo: "assets/img/logos/sharepoint.png" },
+    { id: "reporting", title: "Reporting & BI", icon: "📊", logo: "assets/img/logos/power-bi.png" }
   ];
   const caseUrl = (p) => "implementation.html?id=" + encodeURIComponent(p.id);
   const techTags = (p) => `<div class="tags">${(p.tech || []).map((t) => `<span class="tag-s">${esc(t)}</span>`).join("")}</div>`;
 
   function implCard(p) {
     return `<article class="card project-card${p.caseStudy ? " card-link has-case" : ""} reveal">
-      <div class="p-top"><span class="p-platform">${esc(p.platform)}</span><span class="p-company">${esc(p.company)}</span></div>
+      <div class="p-top"><span class="p-platform">${esc(p.platform)}</span><span class="p-company">${L.iconMark({ logo: L.companyLogo(p.company) })}${esc(p.company)}</span></div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.description)}</p>
       ${techTags(p)}
@@ -67,7 +67,7 @@
       chips.innerHTML = [{ id: "all", title: "All", icon: "" }].concat(CATS).filter((c) => c.id === "all" || counts[c.id]).map((c) => {
         const n = c.id === "all" ? PROJECTS.length : counts[c.id];
         const on = filter === c.id;
-        return `<button type="button" class="chip${on ? " active" : ""}" data-filter="${esc(c.id)}" aria-pressed="${on}">${c.icon ? `<span aria-hidden="true">${esc(c.icon)}</span>` : ""}${esc(c.title)} <span class="count">${n}</span></button>`;
+        return `<button type="button" class="chip${on ? " active" : ""}" data-filter="${esc(c.id)}" aria-pressed="${on}">${c.icon || c.logo ? `<span aria-hidden="true">${L.iconMark(c)}</span>` : ""}${esc(c.title)} <span class="count">${n}</span></button>`;
       }).join("");
       const shown = PROJECTS.filter((p) => filter === "all" || (p.categories || []).includes(filter));
       grid.innerHTML = shown.map(implCard).join("");
@@ -99,7 +99,7 @@
   view.innerHTML = `
     <section class="detail-hero case-hero">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="implementations.html">Implementations</a><span>/</span><span>${esc(p.title)}</span></nav>
-      <div class="pill-row">${cats.map((c) => `<span class="pill">${esc(c.icon)} ${esc(c.title)}</span>`).join("")}<span class="pill">📍 ${esc(p.platform)}</span><span class="pill">🏢 ${esc(p.company)}</span></div>
+      <div class="pill-row">${cats.map((c) => `<span class="pill">${L.iconMark(c)} ${esc(c.title)}</span>`).join("")}<span class="pill">📍 ${esc(p.platform)}</span><span class="pill">${L.iconMark({ logo: L.companyLogo(p.company), icon: "🏢" })} ${esc(p.company)}</span></div>
       <h1>${esc(p.title)}</h1>
       ${p.client ? `<p class="case-client">Client: <b>${esc(p.client)}</b></p>` : ""}
       <p class="lead">${esc(p.description)}</p>

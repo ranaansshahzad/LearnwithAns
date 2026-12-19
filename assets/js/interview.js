@@ -71,7 +71,7 @@
       `<button type="button" class="chip" data-topic="">← All topics</button>` +
       siblings.map((s) => {
         const on = s.id === t.id;
-        return `<button type="button" class="chip${on ? " active" : ""}" data-topic="${esc(s.id)}" aria-pressed="${on}"><span aria-hidden="true">${esc(s.icon)}</span>${esc(s.short || s.title)} <span class="count">${s.questions.length}</span></button>`;
+        return `<button type="button" class="chip${on ? " active" : ""}" data-topic="${esc(s.id)}" aria-pressed="${on}"><span aria-hidden="true">${L.iconMark(s)}</span>${esc(s.short || s.title)} <span class="count">${s.questions.length}</span></button>`;
       }).join("");
   }
 
@@ -149,7 +149,7 @@
 
     view.innerHTML = `
       <div class="topic-head reveal">
-        <div class="icon-tile" aria-hidden="true">${esc(t.icon)}</div>
+        ${L.iconTile(t)}
         <div class="th-main">
           <a class="back" href="interview-questions.html" data-goto="">← All topics</a>
           ${part ? `<span class="th-part">${esc(part.title)}</span>` : ""}

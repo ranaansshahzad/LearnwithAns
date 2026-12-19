@@ -9,7 +9,7 @@
   const typeClass = (t) => String(t || "").toLowerCase().replace(/[^a-z]+/g, "-");
   const meta = (a, withDate) => {
     const c = catOf(a);
-    return `<div class="ac-meta"><span class="ac-cat"><span aria-hidden="true">${esc(c.icon)}</span> ${esc(c.title)}</span>` +
+    return `<div class="ac-meta"><span class="ac-cat"><span aria-hidden="true">${L.iconMark(c)}</span> ${esc(c.title)}</span>` +
       (a.type ? `<span class="ac-type ${typeClass(a.type)}">${esc(a.type)}</span>` : "") +
       (withDate && a.date ? `<span class="ac-date">📅 ${esc(a.date)}</span>` : "") + "</div>";
   };
@@ -50,7 +50,7 @@
       chips.innerHTML = [{ id: "all", title: "All articles", icon: "" }].concat(CATS).map((c) => {
         const n = c.id === "all" ? ARTICLES.length : (counts[c.id] || 0);
         const on = filter === c.id;
-        return `<button type="button" class="chip${on ? " active" : ""}" data-filter="${esc(c.id)}" aria-pressed="${on}">${c.icon ? `<span aria-hidden="true">${esc(c.icon)}</span>` : ""}${esc(c.title)} <span class="count">${n}</span></button>`;
+        return `<button type="button" class="chip${on ? " active" : ""}" data-filter="${esc(c.id)}" aria-pressed="${on}">${c.icon || c.logo ? `<span aria-hidden="true">${L.iconMark(c)}</span>` : ""}${esc(c.title)} <span class="count">${n}</span></button>`;
       }).join("");
       const shown = ARTICLES.filter((a) => filter === "all" || a.category === filter);
       const cat = CATS.find((c) => c.id === filter);

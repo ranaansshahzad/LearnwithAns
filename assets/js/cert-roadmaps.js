@@ -9,12 +9,25 @@
 
   const examUrl = (c) => c.url || "https://learn.microsoft.com/en-us/credentials/certifications/exams/" + String(c.code).toLowerCase() + "/";
 
-  /* An original badge: a hexagon in the level's colour with the exam code */
+  /* Official Microsoft Certified badges: Microsoft's own badge for the level,
+     or the certification's own badge where Microsoft publishes one */
+  const B = "assets/img/badges/";
+  const LEVEL_BADGES = {
+    fundamentals: B + "microsoft-certified-fundamentals.png",
+    associate: B + "microsoft-certified-associate.png",
+    expert: B + "microsoft-certified-expert.png",
+    business: B + "ai-business-professional.png"
+  };
+  const CODE_BADGES = {
+    "PL-900": "assets/img/certs/pl-900.png",
+    "AB-900": B + "ab-900.png",
+    "AB-730": B + "ai-business-professional.png",
+    "AB-731": B + "ai-transformation-leader.png"
+  };
+  const badgeSrc = (c) => CODE_BADGES[c.code] || LEVEL_BADGES[c.level] || LEVEL_BADGES.associate;
   function badge(c) {
-    if (c.type === "learn") return '<span class="cbadge cb-learn" aria-hidden="true"><span class="cb-in"><b class="cb-ico">📘</b></span></span>';
-    const m = /^([A-Z]+)-(\d+)$/.exec(c.code || "") || [null, c.code || "", ""];
-    return '<span class="cbadge cb-' + esc(c.level || "associate") + '" aria-hidden="true"><span class="cb-in"><i>' + esc(m[1]) + "</i><b>" + esc(m[2]) + "</b></span>" +
-      (c.level === "expert" ? '<span class="cb-star">★</span>' : "") + "</span>";
+    if (c.type === "learn") return '<span class="cbadge-learn" aria-hidden="true"><img src="assets/img/logos/microsoft.png" alt="" loading="lazy" decoding="async"></span>';
+    return '<img class="cbadge-img" src="' + esc(badgeSrc(c)) + '" alt="" width="52" height="52" loading="lazy" decoding="async">';
   }
   L.certBadge = badge;
 
@@ -89,7 +102,7 @@
     return '<section class="track reveal" id="' + esc(t.id) + '" aria-labelledby="h-' + esc(t.id) + '">' +
       '<header class="track-head">' +
       '<span class="track-num">' + String(n + 1).padStart(2, "0") + "</span>" +
-      '<div class="track-title"><span class="track-ico" aria-hidden="true">' + esc(t.icon || "") + "</span>" +
+      '<div class="track-title"><span class="track-ico' + (t.logo ? " has-logo" : "") + '" aria-hidden="true">' + L.iconMark(t) + "</span>" +
       '<div><span class="eyebrow">Roadmap ' + (n + 1) + ' of ' + TRACKS.length + "</span>" +
       '<h2 id="h-' + esc(t.id) + '">' + esc(t.title) + "</h2>" +
       '<p class="track-tag">' + esc(t.tagline || "") + "</p></div></div>" +
@@ -143,11 +156,10 @@
   const root = document.getElementById("cert-roadmaps");
   if (root) {
     const nav = document.getElementById("track-nav");
-    if (nav) nav.innerHTML = TRACKS.map((t, i) => '<a class="chip" href="#' + esc(t.id) + '"><span aria-hidden="true">' + esc(t.icon) + "</span>" + esc(t.title) + ' <span class="count">' + (i + 1) + "</span></a>").join("");
+    if (nav) nav.innerHTML = TRACKS.map((t, i) => '<a class="chip" href="#' + esc(t.id) + '"><span aria-hidden="true">' + L.iconMark(t) + "</span>" + esc(t.title) + ' <span class="count">' + (i + 1) + "</span></a>").join("");
     const legend = document.getElementById("cert-legend");
     if (legend) {
-      const sample = { fundamentals: "PL-900", associate: "AB-410", expert: "AB-100", business: "AB-730" };
-      legend.innerHTML = Object.keys(sample).map((k) => '<span class="lg-item">' + badge({ code: sample[k], level: k }) + "<span><b>" + esc(LEVELS[k].label) + "</b>" + esc(LEVELS[k].stage) + "</span></span>").join("") +
+      legend.innerHTML = Object.keys(LEVEL_BADGES).map((k) => '<span class="lg-item">' + badge({ code: "", level: k }) + "<span><b>" + esc(LEVELS[k].label) + "</b>" + esc(LEVELS[k].stage) + "</span></span>").join("") +
         '<span class="lg-item lg-tags"><span class="ci-status st-new">New 2026</span><span class="ci-status st-beta">Beta</span><span class="ci-status st-renamed">New exam code</span></span>';
     }
     const checked = document.getElementById("cert-checked");
@@ -177,7 +189,7 @@
       const path = (t.stops || []).map((s) => (s.certs || []).filter((c) => c.type !== "learn").map((c) => c.code).join(" / ")).filter(Boolean);
       const goal = ((t.goal && t.goal.certs) || []).map((c) => c.code).join(" / ");
       return '<article class="card card-link track-tile reveal">' +
-        '<div class="tt-top"><span class="icon-tile" aria-hidden="true">' + esc(t.icon) + '</span><span class="tt-count">' + (t.stops || []).length + " stages</span></div>" +
+        '<div class="tt-top">' + L.iconTile(t, "", "span") + '<span class="tt-count">' + (t.stops || []).length + " stages</span></div>" +
         "<h3>" + esc(t.title) + "</h3><p>" + esc(t.tagline || "") + "</p>" +
         '<div class="tt-path">' + path.map((p) => '<span class="tt-code">' + esc(p) + "</span>").join('<span class="tt-arrow" aria-hidden="true">→</span>') +
         (goal ? '<span class="tt-arrow" aria-hidden="true">→</span><span class="tt-code tt-goal">🏁 ' + esc(goal) + "</span>" : "") + "</div>" +

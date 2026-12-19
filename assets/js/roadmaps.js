@@ -16,7 +16,7 @@
     const href = "roadmap.html?id=" + encodeURIComponent(r.id) + (first ? "&s=" + encodeURIComponent(first) : "");
     return `<article class="card roadmap-card reveal">
       <div class="rc-top">
-        <div class="icon-tile" aria-hidden="true">${esc(r.icon || "🧭")}</div>
+        ${L.iconTile(r, "🧭")}
         <div class="rc-meta"><span class="pill">${countLabel(r)}</span><span class="pill">🗣️ ${esc(r.language || "English")}</span></div>
       </div>
       <h3>${esc(r.title)}</h3>
@@ -59,7 +59,7 @@
 
   function sideHead(r) {
     return `<a class="back" href="roadmaps.html">← All roadmaps</a>
-      <div class="rm-title"><span aria-hidden="true">${esc(r.icon || "🧭")}</span>${esc(r.title)}</div>`;
+      <div class="rm-title"><span aria-hidden="true">${L.iconMark(r) || "🧭"}</span>${esc(r.title)}</div>`;
   }
 
   /* -- roadmaps made of Markdown sessions -- */
