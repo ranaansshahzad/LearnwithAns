@@ -74,7 +74,7 @@
         <span class="tag microsoft">Continuous learning</span>
         <h4>${certCount} certifications &amp; badges</h4>
         <p>Microsoft Applied Skills in Copilot Studio, model-driven apps, Power Automate, PCF and Power Platform security, plus security and agile training.</p>
-        <a class="btn btn-ghost btn-sm" href="certifications.html">See all certifications <span class="arr">→</span></a>
+        <div class="actions" style="margin-top:14px"><a class="btn btn-ghost btn-sm" href="#certifications">My certifications <span class="arr">↑</span></a><a class="btn btn-ghost btn-sm" href="certifications.html">Certification roadmaps <span class="arr">→</span></a></div>
       </article>
     </div>`;
 

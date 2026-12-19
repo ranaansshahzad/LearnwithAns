@@ -1,4 +1,4 @@
-/* Certifications list page + certification detail page (certification.html?id=...) */
+/* Ans's certifications: the list on the About page (#certifications) and the detail page (certification.html?id=...) */
 (function () {
   "use strict";
   const L = window.LWA;
@@ -37,7 +37,7 @@
       const b = e.target.closest("[data-filter]");
       if (!b) return;
       filter = b.getAttribute("data-filter");
-      history.replaceState(null, "", location.pathname + (filter === "all" ? "" : "?filter=" + filter));
+      history.replaceState(null, "", location.pathname + (filter === "all" ? "" : "?filter=" + filter) + location.hash);
       draw();
     });
     draw();
@@ -52,10 +52,10 @@
     if (!c) {
       root.innerHTML = `
         <section class="detail-hero">
-          <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="certifications.html">Certifications</a></nav>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="about.html">About</a><span>/</span><a href="about.html#certifications">Certifications</a></nav>
           <h1>Certification not found</h1>
           <p class="lead" style="margin-top:12px">This link may be out of date. Browse all certifications instead.</p>
-          <div class="actions"><a class="btn btn-primary" href="certifications.html">All certifications <span class="arr">→</span></a></div>
+          <div class="actions"><a class="btn btn-primary" href="about.html#certifications">All my certifications <span class="arr">→</span></a></div>
         </section>`;
       return;
     }
@@ -71,14 +71,14 @@
 
     root.innerHTML = `
       <section class="detail-hero">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="certifications.html">Certifications</a><span>/</span><span>${esc(c.issuer)}</span></nav>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="about.html">About</a><span>/</span><a href="about.html#certifications">Certifications</a><span>/</span><span>${esc(c.issuer)}</span></nav>
         <span class="tag ${group}">${esc(c.type || L.GROUP_LABELS[group])}</span>
         <div class="detail-title"><div class="cert-logo">${L.logoHtml(c.logo)}</div><h1>${esc(c.title)}</h1></div>
         <p class="lead">${esc(c.summary || "")}</p>
         ${(c.skills || []).length ? `<div class="pill-row" style="margin-top:20px">${c.skills.map((s) => `<span class="pill">${esc(s)}</span>`).join("")}</div>` : ""}
         <div class="actions">
           <a class="btn btn-primary" href="${esc(verifyUrl)}" target="_blank" rel="noopener">${c.credentialUrl ? "Verify credential" : "Verify on LinkedIn"} ↗</a>
-          <a class="btn btn-ghost" href="certifications.html">← All certifications</a>
+          <a class="btn btn-ghost" href="about.html#certifications">← All my certifications</a>
         </div>
         <div class="facts">
           <div class="fact"><span>Issuer</span><b>${esc(c.issuer)}</b></div>

@@ -196,13 +196,13 @@
   }
 
   /* ---------- Certification logos ---------- */
-  var MS_LOGO = '<svg viewBox="0 0 23 23" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="12" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="12" width="10" height="10" fill="#00a4ef"/><rect x="12" y="12" width="10" height="10" fill="#ffb900"/></svg>';
-  var G_LOGO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>';
+  var MS_LOGO = '<span class="issuer-mark" aria-hidden="true">MS</span>';
+  var G_LOGO = '<span class="issuer-mark im-g" aria-hidden="true">G</span>';
   function logoHtml(logo) {
     var l = String(logo || "");
     if (l === "microsoft") return MS_LOGO;
     if (l === "google") return G_LOGO;
-    if (/\.(png|jpe?g|svg|webp|gif)$/i.test(l)) return '<img src="' + esc(l) + '" alt="" loading="lazy" width="28" height="28">';
+    if (/\.(png|jpe?g|svg|webp|gif)$/i.test(l)) return '<img src="' + esc(l) + '" alt="" loading="lazy" width="28" height="28"' + (/badge|pl-900/i.test(l) ? ' class="real-badge"' : "") + ">";
     return '<span aria-hidden="true">' + esc(l || "🏅") + "</span>";
   }
 
