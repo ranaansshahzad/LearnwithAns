@@ -115,6 +115,15 @@ window.LWA_PROFILE = {
      categories: ai | dynamics-365 | power-apps | integration | sharepoint | reporting
      caseStudy: optional Markdown file in data/implementations/ for a full write-up */
   projects: [
+    { id: "copilot-sales-agent", title: "AI Sales Agent for CRM with Microsoft Copilot Studio", categories: ["ai", "dynamics-365", "power-apps"], featured: true, caseStudy: "data/implementations/copilot-sales-agent.md", flow: [
+      { icon: "💬", title: "Ask in plain English", text: "Sales users chat in Microsoft Teams or Microsoft 365 Copilot Chat" },
+      { icon: "🔐", title: "Signed in", text: "Microsoft Entra ID sign-in; searches run with each user's own CRM permissions" },
+      { icon: "🧠", title: "Orchestration", text: "Generative orchestration picks the right tool, guided by clear rules" },
+      { icon: "🔎", title: "Search Dataverse", text: "Customers, products and quotes from live CRM data" },
+      { icon: "📈", title: "Price history", text: "FetchXML joins quote lines, quotes and products by customer and grade" },
+      { icon: "🧬", title: "Clone Quote", text: "An agent flow copies the quote and its active lines after the user confirms" },
+      { icon: "✅", title: "Answer with links", text: "Tables with links to the CRM records, and friendly messages on errors" }
+    ], client: "Lion Elastomers (US synthetic rubber manufacturer)", company: "Tech Implement", platform: "USA · AI sales agent", description: "A Copilot Studio agent that lets sales users work with live CRM data in plain English from Microsoft Teams and Microsoft 365 Copilot Chat: find customers by part of the name, search products, look up quotes, see price history by customer and grade, and clone a quote after confirming.", tech: ["Microsoft Copilot Studio", "Generative orchestration", "Dataverse", "Power Automate (agent flows)", "FetchXML", "Power Apps (Model-Driven)", "Microsoft Entra ID", "Microsoft Teams", "Microsoft 365 Copilot"] },
     { id: "teams-meeting-automation", title: "AI-Powered Teams Meeting Automation for Dynamics 365 CRM", categories: ["ai", "dynamics-365", "integration"], featured: true, caseStudy: "data/implementations/teams-meeting-automation.md", flow: [
       { icon: "📅", title: "Schedule", text: "A custom JavaScript dialog on the Contact books the Teams meeting through Microsoft Graph" },
       { icon: "🎙️", title: "Meet in Teams", text: "The customer meeting takes place and its transcript is created" },

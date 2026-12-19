@@ -238,7 +238,7 @@ window.LWA_CERTS = [
     issuer: "Microsoft",
     type: "Microsoft Certification",
     group: "microsoft",
-    logo: "microsoft",
+    logo: "assets/img/certs/pl-900.png",
     issued: "May 2023",
     status: "Earned",
     credentialId: "I777-6320",
