@@ -13,8 +13,8 @@ Plain HTML, CSS and JavaScript. No framework and no build step, so GitHub Pages 
 ```
 index.html                    Home
 interview-questions.html      Interview Q&A (search, topics grouped in tracks, levels)
-roadmaps.html                 All learning roadmaps
-roadmap.html                  Roadmap reader (opened as roadmap.html?id=...)
+roadmaps.html                 Interactive learning roadmaps (roadmaps.html?path=<id>&stage=<n>&topic=<id>)
+roadmap.html                  Old address: forwards to roadmaps.html
 articles.html                 Articles: new features, changes and retirements
 article.html                  One article (opened as article.html?id=...)
 implementations.html          All implementations (projects), with filters
@@ -25,12 +25,12 @@ about.html                    Profile, experience, projects, skills, certificati
 404.html                      "Page not found" page
 assets/css/style.css          Design for the whole site (colours, fonts, layout)
 assets/js/                    Site JavaScript (vendor/marked.umd.js turns Markdown into HTML)
-assets/img/                   Photo, icons, link-preview image, answer diagrams (qa/), roadmap images (roadmap/) and article images (articles/)
-assets/docs/                  PDF roadmap
+assets/img/                   Photo, icons, link-preview image, answer diagrams (qa/) and article images (articles/)
+assets/img/logos/             Original logos: Microsoft products, companies, schools, LinkedIn, GitHub
+assets/img/badges/            Official Microsoft Certified and Applied Skills badges used on the roadmaps
 data/topics.js                Interview tracks (LWA_PARTS) and topics (LWA_TOPICS)
 data/questions/*.md           Questions for each topic (one Markdown file per topic)
-data/roadmaps.js              List of roadmaps, their sessions and PDF sections
-data/roadmaps/<id>/*.md       One Markdown file per roadmap session
+data/learning-paths.js        The learning roadmaps: paths, stages, topics, "Where do I start?" routes
 data/articles.js              List of articles and article categories
 data/articles/*.md            One Markdown file per article
 data/profile.js               About page and Implementations content (experience, projects, skills, contact)
@@ -97,14 +97,23 @@ Level: Intermediate
 
 The About page shows the first six projects and links to the Implementations page for the rest.
 
-## Add a roadmap session
+## Update the learning roadmaps
 
-1. Create a new `.md` file in `data/roadmaps/copilot-agentic-ai/`, for example `28-session-28.md` (the first line is `# Session 28: Title`).
-2. In `data/roadmaps.js`, add a line to that roadmap's `sessions` list:
-   `{ id: "session-28", n: 28, short: "Short title", title: "Session 28: Full title", file: "data/roadmaps/copilot-agentic-ai/28-session-28.md" },`
-3. Put images in `assets/img/roadmap/`.
+Open `data/learning-paths.js`.
 
-New PDF roadmap: upload the PDF to `assets/docs/`, then copy the `type: "pdf"` block in `data/roadmaps.js` and change the values.
+- `LWA_LP_PATHS`: every path (Power Platform, Dynamics 365 CRM, Copilot, Azure, the Dynamics 365 apps and the Power Platform modules). A path has `stages`; a stage has `topics`.
+- A topic looks like this:
+
+```js
+{ id: "pp-licensing", t: "Licensing basics", a: "licensing", d: "One-line summary.",
+  learn: ["What to learn", "..."], pre: ["pp-overview"], next: ["pp-environments"],
+  lab: "A hands-on task.", tools: ["Tool"], cert: "PL-900", qa: "power-apps" }
+```
+
+- `a` is one of the lifecycle areas in `LWA_LP_AREAS` (licensing, setup, config, customize, develop, integrate, security, testing, deploy, operate, functional, data, ai).
+- `pre` and `next` are topic ids from any path; `qa` is an interview topic id from `data/topics.js`; `cert` is an exam code.
+- `LWA_LP_GROUPS` sets the six cards at the top; `LWA_LP_ROUTES` sets the "Where do I start?" options.
+- Topic ids must be unique. Visitors' progress is saved in their own browser.
 
 ## Update the certification roadmaps
 
@@ -115,7 +124,7 @@ To add an exam to a stage, copy a line like this into that stage's `certs` list:
 { code: "AB-410", name: "Intelligent Applications Builder Associate", level: "associate", status: "new", note: "Replaced PL-200." },
 ```
 
-- `level`: `fundamentals`, `associate`, `expert` or `business` (this sets the badge colour)
+- `level`: `fundamentals`, `associate`, `expert` or `business` (this picks the official Microsoft Certified badge for that level)
 - `status` (optional): `new`, `beta` or `renamed`
 - `earned: true` adds the green "Earned by Ans" tag
 - The exam code links to its Microsoft Learn page automatically.
@@ -134,11 +143,21 @@ In `relatedTopics`, write topic ids from `data/topics.js`.
 `data/profile.js` holds your experience, projects, skills, education and contact details. Whatever you change there shows on the About and Implementations pages.
 The Home page hero and the "Meet your trainer" text are in `index.html`.
 
+## Logos and badges
+
+Logos are square PNG files in `assets/img/logos/` (badges in `assets/img/badges/`). To show one, add a `logo` path next to the `icon`:
+
+- experience and education in `data/profile.js` (`logo: "assets/img/logos/uet.png"`), and `companyLogos` for project cards
+- skill groups (`expertise`) in `data/profile.js`, topics in `data/topics.js`, tracks in `data/cert-roadmaps.js`
+- your certifications in `data/certifications.js`: `logo: "microsoft"`, `"google"` or an image path
+
+Without a `logo`, the emoji in `icon` is shown. A certification that Microsoft gives its own badge (like PL-900) is set in `CODE_BADGES` in `assets/js/cert-roadmaps.js`.
+
 ---
 
 ## Local preview
 
-Questions, roadmaps, articles and case studies load from Markdown files, so they won't show if you open `index.html` by double-clicking it.
+Questions, articles and case studies load from Markdown files, so they won't show if you open `index.html` by double-clicking it.
 Use the **Live Server** extension in VS Code, or run this command in the site folder:
 
 ```

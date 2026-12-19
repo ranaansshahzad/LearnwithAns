@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Learning Roadmaps | Learn with Ans</title>
-  <meta name="description" content="Step-by-step learning roadmaps for Microsoft Copilot, Copilot Studio, AI Builder, Microsoft Foundry and agentic AI, with Dynamics 365 examples.">
+  <title>Learning Roadmaps: Power Platform, Dynamics 365, Copilot & Azure | Learn with Ans</title>
+  <meta name="description" content="Interactive learning roadmaps for Power Platform, Dynamics 365 CRM and its apps, Copilot and AI agents, and Azure: where to start, what to learn at each stage, prerequisites and next steps, from licensing to production.">
   <meta name="author" content="Rana Ans Shahzad">
   <meta name="theme-color" content="#7b5cff">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Learn with Ans">
-  <meta property="og:title" content="Learning Roadmaps | Learn with Ans">
-  <meta property="og:description" content="Step-by-step learning roadmaps for Microsoft Copilot, Copilot Studio, AI Builder, Microsoft Foundry and agentic AI, with Dynamics 365 examples.">
+  <meta property="og:title" content="Learning Roadmaps: Power Platform, Dynamics 365, Copilot & Azure | Learn with Ans">
+  <meta property="og:description" content="Interactive learning roadmaps for Power Platform, Dynamics 365 CRM and its apps, Copilot and AI agents, and Azure: where to start, what to learn at each stage, prerequisites and next steps, from licensing to production.">
   <meta property="og:url" content="https://ranaansshahzad.github.io/LearnwithAns/roadmaps.html">
   <meta property="og:image" content="https://ranaansshahzad.github.io/LearnwithAns/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -47,27 +47,66 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="container">
-        <span class="kicker"><span class="dot"></span>Learning roadmaps</span>
-        <h1>From CRM developer to <span class="grad">AI agent developer</span></h1>
-        <p class="lead">Session-by-session guides for Microsoft Copilot, Copilot Studio, AI Builder, Microsoft Foundry and agentic AI, with Dynamics 365 examples, projects, licensing and interview preparation.</p>
+    <section class="page-hero lp-hero">
+      <div class="container lp-hero-grid">
+        <div class="lp-hero-copy">
+          <span class="kicker"><span class="dot"></span>Learning roadmaps</span>
+          <h1>Learn Microsoft business apps, <span class="grad">step by step</span></h1>
+          <p class="lead">Interactive roadmaps for Power Platform, Dynamics 365, Copilot and Azure. See where to start, what to learn at each stage, what comes before and after, from licensing and setup to testing, deployment and production.</p>
+          <div class="lp-stats" id="lp-stats"></div>
+        </div>
+        <div class="lp-stack" aria-hidden="true">
+          <div class="lp-stack-scene">
+            <span class="lp-plate p6"><b>Production</b></span>
+            <span class="lp-plate p5"><b>Test &amp; deploy</b></span>
+            <span class="lp-plate p4"><b>Security</b></span>
+            <span class="lp-plate p3"><b>Integrate</b></span>
+            <span class="lp-plate p2"><b>Build &amp; customise</b></span>
+            <span class="lp-plate p1"><b>Licensing &amp; setup</b></span>
+          </div>
+        </div>
       </div>
     </section>
 
     <div class="container">
-      <div class="roadmap-grid" id="roadmap-list"></div>
+      <section class="lp-start reveal" aria-labelledby="lp-start-h">
+        <div class="lp-start-head">
+          <span class="lp-start-ico" aria-hidden="true">🧭</span>
+          <div><h2 id="lp-start-h">Where do I start?</h2><p>Pick what describes you best.</p></div>
+        </div>
+        <div class="lp-roles" id="lp-roles"></div>
+        <div class="lp-route" id="lp-route" aria-live="polite"></div>
+      </section>
+
+      <section class="lp-pick" aria-labelledby="lp-pick-h">
+        <div class="section-head lp-pick-head">
+          <span class="eyebrow">Choose a roadmap</span>
+          <h2 id="lp-pick-h">Six roadmaps, <span class="grad">one clear path</span></h2>
+          <p>Each roadmap goes from beginner to expert. The Dynamics 365 apps and Power Platform modules have their own paths inside.</p>
+        </div>
+        <div class="lp-cards" id="lp-cards"></div>
+      </section>
+
+      <section class="lp-view" id="lp-view" aria-label="Selected roadmap"></section>
+      <p class="lp-note">Progress is saved in this browser only. Product names and licensing checked in December 2026; Microsoft changes them often, so confirm details on Microsoft Learn.</p>
 
       <section class="cta-band reveal">
         <div>
-          <h2>Preparing for an AI or Copilot role?</h2>
-          <p>Pair the roadmaps with the Copilot, Copilot Studio &amp; AI interview questions.</p>
+          <h2>Practise while you learn</h2>
+          <p>Every roadmap topic links to matching interview questions and certification exams.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="interview-questions.html?topic=copilot-studio-ai">Copilot &amp; AI questions <span class="arr">→</span></a>
-          <a class="btn btn-ghost" href="certifications.html">Certifications</a>
+          <a class="btn btn-primary" href="interview-questions.html">Interview questions <span class="arr">→</span></a>
+          <a class="btn btn-ghost" href="certifications.html">Certification roadmaps</a>
         </div>
       </section>
+    </div>
+
+    <div class="lp-drawer-wrap" id="lp-drawer" hidden>
+      <div class="lp-scrim" data-close></div>
+      <div class="lp-drawer" role="dialog" aria-modal="true" aria-labelledby="lp-d-title">
+        <div id="lp-drawer-body"></div>
+      </div>
     </div>
   </main>
 
@@ -112,8 +151,8 @@
     </div>
   </footer>
 
-  <script src="data/roadmaps.js"></script>
+  <script src="data/learning-paths.js"></script>
   <script src="assets/js/main.js"></script>
-  <script src="assets/js/roadmaps.js"></script>
+  <script src="assets/js/learning-paths.js"></script>
 </body>
 </html>
