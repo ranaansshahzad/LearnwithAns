@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Certifications | Learn with Ans</title>
-  <meta name="description" content="Microsoft Applied Skills, Power Platform Fundamentals (PL-900) and security training earned by Rana Ans Shahzad, with notes on what each one covers.">
+  <title>Microsoft Certification Roadmaps | Learn with Ans</title>
+  <meta name="description" content="Step-by-step Microsoft certification roadmaps from beginner to expert for Power Platform, Dynamics 365 CE, Copilot and AI agents, Azure, Business Central and Finance & Operations, updated for the 2026 exam changes.">
   <meta name="author" content="Rana Ans Shahzad">
   <meta name="theme-color" content="#7b5cff">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Learn with Ans">
-  <meta property="og:title" content="Certifications | Learn with Ans">
-  <meta property="og:description" content="Microsoft Applied Skills, Power Platform Fundamentals (PL-900) and security training earned by Rana Ans Shahzad, with notes on what each one covers.">
+  <meta property="og:title" content="Microsoft Certification Roadmaps | Learn with Ans">
+  <meta property="og:description" content="Step-by-step Microsoft certification roadmaps from beginner to expert for Power Platform, Dynamics 365 CE, Copilot and AI agents, Azure, Business Central and Finance & Operations, updated for the 2026 exam changes.">
   <meta property="og:url" content="https://ranaansshahzad.github.io/LearnwithAns/certifications.html">
   <meta property="og:image" content="https://ranaansshahzad.github.io/LearnwithAns/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -49,24 +49,41 @@
   <main id="main">
     <section class="page-hero">
       <div class="container">
-        <span class="kicker"><span class="dot"></span>Licenses &amp; certifications</span>
-        <h1>Certifications &amp; <span class="grad">badges</span></h1>
-        <p class="lead">Microsoft Applied Skills, Power Platform credentials and security training, with notes on what each one covers and which interview topics to practise next.</p>
-        <div class="hero-meta" id="cert-meta"></div>
+        <span class="kicker"><span class="dot"></span>Certification roadmaps</span>
+        <h1>Microsoft certification <span class="grad">roadmaps</span></h1>
+        <p class="lead">Six step-by-step roads from your first exam to expert level: Power Platform, Dynamics 365 CE, Copilot &amp; AI agents, Azure, Business Central and Finance &amp; Operations. Updated for the 2026 exam changes.</p>
+        <div class="cert-features">
+          <div class="cf-item"><span aria-hidden="true">🗺️</span>Step-by-step learning path</div>
+          <div class="cf-item"><span aria-hidden="true">🧩</span>Skills you need</div>
+          <div class="cf-item"><span aria-hidden="true">📈</span>Growth opportunities</div>
+          <div class="cf-item"><span aria-hidden="true">🎯</span>Architect your future</div>
+        </div>
       </div>
     </section>
 
     <div class="container">
-      <div class="chips" id="cert-chips" role="toolbar" aria-label="Filter certifications"></div>
-      <div class="flex-grid" id="cert-grid"></div>
+      <nav class="chips track-nav" id="track-nav" aria-label="Jump to a roadmap"></nav>
+      <div class="cert-legend" id="cert-legend" aria-label="Badge levels"></div>
+      <p class="cert-checked">Exam codes and retirement dates checked on Microsoft Learn in <span id="cert-checked">December 2026</span>. Microsoft updates exams often, so check the exam page before you book.</p>
+
+      <div id="cert-roadmaps"></div>
+
+      <div class="cert-band reveal" aria-label="How to keep growing">
+        <div class="cb-item"><span aria-hidden="true">📖</span><div><b>Learn</b><small>Continuously</small></div></div>
+        <div class="cb-item"><span aria-hidden="true">🛠️</span><div><b>Practice</b><small>Build real solutions</small></div></div>
+        <div class="cb-item"><span aria-hidden="true">🤝</span><div><b>Collaborate</b><small>Work with experts</small></div></div>
+        <div class="cb-item"><span aria-hidden="true">🚀</span><div><b>Grow</b><small>Make an impact</small></div></div>
+      </div>
+      <p class="cert-sources">Sources: <a href="https://learn.microsoft.com/en-us/credentials/" target="_blank" rel="noopener">Microsoft Learn credentials</a> and <a href="https://learn.microsoft.com/en-us/credentials/retired-certification-exams" target="_blank" rel="noopener">exam retirements</a>. The badges here are a guide to each level, not official Microsoft badges.</p>
 
       <section class="cta-band reveal">
         <div>
-          <h2>Verify my credentials</h2>
-          <p>Every certification is listed on my LinkedIn profile with its issue date and credential details.</p>
+          <h2>Prepare with real interview questions</h2>
+          <p>Every roadmap stage has matching interview topics. Practise them, and see the certifications Ans has earned so far.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="https://www.linkedin.com/in/ranaansshahzad/details/certifications/" target="_blank" rel="noopener">Verify on LinkedIn ↗</a>
+          <a class="btn btn-primary" href="interview-questions.html">Interview questions <span class="arr">→</span></a>
+          <a class="btn btn-ghost" href="about.html#certifications">Ans's certifications</a>
         </div>
       </section>
     </div>
@@ -85,7 +102,7 @@
           <li><a href="roadmaps.html">Learning roadmaps</a></li>
           <li><a href="articles.html">Articles &amp; updates</a></li>
           <li><a href="implementations.html">Implementations</a></li>
-          <li><a href="certifications.html">Certifications</a></li>
+          <li><a href="certifications.html">Certification roadmaps</a></li>
           <li><a href="about.html">About Ans</a></li>
         </ul>
       </div>
@@ -113,9 +130,8 @@
     </div>
   </footer>
 
-  <script src="data/topics.js"></script>
-  <script src="data/certifications.js"></script>
+  <script src="data/cert-roadmaps.js"></script>
   <script src="assets/js/main.js"></script>
-  <script src="assets/js/certifications.js"></script>
+  <script src="assets/js/cert-roadmaps.js"></script>
 </body>
 </html>

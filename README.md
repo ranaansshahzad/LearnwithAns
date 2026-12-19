@@ -19,9 +19,9 @@ articles.html                 Articles: new features, changes and retirements
 article.html                  One article (opened as article.html?id=...)
 implementations.html          All implementations (projects), with filters
 implementation.html           One case study (opened as implementation.html?id=...)
-certifications.html           All certifications
-certification.html            One certification (opened as certification.html?id=...)
-about.html                    Profile, experience, projects, skills, education, contact
+certifications.html           Microsoft certification roadmaps (six road-style tracks)
+certification.html            One of Ans's certifications (opened as certification.html?id=...)
+about.html                    Profile, experience, projects, skills, certifications, education, contact
 404.html                      "Page not found" page
 assets/css/style.css          Design for the whole site (colours, fonts, layout)
 assets/js/                    Site JavaScript (vendor/marked.umd.js turns Markdown into HTML)
@@ -35,7 +35,8 @@ data/articles.js              List of articles and article categories
 data/articles/*.md            One Markdown file per article
 data/profile.js               About page and Implementations content (experience, projects, skills, contact)
 data/implementations/*.md     One Markdown file per case study
-data/certifications.js        Certifications and badges
+data/certifications.js        Ans's own certifications and badges (shown on the About page)
+data/cert-roadmaps.js         The Microsoft certification roadmaps (tracks, stages, exams, retirements)
 .nojekyll                     Keep this file: GitHub Pages then serves the .md files as they are
 ```
 
@@ -105,8 +106,25 @@ The About page shows the first six projects and links to the Implementations pag
 
 New PDF roadmap: upload the PDF to `assets/docs/`, then copy the `type: "pdf"` block in `data/roadmaps.js` and change the values.
 
-## Add a certification
+## Update the certification roadmaps
 
+Open `data/cert-roadmaps.js`. Each track has `stops` (the stages along the road), a `goal` (the destination) and `retired` (recently retired exams).
+To add an exam to a stage, copy a line like this into that stage's `certs` list:
+
+```js
+{ code: "AB-410", name: "Intelligent Applications Builder Associate", level: "associate", status: "new", note: "Replaced PL-200." },
+```
+
+- `level`: `fundamentals`, `associate`, `expert` or `business` (this sets the badge colour)
+- `status` (optional): `new`, `beta` or `renamed`
+- `earned: true` adds the green "Earned by Ans" tag
+- The exam code links to its Microsoft Learn page automatically.
+
+Change `window.LWA_CERT_CHECKED` at the top when you re-check the dates on Microsoft Learn. The road is drawn automatically, on desktop and mobile.
+
+## Add one of your certifications
+
+Your own certifications show on the About page (and each has a details page).
 Open `data/certifications.js`, copy a `{ ... },` block, paste it into the list and change the values.
 The certification with the newest date moves to the top by itself. An example of an "In progress" certification is at the top of the file.
 In `relatedTopics`, write topic ids from `data/topics.js`.
@@ -131,7 +149,7 @@ Then open http://localhost:8000 in your browser.
 
 ## GitHub Pages setting
 
-Settings → Pages → Source: **Deploy from a branch** → Branch: `main`, folder `/ (root)` → Save.
+Settings → Pages → Source: **Deploy from a branch** → Branch: `master`, folder `/ (root)` → Save.
 
 ## If you rename the repository
 
