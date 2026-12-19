@@ -33,6 +33,7 @@ window.LWA_CERT_TRACKS = [
     id: "power-platform",
     title: "Power Platform",
     icon: "⚡",
+    logo: "assets/img/logos/power-platform.png",
     tagline: "Low-code apps, automation, data and agents",
     summary: "From your first app to architecting AI-first business solutions. In 2026 the AB-series exams replaced PL-200 and the PL-600 architect exam.",
     stops: [
@@ -83,6 +84,7 @@ window.LWA_CERT_TRACKS = [
     id: "dynamics-365-ce",
     title: "Dynamics 365 CE (CRM)",
     icon: "🧭",
+    logo: "assets/img/logos/dynamics-365.png",
     tagline: "Sales, Customer Service and Contact Center",
     summary: "The customer engagement path for CRM consultants and developers. The CRM fundamentals exam (MB-910) is gone, so the journey now starts with Power Platform.",
     stops: [
@@ -134,6 +136,7 @@ window.LWA_CERT_TRACKS = [
     id: "copilot",
     title: "Copilot & AI agents",
     icon: "🤖",
+    logo: "assets/img/logos/copilot.png",
     tagline: "Microsoft 365 Copilot, Copilot Studio and agents",
     summary: "From using Copilot every day to building, running and architecting AI agents. Every certification on this road is new in 2026.",
     stops: [
@@ -186,6 +189,7 @@ window.LWA_CERT_TRACKS = [
     id: "azure",
     title: "Azure",
     icon: "☁️",
+    logo: "assets/img/logos/azure.png",
     tagline: "Cloud, AI, data and security",
     summary: "The Azure road changed a lot in 2026: AZ-204, AI-102, AZ-500 and DP-100 were replaced by new AI-focused exams.",
     stops: [
@@ -244,6 +248,7 @@ window.LWA_CERT_TRACKS = [
     id: "business-central",
     title: "Business Central",
     icon: "📊",
+    logo: "assets/img/logos/business-central.png",
     tagline: "ERP for small and medium businesses",
     summary: "Two associate certifications: functional and developer. There is no fundamentals exam any more, because MB-920 retired on December 31, 2025.",
     stops: [
@@ -291,6 +296,7 @@ window.LWA_CERT_TRACKS = [
     id: "finance-operations",
     title: "Finance & Operations",
     icon: "🏭",
+    logo: "assets/img/logos/dynamics-365.png",
     tagline: "Finance, supply chain and X++ development",
     summary: "Functional and developer certifications for Dynamics 365 Finance and Supply Chain Management. The F&O architect (MB-700) and supply chain expert (MB-335) exams retired on June 30, 2026.",
     stops: [

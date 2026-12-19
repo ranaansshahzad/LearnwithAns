@@ -21,7 +21,7 @@ window.LWA_TOPICS = [
   {
     id: "dynamics-365-ce", part: "core", short: "Dynamics 365",
     title: "Dynamics 365 CE Fundamentals",
-    icon: "🧭", featured: true,
+    icon: "🧭", logo: "assets/img/logos/dynamics-365.png", featured: true,
     description: "Core CRM concepts, CE vs F&O, activities, workflows vs flows and real troubleshooting scenarios."
   },
   {
@@ -33,49 +33,49 @@ window.LWA_TOPICS = [
   {
     id: "javascript", part: "core", short: "JavaScript",
     title: "JavaScript & Client API",
-    icon: "⚡", featured: true,
+    icon: "⚡", logo: "assets/img/logos/javascript.png", featured: true,
     description: "Form events, formContext, Web API calls, async OnLoad/OnSave, lookups, command bar and dialogs."
   },
   {
     id: "csharp-dotnet", part: "core", short: "C# & .NET",
     title: "C# & .NET for Dynamics 365",
-    icon: "💻",
+    icon: "💻", logo: "assets/img/logos/dotnet.png",
     description: "OOP and SOLID, LINQ, early vs late bound, IOrganizationService, QueryExpression vs FetchXML and paging."
   },
   {
     id: "power-automate", part: "core", short: "Power Automate",
     title: "Power Automate",
-    icon: "🔄", featured: true,
+    icon: "🔄", logo: "assets/img/logos/power-automate.png", featured: true,
     description: "Cloud flows, Dataverse triggers, approvals, error handling, custom connectors, limits and performance."
   },
   {
     id: "power-apps", part: "core", short: "Power Apps",
     title: "Power Apps (Canvas & Model-Driven)",
-    icon: "📱", featured: true,
+    icon: "📱", logo: "assets/img/logos/power-apps.png", featured: true,
     description: "Canvas vs model-driven, Power Fx, delegation, forms, custom pages, offline and security."
   },
   {
     id: "dataverse-security", part: "core", short: "Dataverse",
     title: "Dataverse & Security Model",
-    icon: "🔐", featured: true,
+    icon: "🔐", logo: "assets/img/logos/dataverse.png", featured: true,
     description: "Tables, relationships, alternate keys, calculated and rollup columns, auditing and the security model."
   },
   {
     id: "integrations", part: "integration", short: "Azure integration",
     title: "Azure Integration & Web API",
-    icon: "🔗", featured: true,
+    icon: "🔗", logo: "assets/img/logos/azure.png", featured: true,
     description: "Integration options, OAuth, Azure Functions, Service Bus, webhooks, Custom APIs, retries and monitoring."
   },
   {
     id: "azure-app-registration", part: "integration", short: "App registration",
     title: "Azure App Registration",
-    icon: "🪪",
+    icon: "🪪", logo: "assets/img/logos/azure.png",
     description: "Client ID and tenant, secrets vs certificates, application users, admin consent and secret rotation."
   },
   {
     id: "business-central", part: "integration", short: "Business Central",
     title: "Business Central Integration",
-    icon: "📊",
+    icon: "📊", logo: "assets/img/logos/business-central.png",
     description: "Syncing accounts, customers and orders, BC APIs, duplicates, ID mapping and conflict resolution."
   },
   {
@@ -117,13 +117,13 @@ window.LWA_TOPICS = [
   {
     id: "sharepoint-spfx", part: "data", short: "SharePoint",
     title: "SharePoint & SPFx",
-    icon: "📁",
+    icon: "📁", logo: "assets/img/logos/sharepoint.png",
     description: "Document management with Dynamics 365, folders, permissions, SPFx and tenant migrations."
   },
   {
     id: "security-governance", part: "governance", short: "Governance",
     title: "Security & Governance",
-    icon: "🛡️",
+    icon: "🛡️", logo: "assets/img/logos/power-platform.png",
     description: "Environment vs record security, DLP, Managed Environments, auditing, Purview, backup and least privilege."
   },
   {
@@ -141,7 +141,7 @@ window.LWA_TOPICS = [
   {
     id: "power-pages", part: "platform", short: "Power Pages",
     title: "Power Pages & Liquid",
-    icon: "🌐",
+    icon: "🌐", logo: "assets/img/logos/power-pages.png",
     description: "Site set-up, web roles, page and table permissions, forms, Liquid, Web API and portal security."
   },
   {
@@ -153,13 +153,13 @@ window.LWA_TOPICS = [
   {
     id: "copilot-studio-ai", part: "platform", short: "Copilot & AI",
     title: "Copilot, Copilot Studio & AI",
-    icon: "🤖", featured: true,
+    icon: "🤖", logo: "assets/img/logos/copilot.png", featured: true,
     description: "Copilot in Dynamics 365, Copilot Studio agents, AI Builder, prompts, governance and responsible AI."
   },
   {
     id: "alm-deployment", part: "devops", short: "ALM & DevOps",
     title: "ALM, DevOps & Deployment",
-    icon: "🚀", featured: true,
+    icon: "🚀", logo: "assets/img/logos/azure-devops.png", featured: true,
     description: "Solutions and layering, CI/CD, pac CLI, environment variables, branching, releases and rollback."
   },
   {

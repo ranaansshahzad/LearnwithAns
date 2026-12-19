@@ -25,16 +25,17 @@ window.LWA_PROFILE = {
   ],
 
   expertise: [
-    { icon: "🧭", title: "Dynamics 365 & Dataverse", skills: ["Dynamics 365 Sales", "Customer Service", "Customer Insights – Journeys", "Dataverse", "C# Plugins", "JavaScript Web Resources", "Business Process Flows", "Security Roles"] },
-    { icon: "⚙️", title: "Power Platform", skills: ["Model-Driven Apps", "Canvas Apps", "Power Automate", "Power Portal (Power Pages)", "Power BI", "SharePoint Online", "SPFx", "PCF Components"] },
-    { icon: "🔗", title: "Azure & Integration", skills: ["Azure App Registration", "Microsoft Entra ID", "REST APIs & Custom Connectors", "SAP Integration", "Business Central Integration", "Intercom Integration", "Microsoft Graph", "SQL Server"] },
-    { icon: "🤖", title: "AI, ALM & Delivery", skills: ["Copilot Studio Agents", "AI Builder Prompts", "ALM & Solutions", "CI/CD Pipelines", "DEV / UAT / Prod Deployments", "Sharegate Migration", "Scrum & Jira"] }
+    { icon: "🧭", logo: "assets/img/logos/dynamics-365.png", title: "Dynamics 365 & Dataverse", skills: ["Dynamics 365 Sales", "Customer Service", "Customer Insights – Journeys", "Dataverse", "C# Plugins", "JavaScript Web Resources", "Business Process Flows", "Security Roles"] },
+    { icon: "⚙️", logo: "assets/img/logos/power-platform.png", title: "Power Platform", skills: ["Model-Driven Apps", "Canvas Apps", "Power Automate", "Power Portal (Power Pages)", "Power BI", "SharePoint Online", "SPFx", "PCF Components"] },
+    { icon: "🔗", logo: "assets/img/logos/azure.png", title: "Azure & Integration", skills: ["Azure App Registration", "Microsoft Entra ID", "REST APIs & Custom Connectors", "SAP Integration", "Business Central Integration", "Intercom Integration", "Microsoft Graph", "SQL Server"] },
+    { icon: "🤖", logo: "assets/img/logos/copilot.png", title: "AI, ALM & Delivery", skills: ["Copilot Studio Agents", "AI Builder Prompts", "ALM & Solutions", "CI/CD Pipelines", "DEV / UAT / Prod Deployments", "Sharegate Migration", "Scrum & Jira"] }
   ],
 
   experience: [
     {
       role: "Software Engineer — MS Dynamics 365 Techno-Functional CRM Consultant",
       company: "Tech Implement",
+      logo: "assets/img/logos/tech-implement.png",
       period: "Mar 2025 – Present",
       location: "Lahore, Pakistan · On-site",
       points: [
@@ -50,6 +51,7 @@ window.LWA_PROFILE = {
     {
       role: "Intelligent Automation Specialist & Dynamics 365 CRM Technical Consultant",
       company: "Assisted Lives (AHF Business Solutions Ltd)",
+      logo: "assets/img/logos/assisted-lives.png",
       period: "Jan 2024 – Jan 2026",
       location: "Bradford, United Kingdom · Remote",
       points: [
@@ -64,6 +66,7 @@ window.LWA_PROFILE = {
     {
       role: "Microsoft Power Platform & SharePoint SPFx Developer",
       company: "Assisted Lives (AHF Business Solutions Ltd)",
+      logo: "assets/img/logos/assisted-lives.png",
       period: "Mar 2023 – Jan 2024",
       location: "Bradford, United Kingdom · Remote",
       points: [
@@ -76,6 +79,7 @@ window.LWA_PROFILE = {
     {
       role: "Trainee Consultant — Microsoft Power Platform",
       company: "Systems Limited",
+      logo: "assets/img/logos/systems.png",
       period: "Sep 2022 – Mar 2023",
       location: "Lahore, Pakistan · On-site",
       points: [
@@ -89,6 +93,7 @@ window.LWA_PROFILE = {
     {
       role: "SharePoint Administrator & Power Apps Developer",
       company: "Wilcode Development",
+      logo: "assets/img/logos/wilcode.png",
       period: "Feb 2021 – Sep 2022",
       location: "Lahore, Pakistan · Hybrid",
       points: [
@@ -101,6 +106,7 @@ window.LWA_PROFILE = {
     {
       role: "JavaScript Developer (Internship)",
       company: "AdMaxim Inc.",
+      logo: "assets/img/logos/admaxim.png",
       period: "Dec 2020 – Feb 2021",
       location: "Lahore, Pakistan · On-site",
       points: [
@@ -114,6 +120,15 @@ window.LWA_PROFILE = {
   /* Projects = the Implementations page (and the first ones on About).
      categories: ai | dynamics-365 | power-apps | integration | sharepoint | reporting
      caseStudy: optional Markdown file in data/implementations/ for a full write-up */
+  companyLogos: {
+    "Tech Implement": "assets/img/logos/tech-implement.png",
+    "AHF Business Solutions": "assets/img/logos/assisted-lives.png",
+    "Assisted Lives (AHF Business Solutions Ltd)": "assets/img/logos/assisted-lives.png",
+    "Systems Limited": "assets/img/logos/systems.png",
+    "Wilcode Development": "assets/img/logos/wilcode.png",
+    "AdMaxim Inc.": "assets/img/logos/admaxim.png"
+  },
+
   projects: [
     { id: "copilot-sales-agent", title: "AI Sales Agent for CRM with Microsoft Copilot Studio", categories: ["ai", "dynamics-365", "power-apps"], featured: true, caseStudy: "data/implementations/copilot-sales-agent.md", flow: [
       { icon: "💬", title: "Ask in plain English", text: "Sales users chat in Microsoft Teams or Microsoft 365 Copilot Chat" },
@@ -151,10 +166,10 @@ window.LWA_PROFILE = {
   ],
 
   education: [
-    { degree: "MS in Computer Science (MSCS)", school: "University of Engineering & Technology (UET), Lahore", period: "2023 – 2025" },
-    { degree: "BS in Computer Science (BSCS)", school: "Superior University, Lahore", period: "2018 – 2022" },
-    { degree: "Intermediate in Computer Science (ICS)", school: "Government Islamia College, Lahore", period: "" },
-    { degree: "Matriculation (Computer Science)", school: "Government Central Model School, Lower Mall, Lahore", period: "" }
+    { degree: "MS in Computer Science (MSCS)", school: "University of Engineering & Technology (UET), Lahore", period: "2023 – 2025", logo: "assets/img/logos/uet.png" },
+    { degree: "BS in Computer Science (BSCS)", school: "Superior University, Lahore", period: "2018 – 2022", logo: "assets/img/logos/superior.png" },
+    { degree: "Intermediate in Computer Science (ICS)", school: "Government Islamia College, Civil Lines, Lahore", period: "", logo: "assets/img/logos/giccl.png" },
+    { degree: "Matriculation (Computer Science)", school: "Government Central Model School, Lower Mall, Lahore", period: "", logo: "assets/img/logos/gcms.png" }
   ],
 
   publication: {

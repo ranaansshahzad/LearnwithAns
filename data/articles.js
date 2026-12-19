@@ -11,10 +11,10 @@
    category: one of the ids in LWA_ARTICLE_CATEGORIES
    ========================================================================== */
 window.LWA_ARTICLE_CATEGORIES = [
-  { id: "power-platform", title: "Power Platform", icon: "⚡" },
-  { id: "dynamics-365", title: "Dynamics 365", icon: "🧭" },
-  { id: "copilot-agents", title: "Copilot & Agents", icon: "🤖" },
-  { id: "azure-ai", title: "Azure & AI", icon: "☁️" }
+  { id: "power-platform", title: "Power Platform", icon: "⚡", logo: "assets/img/logos/power-platform.png" },
+  { id: "dynamics-365", title: "Dynamics 365", icon: "🧭", logo: "assets/img/logos/dynamics-365.png" },
+  { id: "copilot-agents", title: "Copilot & Agents", icon: "🤖", logo: "assets/img/logos/copilot.png" },
+  { id: "azure-ai", title: "Azure & AI", icon: "☁️", logo: "assets/img/logos/azure.png" }
 ];
 
 window.LWA_ARTICLES = [

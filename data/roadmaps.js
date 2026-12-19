@@ -12,7 +12,7 @@ window.LWA_ROADMAPS = [
   {
     id: "copilot-agentic-ai",
     type: "sessions",
-    icon: "🤖",
+    icon: "🤖", logo: "assets/img/logos/copilot.png",
     title: "Microsoft Copilot & Agentic AI — Complete Learning Roadmap",
     language: "English",
     description: "From Copilot basics to Microsoft Foundry, RAG, multi-agent systems, Copilot Studio, AI Builder, licensing, certifications and interview preparation, explained session by session.",
@@ -51,7 +51,7 @@ window.LWA_ROADMAPS = [
   {
     id: "ai-agent-developer-2026",
     type: "pdf",
-    icon: "🚀",
+    icon: "🚀", logo: "assets/img/logos/microsoft.png",
     title: "Microsoft AI Agent Developer Roadmap 2026",
     language: "Roman Urdu + English",
     description: "A 100-page PDF guide from Dynamics 365 / Power Platform developer to AI Agent Developer and Agentic AI Solution Architect: Copilot Studio, AI Builder, Azure & Foundry, 12 projects, licensing, certifications and 70 interview questions with 10 scenarios. This PDF edition is written in Roman Urdu with English technical terms; the same topics are covered in English in the Copilot & Agentic AI roadmap.",
