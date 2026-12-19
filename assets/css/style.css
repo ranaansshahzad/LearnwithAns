@@ -445,7 +445,6 @@ mark { background: #ffe8a6; color: inherit; border-radius: 4px; padding: 0 2px; 
 .cert-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .cert-logo { width: 54px; height: 54px; flex: none; border-radius: 16px; display: grid; place-items: center; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); font-size: 24px; }
 .cert-logo svg, .cert-logo img { width: 28px; height: 28px; }
-.cert-logo .issuer-mark { width: 34px; height: 34px; }
 .cert-logo img.real-badge { width: 44px; height: 44px; object-fit: contain; }
 .tag { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 999px; font: 700 10.5px/1.15 var(--body); letter-spacing: .06em; text-transform: uppercase; text-align: center; }
 .tag.applied { background: #eee8ff; color: #5a3fd6; }
@@ -468,7 +467,6 @@ mark { background: #ffe8a6; color: inherit; border-radius: 4px; padding: 0 2px; 
 .detail-title { display: flex; gap: 18px; align-items: center; margin: 18px 0 14px; }
 .detail-title .cert-logo { width: 64px; height: 64px; border-radius: 20px; }
 .detail-title .cert-logo svg, .detail-title .cert-logo img { width: 34px; height: 34px; }
-.detail-title .cert-logo .issuer-mark { width: 42px; height: 42px; font-size: 15px; }
 .detail-title .cert-logo img.real-badge { width: 54px; height: 54px; }
 .detail-hero h1 { font-size: clamp(30px, 4.4vw, 54px); font-weight: 800; letter-spacing: -.035em; max-width: 900px; }
 .detail-hero .lead { max-width: 780px; }
@@ -619,9 +617,6 @@ mark { background: #ffe8a6; color: inherit; border-radius: 4px; padding: 0 2px; 
 .cert-legend { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 22px; margin: 18px auto 0; padding: 14px 20px; max-width: 980px; border-radius: 20px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
 .lg-item { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
 .lg-item b { display: block; font: 800 13.5px/1.2 var(--head); color: var(--ink); }
-.lg-item .cbadge { width: 40px; height: 44px; }
-.lg-item .cbadge .cb-in i { font-size: 7.5px; }
-.lg-item .cbadge .cb-in b { font-size: 12px; }
 .lg-tags { gap: 6px; }
 .cert-checked { margin: 14px 0 0; text-align: center; font-size: 13.5px; color: var(--muted); }
 
@@ -675,7 +670,7 @@ mark { background: #ffe8a6; color: inherit; border-radius: 4px; padding: 0 2px; 
 .stop-stage { display: inline-block; margin-top: 4px; font: 700 11px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--sc, #2563eb); }
 .stop-text { font-size: 13.5px; line-height: 1.5; color: var(--muted); margin-bottom: 12px; }
 .cert-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.cert-item { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; align-items: start; padding-top: 10px; border-top: 1px dashed var(--line-2); }
+.cert-item { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: start; padding-top: 10px; border-top: 1px dashed var(--line-2); }
 .cert-item:first-child { border-top: 0; padding-top: 0; }
 .ci-text { min-width: 0; }
 .ci-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; margin-bottom: 3px; }
@@ -700,22 +695,6 @@ a.ci-name:hover { text-decoration: underline; }
 .goal-eyebrow { display: inline-block; margin-bottom: 6px; font: 800 11px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: #c2410c; }
 .goal-card h3 { font: 800 17px/1.25 var(--head); color: #1e1b4b; margin-bottom: 6px; }
 
-.cbadge { position: relative; display: block; width: 46px; height: 52px; flex: none; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: linear-gradient(160deg, #e2e8f0, #94a3b8); filter: drop-shadow(0 3px 5px rgba(15, 31, 69, .2)); }
-.cbadge .cb-in { position: absolute; inset: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: linear-gradient(160deg, #64748b, #334155); color: #fff; }
-.cbadge .cb-in i { font: 800 8.5px/1 var(--body); font-style: normal; letter-spacing: .1em; opacity: .9; }
-.cbadge .cb-in b { font: 800 14px/1.05 var(--head); letter-spacing: -.02em; }
-.cbadge .cb-ico { font-size: 20px; }
-.cbadge .cb-star { position: absolute; left: 50%; bottom: 5px; transform: translateX(-50%); font-size: 8px; line-height: 1; color: #fde68a; }
-.cb-fundamentals { background: linear-gradient(160deg, #bbf7d0, #22c55e); }
-.cb-fundamentals .cb-in { background: linear-gradient(160deg, #16a34a, #065f46); }
-.cb-associate { background: linear-gradient(160deg, #bfdbfe, #3b82f6); }
-.cb-associate .cb-in { background: linear-gradient(160deg, #2563eb, #1e3a8a); }
-.cb-expert { background: linear-gradient(160deg, #fde68a, #f59e0b); }
-.cb-expert .cb-in { background: linear-gradient(160deg, #7c3aed, #3b0764); padding-bottom: 6px; }
-.cb-business { background: linear-gradient(160deg, #fbcfe8, #ec4899); }
-.cb-business .cb-in { background: linear-gradient(160deg, #db2777, #831843); }
-.cb-learn { background: linear-gradient(160deg, #bae6fd, #38bdf8); }
-.cb-learn .cb-in { background: linear-gradient(160deg, #e0f2fe, #bae6fd); }
 
 .retired-strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-top: 14px; padding: 12px 16px; border-radius: 16px; background: #fff; border: 1px dashed var(--line-2); font-size: 13px; color: var(--muted); }
 .rs-label { font: 800 11px/1.6 var(--body); letter-spacing: .1em; text-transform: uppercase; color: #9a3412; }
@@ -745,8 +724,42 @@ a.ci-name:hover { text-decoration: underline; }
 .track-tile .tc-go { margin-top: auto; }
 .certs-more { margin-top: 18px; text-align: center; font-size: 14.5px; color: var(--muted); }
 .certs-more a { color: var(--purple-dark); font-weight: 700; }
-.issuer-mark { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 10px; background: var(--grad-blue); color: #fff; font: 800 13px/1 var(--head); letter-spacing: .02em; }
-.issuer-mark.im-g { background: var(--grad-warm); }
+
+/* ---------- Brand logos and official badges ---------- */
+.icon-tile.has-logo { background: #fff; border-color: var(--line); box-shadow: var(--shadow-sm); }
+.icon-tile.has-logo img { display: block; width: 64%; height: 64%; object-fit: contain; }
+.mark-logo { display: inline-block; width: 18px; height: 18px; object-fit: contain; vertical-align: -4px; }
+.pill .mark-logo, .ac-cat .mark-logo { width: 16px; height: 16px; vertical-align: -3px; }
+.p-company { display: inline-flex; align-items: center; gap: 6px; }
+.p-company .mark-logo { width: 16px; height: 16px; border-radius: 4px; vertical-align: 0; }
+.rm-title .mark-logo { width: 26px; height: 26px; vertical-align: -6px; }
+.float-chip .ico.has-logo { background: #fff; border-color: var(--line); }
+.float-chip .ico img { width: 24px; height: 24px; object-fit: contain; }
+.cert-logo img.issuer-logo { width: 30px; height: 30px; object-fit: contain; }
+.detail-title .cert-logo img.issuer-logo { width: 36px; height: 36px; }
+.cert-logo img.org-logo { width: 40px; height: 40px; object-fit: contain; }
+.detail-title .cert-logo img.org-logo { width: 50px; height: 50px; }
+.t-id { display: flex; gap: 14px; align-items: flex-start; min-width: 0; flex: 1 1 0; }
+.t-id > div { min-width: 0; }
+.t-logo { width: 58px; height: 58px; flex: none; border-radius: 16px; display: grid; place-items: center; overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.t-logo img { width: 86%; height: 86%; object-fit: contain; }
+.t-logo img[src$="tech-implement.png"] { width: 100%; height: 100%; }
+.float-chip .ico img[src$="tech-implement.png"] { width: 100%; height: 100%; border-radius: 10px; }
+.edu-item .icon-tile.has-logo { width: 56px; height: 56px; border-radius: 16px; }
+.edu-item .icon-tile.has-logo img { width: 84%; height: 84%; }
+.skill-group .icon-tile.has-logo { width: 46px; height: 46px; }
+.skill-group .icon-tile.has-logo img { width: 66%; height: 66%; }
+.cbadge-img { display: block; width: 52px; height: 52px; object-fit: contain; filter: drop-shadow(0 3px 5px rgba(15, 31, 69, .16)); }
+.cbadge-learn { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.cbadge-learn img { width: 26px; height: 26px; object-fit: contain; }
+.lg-item .cbadge-img { width: 46px; height: 46px; }
+.track-ico.has-logo .mark-logo { display: block; width: 34px; height: 34px; }
+.track-nav .chip .mark-logo { width: 18px; height: 18px; }
+@media (max-width: 640px) {
+  .t-logo { width: 48px; height: 48px; border-radius: 14px; }
+  .t-id { flex-basis: 100%; }
+  .edu-item .icon-tile.has-logo { width: 48px; height: 48px; }
+}
 
 /* ---------- Scroll reveal (only when JS is on) ---------- */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
