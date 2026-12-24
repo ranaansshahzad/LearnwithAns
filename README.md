@@ -1,6 +1,6 @@
 # Learn with Ans
 
-Dynamics 365 CE, Power Platform and Copilot Studio **interview questions**, **learning roadmaps**, **articles on the latest updates**, **real implementations** and **certifications**, by Rana Ans Shahzad.
+Dynamics 365 CE, Power Platform and Copilot Studio **interview questions**, **learning roadmaps**, **training programs**, **articles on the latest updates**, **real implementations** and **certifications**, by Rana Ans Shahzad.
 
 Live site: https://ranaansshahzad.github.io/LearnwithAns/
 
@@ -15,6 +15,8 @@ index.html                    Home
 interview-questions.html      Interview Q&A (search, topics grouped in tracks, levels)
 roadmaps.html                 Interactive learning roadmaps (roadmaps.html?path=<id>&stage=<n>&topic=<id>)
 roadmap.html                  Old address: forwards to roadmaps.html
+training.html                 Training programs: certification, technical and professional development programs
+program.html                  One program's syllabus (opened as program.html?id=...)
 articles.html                 Articles: new features, changes and retirements
 article.html                  One article (opened as article.html?id=...)
 implementations.html          All implementations (projects), with filters
@@ -31,6 +33,7 @@ assets/img/badges/            Official Microsoft Certified and Applied Skills ba
 data/topics.js                Interview tracks (LWA_PARTS) and topics (LWA_TOPICS)
 data/questions/*.md           Questions for each topic (one Markdown file per topic)
 data/learning-paths.js        The learning roadmaps: paths, stages, topics, "Where do I start?" routes
+data/training.js              Training programs: the path cards, certification programs and every program's syllabus
 data/articles.js              List of articles and article categories
 data/articles/*.md            One Markdown file per article
 data/profile.js               About page and Implementations content (experience, projects, skills, contact)
@@ -114,6 +117,36 @@ Open `data/learning-paths.js`.
 - `pre` and `next` are topic ids from any path; `qa` is an interview topic id from `data/topics.js`; `cert` is an exam code.
 - `LWA_LP_GROUPS` sets the six cards at the top; `LWA_LP_ROUTES` sets the "Where do I start?" options.
 - Topic ids must be unique. Visitors' progress is saved in their own browser.
+
+## Update the training programs
+
+Open `data/training.js`. The Training page (`training.html`), every syllabus page (`program.html?id=<id>`) and the "Training programs" tiles on the Home page update by themselves.
+
+- `LWA_TRAINING_TRACKS`: the three path cards at the top of the Training page (certifications, technical, professional development).
+- `LWA_CERT_PROGRAMS`: the certification programs. The exam name, level and the "New 2026" tag come from `data/cert-roadmaps.js`, so change an exam code there first.
+  `stage` is `foundation` or `specialist`, `replaces` shows the old exam code and `study` is the suggested study time
+  (`part‑time` is written with a non-breaking hyphen so the card never splits it across two lines).
+- `LWA_PROGRAMS`: every program. `track` is `technical`, `professional` or `flagship` (the big 90-day program at the top of the page). A program looks like this:
+
+```js
+{ id: "power-automate", track: "technical", title: "Power Automate Cloud Flows", short: "Power Automate",
+  icon: "🔄", logo: "assets/img/logos/power-automate.png", kicker: "Automation",
+  summary: "One sentence for the program card and the top of its page.",
+  duration: "18 hours", level: "Beginner → Intermediate", format: "Hands-on labs", outcome: "Working cloud flows",
+  highlights: ["🛠️ Build as you learn", "🔁 Real approval flows", "🧯 Error handling"],
+  overview: { title: "A heading for the program overview", text: "Two or three sentences." },
+  modules: [
+    { title: "Module title", points: ["What you learn", "`Function` names in backticks show as code"] }
+  ],
+  result: { title: "What you can do at the end", text: "One sentence.",
+    items: [{ icon: "✅", title: "Short title", text: "One line." }] },
+  roadmapTopics: ["pp-automate"], interviewTopics: ["power-automate"], certs: ["AB-410"] }
+```
+
+- `id` must be unique: it is the page address (`program.html?id=power-automate`).
+- `roadmapTopics` are topic ids from `data/learning-paths.js`, `interviewTopics` are ids from `data/topics.js` and `certs` are exam codes. They show as links under "Practise next".
+- The flagship program also has `label` on each phase (for example `"Weeks 1–3 · Days 1–21"`), a `stack` list, `realWorld` and `related` (ids of programs to suggest).
+- The "Ask about this program" buttons open an email to the address in `data/profile.js`.
 
 ## Update the certification roadmaps
 
