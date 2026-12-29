@@ -36,7 +36,7 @@ window.LWA_PROFILE = {
       role: "Software Engineer — MS Dynamics 365 Techno-Functional CRM Consultant",
       company: "Tech Implement",
       logo: "assets/img/logos/tech-implement.png",
-      period: "Mar 2025 – Present",
+      period: "Jan 2026 – Present",
       location: "Lahore, Pakistan · On-site",
       points: [
         "Customized the Dynamics 365 Sales module for Speridian Technologies (USA), working with the India-based team.",
