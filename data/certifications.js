@@ -33,6 +33,44 @@ window.LWA_LINKS_CERTS = "https://www.linkedin.com/in/ranaansshahzad/details/cer
 
 window.LWA_CERTS = [
   {
+    id: "extend-d365-sales-ai-power-platform",
+    title: "Extend Dynamics 365 Sales with AI and Power Platform tools",
+    issuer: "Microsoft",
+    type: "Microsoft Applied Skills",
+    group: "applied",
+    logo: "assets/img/badges/applied-skill.png",
+    issued: "Dec 2026",
+    status: "Earned",
+    summary: "A Microsoft Applied Skills achievement for extending Dynamics 365 Sales with Copilot, AI prompts and Power Platform tools such as Power Automate, Power Apps and Copilot Studio.",
+    skills: ["Dynamics 365 Sales", "Copilot Studio", "Power Automate", "AI prompts", "Power Apps"],
+    modules: [
+      { title: "Automate the sales process", points: ["Cloud flows triggered by Dataverse sales records", "Approvals and notifications for deals and quotes", "Solution-aware flows with connection references"] },
+      { title: "AI in apps and flows", points: ["Prompts that summarise and draft from sales data", "Using prompt output inside flows and apps", "Reviewing AI output before it is saved"] },
+      { title: "Agents for sellers", points: ["Copilot Studio agents grounded in Dataverse records", "Agent flows that act on leads and opportunities", "Security roles still apply with user authentication"] },
+      { title: "Extend the Sales app", points: ["Custom pages and model-driven app changes", "Business rules and process flows for sales stages", "Package and move the changes in a solution"] }
+    ],
+    relatedTopics: ["dynamics-365-ce", "copilot-studio-ai", "power-automate", "power-apps"]
+  },
+  {
+    id: "configure-d365-sales-ai-selling",
+    title: "Configure Dynamics 365 Sales for AI-powered selling",
+    issuer: "Microsoft",
+    type: "Microsoft Applied Skills",
+    group: "applied",
+    logo: "assets/img/badges/applied-skill.png",
+    issued: "Dec 2026",
+    status: "Earned",
+    summary: "A Microsoft Applied Skills achievement for setting up Dynamics 365 Sales so sellers can use Copilot and AI insights across the lead-to-opportunity process.",
+    skills: ["Dynamics 365 Sales", "Copilot in Sales", "Predictive scoring", "Sales accelerator", "Lead to opportunity"],
+    modules: [
+      { title: "Set up the Sales app", points: ["Leads, opportunities, accounts and contacts", "The lead-to-opportunity sales process", "Security roles and access for sales teams"] },
+      { title: "Copilot for sellers", points: ["Turn on Copilot in Dynamics 365 Sales", "Record summaries and what's new on a deal", "Draft emails and prepare for meetings"] },
+      { title: "AI insights", points: ["Predictive lead and opportunity scoring", "Scoring models and the data they need", "Using scores to prioritise work"] },
+      { title: "Guided selling", points: ["Sales accelerator work list", "Sequences for follow-up steps", "Forecasts to track the pipeline"] }
+    ],
+    relatedTopics: ["dynamics-365-ce", "copilot-studio-ai", "dataverse-security"]
+  },
+  {
     id: "power-platform-security-governance",
     title: "Microsoft Power Platform security and governance",
     issuer: "Microsoft",
