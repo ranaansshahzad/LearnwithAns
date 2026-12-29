@@ -23,7 +23,7 @@ implementations.html          All implementations (projects), with filters
 implementation.html           One case study (opened as implementation.html?id=...)
 certifications.html           Microsoft certification roadmaps (six road-style tracks)
 certification.html            One of Ans's certifications (opened as certification.html?id=...)
-about.html                    Profile, experience, projects, skills, certifications, education, contact
+about/                    Profile, experience, projects, skills, certifications, education, contact
 404.html                      "Page not found" page
 assets/css/style.css          Design for the whole site (colours, fonts, layout)
 assets/js/                    Site JavaScript (vendor/marked.umd.js turns Markdown into HTML)

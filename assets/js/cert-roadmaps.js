@@ -46,7 +46,7 @@
       (learn ? '<span class="ci-lvl lvl-learn">Free learning</span>'
              : '<a class="ci-code" href="' + esc(examUrl(c)) + '" target="_blank" rel="noopener" title="Open ' + esc(c.code) + ' on Microsoft Learn">' + esc(c.code) + ' ↗</a><span class="ci-lvl lvl-' + esc(c.level) + '">' + esc(lvl.label || "") + "</span>") +
       statusTag(c) +
-      (c.earned ? '<a class="ci-earned" href="about.html#certifications" title="Ans has earned this certification">✓ Earned by Ans</a>' : "") +
+      (c.earned ? '<a class="ci-earned" href="about/#certifications" title="Ans has earned this certification">✓ Earned by Ans</a>' : "") +
       "</div>" +
       (learn ? '<a class="ci-name" href="' + esc(examUrl(c)) + '" target="_blank" rel="noopener">' + esc(c.name) + " ↗</a>" : '<b class="ci-name">' + esc(c.name) + "</b>") +
       (c.note ? '<span class="ci-note">' + esc(c.note) + "</span>" : "") +

@@ -296,7 +296,7 @@
       </div>
       <div class="actions">
         <a class="btn btn-primary" href="${ask}">Ask about this program <span class="arr">→</span></a>
-        <a class="btn btn-ghost" href="about.html#contact">Contact Ans</a>
+        <a class="btn btn-ghost" href="about/#contact">Contact Ans</a>
       </div>
     </section>`;
 
