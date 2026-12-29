@@ -18,7 +18,7 @@
 
   function implCard(p) {
     return `<article class="card project-card${p.caseStudy ? " card-link has-case" : ""} reveal">
-      <div class="p-top"><span class="p-platform">${esc(p.platform)}</span><span class="p-company">${L.iconMark({ logo: L.companyLogo(p.company) })}${esc(p.company)}</span></div>
+      <div class="p-top"><span class="p-platform">${esc(p.platform)}</span>${p.company ? `<span class="p-company">${L.iconMark({ logo: L.companyLogo(p.company) })}${esc(p.company)}</span>` : ""}</div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.description)}</p>
       ${techTags(p)}
@@ -26,6 +26,22 @@
     </article>`;
   }
   L.implCard = implCard;
+
+  const SHOWCASE = (P.showcase || []).map((s) => Object.assign({}, s, { project: PROJECTS.find((p) => p.id === s.projectId) })).filter((s) => s.project);
+  const showFor = (p) => SHOWCASE.find((s) => s.project === p);
+
+  function appsBlock(s) {
+    if (!s || !(s.apps || []).length) return "";
+    return `<div class="feature-apps">
+      <div class="apps-head"><div><h4>Inside the <span class="grad">apps</span></h4>${s.intro ? `<p>${esc(s.intro)}</p>` : ""}</div><span class="pill">🔒 Shared with client approval</span></div>
+      <div class="apps">${s.apps.map((a) => `
+        <article class="app">
+          <div class="app-top"><span class="icon-tile" aria-hidden="true">${esc(a.icon)}</span><div><h5>${esc(a.name)}</h5><span class="audience">${esc(a.audience)}</span></div></div>
+          <p>${esc(a.summary)}</p>
+          <ul>${(a.features || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+        </article>`).join("")}</div>
+    </div>`;
+  }
 
   function flowSteps(p) {
     if (!(p.flow || []).length) return "";
@@ -38,20 +54,41 @@
   const chips = document.getElementById("impl-chips");
   const featuredEl = document.getElementById("impl-featured");
   if (grid && chips) {
-    const featured = PROJECTS.filter((p) => p.featured && p.caseStudy);
     if (featuredEl) {
-      featuredEl.innerHTML = featured.map((p) => `
-        <article class="impl-feature reveal">
-          <div class="if-copy">
-            <span class="eyebrow">Featured case study</span>
-            <h2>${esc(p.title)}</h2>
-            ${p.client ? `<p class="if-client">Client: <b>${esc(p.client)}</b> · ${esc(p.company)}</p>` : ""}
-            <p>${esc(p.description)}</p>
-            ${techTags(p)}
-            <div class="actions"><a class="btn btn-primary" href="${caseUrl(p)}">Read the case study <span class="arr">→</span></a></div>
-          </div>
-          <div class="if-flow">${flowSteps(p)}</div>
-        </article>`).join("");
+      let at = 0;
+      const consent = `<article class="card consent reveal"><div class="icon-tile" aria-hidden="true">🔒</div><div><h3>Shared with client approval</h3><p>Every project detail in this portfolio is published with the client's permission. Where a client has not given permission, their project stays confidential and is not mentioned here. In future too, nothing will be made public without the client's consent.</p></div></article>`;
+      const drawFeature = () => {
+        const s = SHOWCASE[at], p = s.project;
+        const tabs = SHOWCASE.map((x, i) => `<button type="button" class="chip${i === at ? " active" : ""}" data-feature="${i}" aria-pressed="${i === at}"><span aria-hidden="true">${esc(x.icon)}</span>${esc(x.label)}${(x.apps || []).length ? ` <span class="count">${x.apps.length} apps</span>` : ""}</button>`).join("");
+        return `<div class="featured">
+          <div class="chips" role="toolbar" aria-label="Featured case studies">${tabs}</div>
+          <article class="impl-feature">
+            <div class="if-copy">
+              <div class="feature-top"><span class="eyebrow">Featured case study</span><span class="feature-pos">${at + 1} of ${SHOWCASE.length}</span></div>
+              <h2>${esc(p.title)}</h2>
+              ${p.client ? `<p class="if-client">Client: <b>${esc(p.client)}</b> · ${esc(p.company)}</p>` : (p.company ? `<p class="if-client">${esc(p.company)}</p>` : "")}
+              <p>${esc(p.description)}</p>
+              ${techTags(p)}
+              <div class="actions">${p.caseStudy ? `<a class="btn btn-primary" href="${caseUrl(p)}">Read the case study <span class="arr">→</span></a>` : ""}<button type="button" class="btn btn-ghost" data-feature-next>Next one <span class="arr">→</span></button></div>
+            </div>
+            <div class="if-flow">${flowSteps(p)}</div>
+            ${appsBlock(s)}
+          </article>
+        </div>`;
+      };
+      featuredEl.innerHTML = consent + '<div data-feature-box></div>';
+      const box = featuredEl.querySelector("[data-feature-box]");
+      const paint = () => { box.innerHTML = SHOWCASE.length ? drawFeature() : ""; };
+      featuredEl.addEventListener("click", (e) => {
+        const tab = e.target.closest("[data-feature]");
+        const next = e.target.closest("[data-feature-next]");
+        if (!tab && !next) return;
+        at = tab ? Number(tab.getAttribute("data-feature")) : (at + 1) % SHOWCASE.length;
+        paint();
+        const focus = featuredEl.querySelector(next ? "[data-feature-next]" : '[data-feature="' + at + '"]');
+        if (focus) focus.focus({ preventScroll: true });
+      });
+      paint();
     }
     const meta = document.getElementById("impl-meta");
     const countries = (P.stats || []).find((s) => /countr/i.test(s.label || ""));
@@ -109,6 +146,7 @@
       <div class="case-main"><div class="prose" id="case-body"><div class="rm-loading">Loading…</div></div></div>
       ${hasFlow ? `<aside class="case-aside" aria-label="The flow at a glance"><h2>The flow at a glance</h2>${flowSteps(p)}</aside>` : ""}
     </div>` : (hasFlow ? `<section class="case-section reveal"><h2>How it works</h2>${flowSteps(p)}</section>` : "")}
+    ${appsBlock(showFor(p)) ? `<section class="case-section reveal">${appsBlock(showFor(p))}</section>` : ""}
     <section class="case-section">
       <div class="section-head"><span class="eyebrow">More work</span><h2>Other <span class="grad">implementations</span></h2></div>
       <div class="flex-grid">${others.map(implCard).join("")}</div>

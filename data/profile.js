@@ -158,9 +158,27 @@ window.LWA_PROFILE = {
     { id: "lion-elastomers-sap", title: "LION Elastomers", categories: ["dynamics-365", "integration"], company: "AHF Business Solutions", platform: "USA · Model-driven + SAP", description: "Custom Dynamics 365 model-driven app with embedded canvas pages, plugins, JavaScript, approval flows and bi-directional SAP integration.", tech: ["Dynamics 365", "C# Plugins", "JavaScript", "Power Automate", "SAP"] },
     { id: "undercontrol-dynamics-365-sales", title: "UnderControl", categories: ["dynamics-365", "reporting"], company: "AHF Business Solutions", platform: "New Zealand · Dynamics 365 Sales", description: "Dynamics 365 Sales customizations with plugins, JavaScript web resources, Power Automate flows and Power BI sales dashboards.", tech: ["Dynamics 365 Sales", "C# Plugins", "JavaScript", "Power BI"] },
     { id: "knowledge-portal-spfx", title: "The Knowledge Portal", categories: ["sharepoint"], company: "AHF Business Solutions", platform: "SharePoint SPFx · Document management", description: "SPFx document management system on SharePoint Online document libraries — one place to store, organise and find documents.", tech: ["SPFx", "SharePoint Online", "Document Libraries"] },
-    { id: "clintech-clinical-coding", title: "Clintech.ae", categories: ["power-apps", "sharepoint"], company: "AHF Business Solutions", platform: "UK · Clinical coding & documents", description: "Clinical coding and patient-record document management with canvas apps and SPFx SharePoint customizations.", tech: ["Power Apps", "Power Automate", "SharePoint", "SPFx"] },
-    { id: "polyteck-expenses", title: "Polyteck Building Services", categories: ["power-apps"], company: "AHF Business Solutions", platform: "UK · Expense management", description: "Canvas app for employee expense claims with automated approval workflows and role-based security.", tech: ["Power Apps", "Power Automate", "SharePoint Online"] },
-    { id: "teamsolve-hrms", title: "Teamsolve (HRMS)", categories: ["power-apps"], company: "AHF Business Solutions", platform: "Singapore · Global HRMS", description: "Payroll and HR automation across regions — claims, bonuses, policies, automated salary slips and a scalable ALM strategy.", tech: ["Power Apps", "Power Automate", "Dataverse", "Custom Connectors"] },
+    { id: "clintech-clinical-coding", title: "Clintech.ae", categories: ["power-apps","sharepoint"], company: "AHF Business Solutions", platform: "UK · Clinical coding & documents", description: "Clinical coding for GP surgeries: a KPI Admin portal and two Tasky logging apps for targets, daily coding logs and credits, with embedded Power BI, plus patient-record document management and SPFx SharePoint customizations.", flow: [
+      { icon: "🏥", title: "GP surgeries and staff", text: "Admins keep the list of surgeries and staff members" },
+      { icon: "🎯", title: "Targets", text: "Staff are assigned to surgeries with file and coding targets" },
+      { icon: "⌨️", title: "Daily logging", text: "Staff log attendance, files, codes and credits in the Tasky apps" },
+      { icon: "📊", title: "KPIs", text: "Files and coding by staff member and surgery in Power BI" }
+    ], tech: ["Power Apps","Power Automate","SharePoint","SPFx"] },
+    { id: "polyteck-expenses", title: "Polyteck Building Services", categories: ["power-apps"], company: "AHF Business Solutions", platform: "UK · Expense management", description: "Two canvas apps for expense claims: employees submit with a receipt from their phone, then managers and finance approve on desktop, with an audit trail, VAT and nominal codes, and export to Sage 50.", flow: [
+      { icon: "📱", title: "Draft", text: "The employee adds the category, amount, date and supplier on their phone" },
+      { icon: "🧾", title: "Submit", text: "With the receipt attached, or a reason when there is none" },
+      { icon: "👔", title: "Manager approval", text: "The manager approves or rejects the claim, with comments" },
+      { icon: "💷", title: "Finance approval", text: "Finance checks the VAT amount and adds nominal and tax codes" },
+      { icon: "📤", title: "Export", text: "Files for the Sage 50 Accounts upload and for payment" }
+    ], tech: ["Power Apps","Power Automate","SharePoint Online"] },
+    { id: "teamsolve-hrms", title: "Teamsolve (HRMS)", categories: ["power-apps"], company: "AHF Business Solutions", platform: "Singapore · Global HRMS", description: "A two-portal HRMS: PeopleHub for HR (offer letters, contracts, staff profiles, leave policies) and Employee Sphere for self-service, with payroll, claims, bonuses, automated salary slips and a scalable ALM strategy.", flow: [
+      { icon: "✉️", title: "Offer letter", text: "HR creates the offer in PeopleHub and tracks it from sent to accepted" },
+      { icon: "📄", title: "Contract", text: "Start and expiry dates, with approval" },
+      { icon: "👤", title: "Staff profile", text: "Personal details, staff type, status and a timeline of events" },
+      { icon: "🗓️", title: "Leave assignment", text: "Policies set accrual, carry-forward and encashment; balances are kept by year" },
+      { icon: "✅", title: "Leave approval", text: "Employees apply in Employee Sphere, and approvers approve or reject" },
+      { icon: "📁", title: "Documents", text: "Contracts and letters stored by type on the staff profile" }
+    ], tech: ["Power Apps","Power Automate","Dataverse","Custom Connectors"] },
     { id: "tengizchevroil-well-monitoring", title: "Tengizchevroil", categories: ["power-apps"], company: "AHF Business Solutions", platform: "Oil well monitoring", description: "Monitoring system for oil well performance and maintenance with dashboards, maintenance scheduling and automated compliance reporting.", tech: ["Power Apps", "SQL Server", "Power Automate", "SharePoint"] },
     { id: "assisted-lives-suite", title: "Assisted Lives", categories: ["power-apps", "sharepoint", "reporting"], featured: true, caseStudy: "data/implementations/assisted-lives-suite.md", flow: [
       { icon: "📥", title: "Referral", text: "A new referral is logged and reviewed in AL HUB" },
@@ -171,7 +189,98 @@ window.LWA_PROFILE = {
       { icon: "🔔", title: "Ongoing care", text: "QAM calls, welfare checks and actions, with overdue notifications" },
       { icon: "🔁", title: "Annual Review", text: "Nine review forms through the same approval workflow" }
     ], company: "AHF Business Solutions", platform: "UK · Healthcare enterprise suite", description: "Four integrated Power Platform systems for a UK care provider, built single-handedly: AL HUB takes 300+ service users from referral to annual review with manager approvals, PDF packs and 60–70 Power Automate flows, alongside AL HRM, Finance and Support & Ticketing custom apps, Power BI reporting and Sandbox → UAT → Production ALM.", tech: ["Power Apps", "SharePoint Online", "Power Automate", "Dataverse", "Power BI", "Microsoft Entra ID", "ALM"] },
-    { id: "dwtc-event-suite", title: "Dubai World Trade Centre", categories: ["power-apps"], company: "Systems Limited", platform: "UAE · Event management suite", description: "Organizer Portal on Power Portal for exhibitor registration and approvals, plus outgoing requests, parking slot allocation and petty cash apps.", tech: ["Power Apps", "Power Portal", "SharePoint", "Power Automate"] }
+    { id: "dwtc-event-suite", title: "Dubai World Trade Centre", categories: ["power-apps"], company: "Systems Limited", platform: "UAE · Event management suite", description: "Organizer Portal on Power Portal for exhibitor registration and approvals, plus outgoing requests, parking slot allocation and petty cash apps.", tech: ["Power Apps", "Power Portal", "SharePoint", "Power Automate"] },
+    { id: "estimates-poc", title: "Estimates Management", categories: ["power-apps"], platform: "Proof of concept · Estimates", description: "Proof of concept for managing customer estimates: a searchable list, sortable by date and status, with payment terms and Draft, In Review and Not Ready statuses, plus edit, PDF and delete actions on every estimate.", tech: ["Power Apps","PDF generation"] }
+  ],
+
+  /* Featured tabs on the Implementations page, in order. apps: the apps inside a multi-app solution */
+  showcase: [
+    { projectId: "copilot-sales-agent", label: "AI Sales Agent", icon: "🤖" },
+    { projectId: "teams-meeting-automation", label: "Meeting Automation", icon: "🎙️" },
+    { projectId: "assisted-lives-suite", label: "Assisted Lives", icon: "🏥", intro: "Opened from one home screen, with tiles for service users, finance, HR, quality assurance, analytics, training and the work planner.", apps: [
+      { icon: "🧑‍⚕️", name: "AL HUB", audience: "Care coordinators & managers", summary: "The service user management portal: every service user from first referral to annual review.", features: [
+        "Managers Dashboard in Power BI: referrals, assessments by status, actions and a postcode map",
+        "Referral intake with source, care type and expected start date",
+        "Contacts for next of kin, health and non-health professionals, plus notes and documents with expiry reminders",
+        "Ten-form Initial Assessment, including MCA, BID, Consent to Care, risk assessments and PEEP",
+        "Nine-form Annual Review and a one-click PDF Pack that can be emailed",
+        "QAM calls and welfare checks with on-screen signatures and follow-up actions, with an option to add them to Outlook",
+        "Service Line Log, overdue notifications and application usage analytics"
+      ] },
+      { icon: "👥", name: "AL HRM", audience: "HR team", summary: "Staff records, onboarding and stock: everything HR needs after a new employee joins.", features: [
+        "Employee profiles with photo, job position and status, from pre-employment to active",
+        "Joiner and induction checklists showing who completed each form and when, with a generated Induction Pack",
+        "Payroll records and HMRC starter checklists with approval status",
+        "Uniform requests signed by the employee and supervisor, with payment and approval",
+        "PPE and asset allocation against the quantity in stock, signed by the employee",
+        "Inventory Management: stock register, supplier orders, PO numbers and re-order limits",
+        "Employee documents with expiry reminders, and automatic notes for key changes"
+      ] },
+      { icon: "📝", name: "Employee Induction Portal", audience: "New starters & supervisors", summary: "A guided induction pack that replaces paper forms for new employees.", features: [
+        "Induction dashboard: employees by induction status and job position",
+        "Five steps in one window: induction pack, employee record, payroll, uniform and HMRC",
+        "Bank details and previous employment documents collected for payroll",
+        "Uniform and dress code policy signed on screen by the supervisor and the employee",
+        "HMRC Starter Checklist as a digital form: employee statement, student loans and signed declaration",
+        "Confirmation when the employee profile is complete"
+      ] }
+    ] },
+    { projectId: "teamsolve-hrms", label: "Teamsolve", icon: "🧑‍💼", intro: "HR runs the process in one portal, and employees help themselves in the other. Built for staff in several countries.", apps: [
+      { icon: "🗂️", name: "PeopleHub", audience: "HR admins", summary: "The HR portal for the whole employee lifecycle, from offer letter to leave and documents.", features: [
+        "Offer letters tracked from sent to accepted, then contracts with start and expiry dates and approval",
+        "Staff profiles with photo, employee ID, staff type and status",
+        "Employee timeline: events such as a signed contract, with initiator, approver and comments",
+        "Leave policies with eligibility, accrual rate, encashment and carry-forward rules",
+        "Leave assignments and balances per employee, leave type and year",
+        "Documents by type: contracts, offer, promotion and appreciation letters",
+        "Regions and job roles maintained inside the app"
+      ] },
+      { icon: "🙋", name: "Employee Sphere", audience: "Employees & approvers", summary: "Self-service for employees: their own profile, leave and documents in one place.", features: [
+        "Employees update their own details, while fields controlled by HR stay locked",
+        "Leave balance by type and year: assigned, taken and remaining",
+        "Leave requests that show the current balance and the number of days",
+        "Approvers approve or reject requests in the same app",
+        "Personal timeline and documents in the same profile"
+      ] }
+    ] },
+    { projectId: "polyteck-expenses", label: "Polyteck", icon: "🧾", intro: "From the phone to the accounts package: one app to submit, one to approve.", apps: [
+      { icon: "📱", name: "Expense Claims: Submit", audience: "Employees, on mobile", summary: "A phone app for claiming expenses in a few taps.", features: [
+        "The claim rules shown on the welcome screen",
+        "My Expenses, filtered by status from draft to finance approved or rejected, with colour coding",
+        "Category, amount, date, supplier and description on one screen",
+        "Receipt upload, or a required reason when there is no receipt",
+        "Save as draft, or submit after a confirmation step",
+        "Status, history and comments on every claim"
+      ] },
+      { icon: "✅", name: "Expense Claims: Approve", audience: "Managers & finance", summary: "A desktop app with separate queues for manager and finance approval.", features: [
+        "Three-step tracker: submitted, manager approval, finance approval",
+        "First-half and second-half views of the month, with filters by employee, status and date",
+        "Amounts with and without VAT, with the receipt attached",
+        "Nominal account, group, category and tax codes added by finance",
+        "Audit trail of every status change: who, when and why",
+        "Exports for Sage 50 Accounts upload and for payment"
+      ] }
+    ] },
+    { projectId: "clintech-clinical-coding", label: "Clintech", icon: "🩺", intro: "Targets set by admins, work logged by staff, results in Power BI.", apps: [
+      { icon: "📊", name: "KPI Admin", audience: "Admins", summary: "The admin portal for surgeries, staff, targets and logs.", features: [
+        "Embedded Power BI: files and coding by staff member and surgery",
+        "GP surgeries and staff list, with job title, employment status and probation due date",
+        "Staff assigned to surgeries with file and coding targets",
+        "Daily coding logs with attendance, files and codes completed",
+        "Monthly credit logs and pharmacist assignments: allocated against actual letters"
+      ] },
+      { icon: "🗒️", name: "Tasky: Credit Logging", audience: "Pharmacists & staff", summary: "A simple app for logging credits against a GP surgery.", features: [
+        "Attendance, log date, credits and oldest letter on one form",
+        "Remaining credits and the daily target next to the entry",
+        "Users add, view, edit and delete log entries",
+        "User profile with job title and manager"
+      ] },
+      { icon: "⌨️", name: "Tasky: Daily Coding Log", audience: "Clinical coders", summary: "Where coders record their daily work and see it against their targets.", features: [
+        "Power BI home page with assigned surgery targets",
+        "Files and coding totals by surgery and date",
+        "Daily logs reviewed by admins in KPI Admin"
+      ] }
+    ] }
   ],
 
   education: [
